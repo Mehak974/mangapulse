@@ -86,6 +86,8 @@ export default function GuidesPage() {
               <img
                 src={featured.coverImage}
                 alt={featured.title}
+                loading="eager"
+                referrerPolicy="no-referrer"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
@@ -117,6 +119,8 @@ export default function GuidesPage() {
                   <img
                     src={guide.coverImage}
                     alt={guide.title}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-black/80 backdrop-blur-md border border-white/10 text-[10px] font-mono font-bold text-white uppercase">

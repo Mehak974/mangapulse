@@ -161,6 +161,8 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
         <img
           src={guide.coverImage}
           alt={guide.title}
+          loading="eager"
+          referrerPolicy="no-referrer"
           className="w-full h-full object-cover"
         />
       </div>
@@ -181,8 +183,9 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
                 <img
                   src={section.image.src}
                   alt={section.image.alt}
-                  className="w-full h-auto object-cover max-h-[550px]"
                   loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto object-cover max-h-[550px]"
                 />
                 {section.image.caption && (
                   <figcaption className="p-3 text-center text-xs font-mono text-[#5e6b82] border-t border-[#1e2430] bg-[#13171f]/60">

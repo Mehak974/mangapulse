@@ -40,7 +40,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "author": "MangaPulse Editorial Staff",
     "publishedAt": "November 28, 2026",
     "readTime": "8 min read",
-    "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/30013-hbbRZqC5MjYh.jpg",
+    "coverImage": "/images/guides/30013-hbbRZqC5MjYh.jpg",
     "tags": [
       "Simulpub",
       "MANGA Plus",
@@ -109,7 +109,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "Official Platform Matrix & Free Chapter Policies",
         "image": {
-          "src": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/125828-wnmpFCNg0WkK.jpg",
+          "src": "/images/guides/125828-wnmpFCNg0WkK.jpg",
           "alt": "Official Shonen Jump simulpub manga series artwork",
           "caption": "Flagship series like Sakamoto Days, One Piece, and Chainsaw Man release weekly English simulpubs simultaneously with Japan."
         },
@@ -205,7 +205,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "author": "MangaPulse Editorial Staff",
     "publishedAt": "November 28, 2026",
     "readTime": "8 min read",
-    "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/105778-ppHaMwown6c9.jpg",
+    "coverImage": "/images/guides/105778-ppHaMwown6c9.jpg",
     "tags": [
       "Chainsaw Man",
       "Reading Order",
@@ -260,7 +260,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "Where to Start: Anime-to-Manga Milestone Map",
         "image": {
-          "src": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/127230-o8IRwCGVr9KW.jpg",
+          "src": "/images/guides/127230-o8IRwCGVr9KW.jpg",
           "alt": "Chainsaw Man television anime key visual by MAPPA",
           "caption": "MAPPA's television anime adapts Chapters 1 through 38, setting up the theatrical Reze Arc movie covering Chapters 39–52."
         },
@@ -350,7 +350,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "Part 2: Academy Saga (Chapters 98–232)",
         "image": {
-          "src": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx105778-euxXZEIfDY2u.png",
+          "src": "/images/guides/bx105778-euxXZEIfDY2u.png",
           "alt": "Chainsaw Man official manga Volume 1 cover art by Tatsuki Fujimoto",
           "caption": "Tatsuki Fujimoto's complete 232-chapter manga transitions from Part 1's Public Safety devil hunters to Part 2's psychological Academy Saga."
         },
@@ -454,7 +454,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "author": "MangaPulse Editorial Staff",
     "publishedAt": "November 22, 2026",
     "readTime": "11 min read",
-    "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/30013-hbbRZqC5MjYh.jpg",
+    "coverImage": "/images/guides/30013-hbbRZqC5MjYh.jpg",
     "tags": [
       "One Piece",
       "Eiichiro Oda",
@@ -506,7 +506,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "author": "MangaPulse Editorial Staff",
     "publishedAt": "November 28, 2026",
     "readTime": "8 min read",
-    "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/105398-4UrEhdqZukrg.jpg",
+    "coverImage": "/images/guides/105398-4UrEhdqZukrg.jpg",
     "tags": [
       "Manhwa",
       "Webtoons",
@@ -570,7 +570,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "The Primary Platforms Compared",
         "image": {
-          "src": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/151807-37yfQA3ym8PA.jpg",
+          "src": "/images/guides/151807-37yfQA3ym8PA.jpg",
           "alt": "Solo Leveling official key art",
           "caption": "Global webtoon phenomena like Solo Leveling are licensed across official digital platforms including Tappytoon, WEBTOON, and Manta."
         },
@@ -689,7 +689,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "author": "MangaPulse Editorial Staff",
     "publishedAt": "November 28, 2026",
     "readTime": "6 min read",
-    "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/132029-V1x9JAh3G8QK.jpg",
+    "coverImage": "/images/guides/132029-V1x9JAh3G8QK.jpg",
     "tags": [
       "Dandadan",
       "Yukinobu Tatsu",
@@ -741,7 +741,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "Where to Start After the Anime: Chapter Roadmap",
         "image": {
-          "src": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/171018-SpwPNAduszXl.jpg",
+          "src": "/images/guides/171018-SpwPNAduszXl.jpg",
           "alt": "Dandadan official anime adaptation visual by Science Saru",
           "caption": "Science Saru's anime adaptation covers Chapters 1 through 71 across two seasons; readers can start immediately at Chapter 72."
         },
@@ -871,7 +871,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "author": "MangaPulse Editorial Staff",
     "publishedAt": "November 28, 2026",
     "readTime": "7 min read",
-    "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/101517-FrJtb3Th3HtF.jpg",
+    "coverImage": "/images/guides/101517-FrJtb3Th3HtF.jpg",
     "tags": [
       "Manga Licensing",
       "Publishing Industry",
@@ -928,7 +928,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "The International Rights & Distribution Chain",
         "image": {
-          "src": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/106130-4UbnMTU80zur.jpg",
+          "src": "/images/guides/106130-4UbnMTU80zur.jpg",
           "alt": "Official licensed manga publication artwork",
           "caption": "International licensing agreements allow global platforms like MANGA Plus, Viz Media, and K Manga to publish simultaneous translated chapters worldwide."
         },
@@ -989,7 +989,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "author": "MangaPulse Editorial Staff",
     "publishedAt": "November 28, 2026",
     "readTime": "8 min read",
-    "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/30002-3TuoSMl20fUX.jpg",
+    "coverImage": "/images/guides/30002-3TuoSMl20fUX.jpg",
     "tags": [
       "Berserk",
       "Kentaro Miura",
@@ -1093,7 +1093,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "What the Anime Covers (and What It Doesn't)",
         "image": {
-          "src": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/10218-dzK2H746bXEZ.jpg",
+          "src": "/images/guides/10218-dzK2H746bXEZ.jpg",
           "alt": "Berserk Golden Age Arc film trilogy official artwork",
           "caption": "The 2012–2013 Golden Age film trilogy restored key characters omitted from the 1997 anime, including the Skull Knight."
         },
@@ -1169,7 +1169,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "After Miura: The Studio Gaga Continuation",
         "image": {
-          "src": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx30002-Cul4OeN7bYtn.jpg",
+          "src": "/images/guides/bx30002-Cul4OeN7bYtn.jpg",
           "alt": "Berserk Volume 1 official manga cover by Kentaro Miura",
           "caption": "Kentaro Miura's dark fantasy epic continues under Studio Gaga and Kouji Mori, with complete English editions published by Dark Horse."
         },
@@ -1202,7 +1202,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "author": "MangaPulse Editorial Staff",
     "publishedAt": "November 28, 2026",
     "readTime": "6 min read",
-    "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/105398-4UrEhdqZukrg.jpg",
+    "coverImage": "/images/guides/105398-4UrEhdqZukrg.jpg",
     "tags": [
       "Solo Leveling",
       "Solo Leveling Ragnarok",
@@ -1262,7 +1262,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "The Definitive Reading Order",
         "image": {
-          "src": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/151807-37yfQA3ym8PA.jpg",
+          "src": "/images/guides/151807-37yfQA3ym8PA.jpg",
           "alt": "Solo Leveling anime official visual featuring Sung Jinwoo and shadow army",
           "caption": "The 21-chapter epilogue (Chapters 180–200) bridges Sung Jinwoo's completed journey directly into the next generation."
         },
@@ -1312,7 +1312,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "Should You Read the Webnovel Instead?",
         "image": {
-          "src": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx179445-ho0nb7baJ1a5.jpg",
+          "src": "/images/guides/bx179445-ho0nb7baJ1a5.jpg",
           "alt": "Solo Leveling: Ragnarok official manhwa cover featuring Sung Suho",
           "caption": "Solo Leveling: Ragnarok follows Jinwoo's son, Sung Suho, confronting the cosmic Itarim across an ongoing manhwa and complete webnovel."
         },
@@ -1344,7 +1344,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "author": "MangaPulse Editorial Staff",
     "publishedAt": "November 26, 2026",
     "readTime": "11 min read",
-    "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/101517-FrJtb3Th3HtF.jpg",
+    "coverImage": "/images/guides/101517-FrJtb3Th3HtF.jpg",
     "tags": [
       "Jujutsu Kaisen",
       "Culling Game",
@@ -1425,7 +1425,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "author": "MangaPulse Editorial Staff",
     "publishedAt": "November 26, 2026",
     "readTime": "12 min read",
-    "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/119257-RtxJMRCunHXc.jpg",
+    "coverImage": "/images/guides/119257-RtxJMRCunHXc.jpg",
     "tags": [
       "Omniscient Reader",
       "ORV",
@@ -1513,7 +1513,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "author": "MangaPulse Editorial Staff",
     "publishedAt": "November 26, 2026",
     "readTime": "11 min read",
-    "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/30642-MeizzL2WDv6C.jpg",
+    "coverImage": "/images/guides/30642-MeizzL2WDv6C.jpg",
     "tags": [
       "Vinland Saga",
       "Makoto Yukimura",
@@ -1592,7 +1592,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "author": "MangaPulse Editorial Staff",
     "publishedAt": "November 27, 2026",
     "readTime": "12 min read",
-    "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/85143-IKyCdaJKfa2M.jpg",
+    "coverImage": "/images/guides/85143-IKyCdaJKfa2M.jpg",
     "tags": [
       "Tower of God",
       "SIU",
@@ -1665,7 +1665,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "author": "MangaPulse Editorial Staff",
     "publishedAt": "November 27, 2026",
     "readTime": "12 min read",
-    "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/30026-JXfraiazLTQe.jpg",
+    "coverImage": "/images/guides/30026-JXfraiazLTQe.jpg",
     "tags": [
       "Hunter x Hunter",
       "Togashi",
@@ -1750,7 +1750,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "author": "MangaPulse Editorial Staff",
     "publishedAt": "November 27, 2026",
     "readTime": "11 min read",
-    "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/106130-4UbnMTU80zur.jpg",
+    "coverImage": "/images/guides/106130-4UbnMTU80zur.jpg",
     "tags": [
       "Blue Lock",
       "Neo Egoist League",
@@ -1840,7 +1840,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "author": "MangaPulse Editorial Staff",
     "publishedAt": "November 27, 2026",
     "readTime": "11 min read",
-    "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/63327-uaFaG1HAJ0tK.jpg",
+    "coverImage": "/images/guides/63327-uaFaG1HAJ0tK.jpg",
     "tags": [
       "Tokyo Ghoul",
       "Sui Ishida",
@@ -1919,7 +1919,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "author": "MangaPulse Editorial Staff",
     "publishedAt": "November 28, 2026",
     "readTime": "10 min read",
-    "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/108556-iCiPfU0GU4OM.jpg",
+    "coverImage": "/images/guides/108556-iCiPfU0GU4OM.jpg",
     "tags": [
       "Spy x Family",
       "Tatsuya Endo",
