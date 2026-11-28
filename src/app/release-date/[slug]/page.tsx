@@ -12,6 +12,7 @@ import CountdownTimer from "@/components/CountdownTimer";
 import OfficialActions from "@/components/OfficialActions";
 import MangaDetailActions from "@/components/MangaDetailActions";
 import { getVerifiedSchedule } from "@/lib/mangaScheduleDb";
+import { getGuideForManga } from "@/lib/guideMapping";
 import { Clock, Globe, ArrowLeft, Calendar, HelpCircle, CheckCircle, Bookmark, BookOpen, ChevronRight, Sparkles } from "lucide-react";
 
 interface PageProps {
@@ -39,6 +40,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters);
+  const matchingGuide = getGuideForManga(manga.slug, manga.id) || getGuideForManga(slug);
   const isFinished = verified.isFinished || manga.status === "FINISHED";
   const isHiatus = verified.isHiatus || manga.status === "HIATUS";
 
@@ -84,6 +86,7 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
   }
 
   const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters);
+  const matchingGuide = getGuideForManga(manga.slug, manga.id) || getGuideForManga(slug);
   const isFinished = verified.isFinished || manga.status === "FINISHED";
   const isHiatus = verified.isHiatus || manga.status === "HIATUS";
 
@@ -220,6 +223,35 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
           <ChevronRight className="w-3.5 h-3.5" />
         </div>
       </Link>
+
+      {/* Editorial Guide Deep-Dive Callout */}
+      {matchingGuide && (
+        <div className="surface-card rounded-xl p-4 sm:p-5 border border-blue-500/30 bg-gradient-to-r from-blue-950/30 via-[#10141d] to-[#0c0e12] flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+          <div className="space-y-1.5 flex-1">
+            <div className="flex items-center gap-2">
+              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30 uppercase">
+                Editorial Guide
+              </span>
+              <span className="text-xs font-mono text-[#5e6b82]">{matchingGuide.readTime}</span>
+            </div>
+            <Link href={`/guides/${matchingGuide.slug}`} className="block group-hover:text-blue-400 transition-colors">
+              <h3 className="font-bold text-sm sm:text-base text-white">
+                {matchingGuide.title}
+              </h3>
+            </Link>
+            <p className="text-xs text-[#94a1b5] line-clamp-2 leading-relaxed">
+              {matchingGuide.summary}
+            </p>
+          </div>
+          <Link
+            href={`/guides/${matchingGuide.slug}`}
+            className="self-start sm:self-center shrink-0 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-colors flex items-center gap-1.5 shadow-md shadow-blue-500/20"
+          >
+            <span>Read Guide</span>
+            <ChevronRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+      )}
 
       {/* AEO / GEO Direct Answer Card (Answer Engine Optimization for Google AI & Perplexity) */}
       <div className="surface-card rounded-xl p-4 sm:p-5 border border-blue-500/30 bg-gradient-to-r from-blue-950/25 via-[#10141d] to-[#0c0e12] space-y-2.5">

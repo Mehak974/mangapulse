@@ -63,6 +63,50 @@ function renderFormattedText(text: string) {
   return parts.length > 0 ? parts : text;
 }
 
+function toIsoDate(dateStr?: string, fallback: string = "2026-11-28T08:00:00+00:00"): string {
+  if (!dateStr) return fallback;
+  try {
+    const parsed = Date.parse(dateStr);
+    if (!isNaN(parsed)) {
+      return new Date(parsed).toISOString();
+    }
+  } catch {
+    // fallback
+  }
+  return fallback;
+}
+
+function extractFaqs(guide: GuideArticle): { question: string; answer: string }[] {
+  const faqs: { question: string; answer: string }[] = [];
+  for (const section of guide.sections) {
+    const isFaqHeading = /faq|frequently asked/i.test(section.heading);
+    if (section.body) {
+      for (const item of section.body) {
+        const match = item.match(/^\*\*(.+?\?)\*\*\s*(.+)$/);
+        if (match && (isFaqHeading || match[1].length > 10)) {
+          const cleanAnswer = match[2].replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").trim();
+          faqs.push({
+            question: match[1].trim(),
+            answer: cleanAnswer,
+          });
+        }
+      }
+    }
+    if (section.subheadings && isFaqHeading) {
+      for (const sub of section.subheadings) {
+        if (sub.title.endsWith("?")) {
+          const answer = sub.body.join(" ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").trim();
+          faqs.push({
+            question: sub.title.trim(),
+            answer,
+          });
+        }
+      }
+    }
+  }
+  return faqs;
+}
+
 export default async function GuideDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const guide = EDITORIAL_GUIDES.find((g) => g.slug === slug);
@@ -73,14 +117,18 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
     ? EDITORIAL_GUIDES.filter((g) => guide.relatedSlugs?.includes(g.slug))
     : EDITORIAL_GUIDES.filter((g) => g.slug !== guide.slug && g.category === guide.category).slice(0, 3);
 
+  const fullImageUrl = guide.coverImage.startsWith("http")
+    ? guide.coverImage
+    : `${SITE_URL}${guide.coverImage}`;
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": guide.title,
     "description": guide.summary,
-    "image": guide.coverImage,
-    "datePublished": "2026-11-20T08:00:00+00:00",
-    "dateModified": "2026-11-26T12:00:00+00:00",
+    "image": fullImageUrl,
+    "datePublished": toIsoDate(guide.publishedAt, "2026-11-20T08:00:00+00:00"),
+    "dateModified": toIsoDate(guide.lastVerified || guide.publishedAt, "2026-11-28T12:00:00+00:00"),
     "author": {
       "@type": "Organization",
       "name": "MangaPulse Media",
@@ -101,12 +149,61 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
     },
   };
 
+  const faqs = extractFaqs(guide);
+  const faqSchema = faqs.length > 0 ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map((faq) => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer,
+      },
+    })),
+  } : null;
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Guides",
+        "item": `${SITE_URL}/guides`,
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": guide.title,
+        "item": `${SITE_URL}/guides/${guide.slug}`,
+      },
+    ],
+  };
+
   return (
     <article className="max-w-4xl mx-auto px-4 lg:px-8 py-10 space-y-10 text-[#94a1b5]">
       {/* Article Structured Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
       {/* Breadcrumb & Navigation */}
