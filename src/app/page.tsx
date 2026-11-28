@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { fetchPopular, fetchTrending } from "@/lib/anilist";
+import { EDITORIAL_GUIDES, GuideArticle } from "@/data/guidesData";
 import MangaCard from "@/components/MangaCard";
 import CountdownTimer from "@/components/CountdownTimer";
 import WeeklyScheduleSection from "@/components/WeeklyScheduleSection";
@@ -146,6 +147,11 @@ export default async function HomePage() {
     .filter((m) => m.nextAiringChapter && m.status === "RELEASING")
     .slice(0, 3);
 
+  const featuredGuides: GuideArticle[] = [
+    EDITORIAL_GUIDES.find((g) => g.slug === "one-piece-final-saga-reading-guide"),
+    EDITORIAL_GUIDES.find((g) => g.slug === "jujutsu-kaisen-manga-continuation-and-culling-game-guide"),
+  ].filter(Boolean) as GuideArticle[];
+
   return (
     <div className="space-y-16 pb-20 pt-6">
       {/* Section 1: Active Imminent Chapter Countdowns */}
@@ -205,6 +211,76 @@ export default async function HomePage() {
                   />
                 )}
               </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Section 1.5: Featured In-Depth Reading Guides & Arc Chronologies */}
+      {featuredGuides.length > 0 && (
+        <section id="featured-guides" className="max-w-7xl mx-auto px-4 lg:px-8 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#1e2430] gap-2">
+            <div className="flex items-center gap-2.5">
+              <div className="w-7 h-7 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center flex-shrink-0">
+                <BookOpen className="w-4 h-4 text-blue-400" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h2 className="text-base font-bold text-white uppercase tracking-wider text-xs">
+                    Featured Reading Orders & Arc Guides
+                  </h2>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                    EDITORIAL
+                  </span>
+                </div>
+                <p className="text-xs text-[#94a1b5] mt-0.5 hidden sm:block">
+                  In-depth series roadmaps, anime-to-manga bridges, and complete arc chronologies
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/guides"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors whitespace-nowrap self-start sm:self-auto"
+            >
+              <span>Explore All 15 Editorial Guides</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {featuredGuides.map((guide) => (
+              <Link
+                key={guide.slug}
+                href={`/guides/${guide.slug}`}
+                className="group relative rounded-xl bg-[#13171f] hover:bg-[#181d27] border border-[#2a3344] hover:border-[#3d4960] p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 shadow-lg"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                      {guide.category.toUpperCase()}
+                    </span>
+                    <span className="text-[11px] font-mono text-[#94a1b5]">{guide.readTime}</span>
+                  </div>
+                  <div className="space-y-1.5">
+                    <h3 className="font-bold text-sm sm:text-base text-white group-hover:text-blue-400 transition-colors line-clamp-2">
+                      {guide.title}
+                    </h3>
+                    <p className="text-xs text-[#94a1b5] leading-relaxed line-clamp-2">
+                      {guide.summary}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-3 mt-4 border-t border-[#1e2430] flex items-center justify-between text-xs">
+                  <span className="text-[#94a1b5] text-[11px]">
+                    Verified {guide.publishedAt}
+                  </span>
+                  <span className="text-blue-400 font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                    <span>Read Guide</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
         </section>
