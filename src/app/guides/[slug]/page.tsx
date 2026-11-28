@@ -68,8 +68,10 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
   const guide = EDITORIAL_GUIDES.find((g) => g.slug === slug);
   if (!guide) notFound();
 
-  // Related guides excluding current
-  const related = EDITORIAL_GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 3);
+  // Related guides: prefer explicitly configured relatedSlugs, fallback to same category
+  const related = guide.relatedSlugs && guide.relatedSlugs.length > 0
+    ? EDITORIAL_GUIDES.filter((g) => guide.relatedSlugs?.includes(g.slug))
+    : EDITORIAL_GUIDES.filter((g) => g.slug !== guide.slug && g.category === guide.category).slice(0, 3);
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -195,7 +197,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
               </figure>
             )}
 
-            {section.body.map((p, pIdx) => (
+            {section.body?.map((p, pIdx) => (
               <p key={pIdx} className="leading-relaxed text-[#94a1b5]">
                 {renderFormattedText(p)}
               </p>
@@ -264,27 +266,12 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
         ))}
       </div>
 
-      {/* Official Directory Outbound Banner */}
-      <section className="p-6 rounded-2xl bg-gradient-to-r from-blue-950/30 to-[#13171f] border border-blue-500/30 space-y-3">
-        <div className="flex items-center gap-2 text-white font-bold text-sm">
-          <ShieldCheck className="w-4 h-4 text-blue-400" />
-          <span>Track Official Chapter Drops in Real Time</span>
-        </div>
-        <p className="text-xs text-[#94a1b5] leading-relaxed">
-          MangaPulse provides live countdown clocks syncing to weekly Sunday and Tuesday simulpubs on MANGA Plus, Viz Media, and K Manga. All reading links point strictly to authorized publishers.
+      {/* FTC / Amazon Associates Disclosure Note */}
+      <div className="p-4 rounded-xl bg-[#13171f]/80 border border-[#2a3344] text-[11px] text-[#5e6b82] leading-relaxed">
+        <p className="italic">
+          *Affiliate &amp; Editorial Disclosure: MangaPulse is an independent reader-supported publication. When purchasing physical manga volumes, omnibus hardcovers, box sets, or Kindle editions through our Amazon referral links, we may earn an affiliate commission at no extra cost to you. All digital chapter recommendations link strictly to authorized official publishers and creators.
         </p>
-        <div className="pt-1">
-          <Link
-            href="/#schedule"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-400 hover:text-blue-300"
-          >
-            <span>View Weekly Worldwide Release Schedule &rarr;</span>
-          </Link>
-        </div>
-        <p className="text-[11px] text-[#5e6b82] italic pt-2 border-t border-[#1e2430]">
-          *Affiliate Disclosure: MangaPulse participates in the Amazon Services LLC Associates Program. When purchasing physical manga volumes, box sets, or Kindle editions through our Amazon referral links, we may earn an affiliate commission at no extra cost to you.
-        </p>
-      </section>
+      </div>
 
       {/* Related Guides Section */}
       <section className="space-y-4 pt-6 border-t border-[#1e2430]">

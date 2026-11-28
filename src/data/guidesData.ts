@@ -5,16 +5,18 @@ export interface GuideArticle {
   category: "Industry Guide" | "Reading Guide" | "Platform Comparison" | "Series Analysis" | "Industry Analysis";
   author: string;
   publishedAt: string;
+  lastVerified?: string;
   readTime: string;
   coverImage: string;
   tags: string[];
+  relatedSlugs?: string[];
   sections: {
     heading: string;
     subheadings?: {
       title: string;
       body: string[];
     }[];
-    body: string[];
+    body?: string[];
     callout?: {
       title: string;
       text: string;
@@ -195,7 +197,13 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
           "Related reading: [Where to read Korean manhwa legally →](/guides/where-to-legally-read-korean-manhwa-guide)"
         ]
       }
-    ]
+    ],
+    "relatedSlugs": [
+      "digital-manga-licensing-and-scanlation-impact",
+      "where-to-legally-read-korean-manhwa-guide",
+      "chainsaw-man-reading-order-and-release-guide"
+    ],
+    "lastVerified": "November 2026"
   },
   {
     "slug": "chainsaw-man-reading-order-and-release-guide",
@@ -444,9 +452,15 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
           "Related reading: [Where to read Jujutsu Kaisen after the anime →](/guides/jujutsu-kaisen-manga-continuation-and-culling-game-guide)"
         ]
       }
-    ]
+    ],
+    "relatedSlugs": [
+      "dandadan-manga-guide-and-simulpub-timing",
+      "jujutsu-kaisen-manga-continuation-and-culling-game-guide",
+      "official-manga-simulpub-guide-2026"
+    ],
+    "lastVerified": "November 2026"
   },
-{
+  {
     "slug": "one-piece-final-saga-reading-guide",
     "title": "One Piece Final Saga Reading Guide: Egghead Island, Elbaf, and the Road to Laugh Tale",
     "summary": "Navigate the climactic final era of Eiichiro Oda's record-breaking epic: the Void Century revelations, the 5 Elders, Elbaf lore, and where to catch up on official simulpubs.",
@@ -496,7 +510,13 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
           "• Viz Shonen Jump App: The premier archive option in the United States and Canada, granting access to all 1,130+ chapters for $2.99/month."
         ]
       }
-    ]
+    ],
+    "relatedSlugs": [
+      "hunter-x-hunter-succession-contest-arc-guide",
+      "chainsaw-man-reading-order-and-release-guide",
+      "official-manga-simulpub-guide-2026"
+    ],
+    "lastVerified": "November 2026"
   },
   {
     "slug": "where-to-legally-read-korean-manhwa-guide",
@@ -679,7 +699,13 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
           "Related reading: [Legal manga simulpubs →](/guides/official-manga-simulpub-guide-2026)"
         ]
       }
-    ]
+    ],
+    "relatedSlugs": [
+      "solo-leveling-to-ragnarok-sequel-reading-guide",
+      "tower-of-god-complete-reading-order-and-lore-guide",
+      "omniscient-readers-viewpoint-webtoon-vs-webnovel-guide"
+    ],
+    "lastVerified": "November 2026"
   },
   {
     "slug": "dandadan-manga-guide-and-simulpub-timing",
@@ -861,7 +887,13 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
           "Related reading: [Chainsaw Man reading guide →](/guides/chainsaw-man-reading-order-and-release-guide)"
         ]
       }
-    ]
+    ],
+    "relatedSlugs": [
+      "chainsaw-man-reading-order-and-release-guide",
+      "spy-x-family-complete-arc-roadmap-and-canon-timeline",
+      "official-manga-simulpub-guide-2026"
+    ],
+    "lastVerified": "November 2026"
   },
   {
     "slug": "digital-manga-licensing-and-scanlation-impact",
@@ -979,7 +1011,13 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
           "**Why isn't every series licensed everywhere?** Licenses are negotiated on a territory-by-territory basis, so regional availability varies."
         ]
       }
-    ]
+    ],
+    "relatedSlugs": [
+      "official-manga-simulpub-guide-2026",
+      "where-to-legally-read-korean-manhwa-guide",
+      "berserk-reading-order-and-arc-chronology-guide"
+    ],
+    "lastVerified": "November 2026"
   },
   {
     "slug": "berserk-reading-order-and-arc-chronology-guide",
@@ -1192,7 +1230,13 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
           "Related reading: [Vinland Saga reading guide →](/guides/vinland-saga-reading-guide-the-four-major-sagas)"
         ]
       }
-    ]
+    ],
+    "relatedSlugs": [
+      "vinland-saga-reading-guide-the-four-major-sagas",
+      "tokyo-ghoul-and-tokyo-ghoul-re-complete-reading-guide",
+      "chainsaw-man-reading-order-and-release-guide"
+    ],
+    "lastVerified": "November 2026"
   },
   {
     "slug": "solo-leveling-to-ragnarok-sequel-reading-guide",
@@ -1334,653 +1378,1603 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
           "Related reading: [Where to read manhwa legally →](/guides/where-to-legally-read-korean-manhwa-guide)"
         ]
       }
-    ]
+    ],
+    "relatedSlugs": [
+      "tower-of-god-complete-reading-order-and-lore-guide",
+      "omniscient-readers-viewpoint-webtoon-vs-webnovel-guide",
+      "where-to-legally-read-korean-manhwa-guide"
+    ],
+    "lastVerified": "November 2026"
   },
   {
     "slug": "jujutsu-kaisen-manga-continuation-and-culling-game-guide",
-    "title": "Where to Read Jujutsu Kaisen After the Anime: Complete Culling Game & Shinjuku Showdown Guide",
-    "summary": "Exactly which chapter to start Jujutsu Kaisen after Shibuya Incident Season 2, a complete breakdown of Kenjaku's Culling Game rules, and the climactic Shinjuku Showdown.",
+    "title": "Jujutsu Kaisen Manga Guide: Where to Start After Season 3, Every Arc & Chapter Range",
+    "summary": "Finished Season 3? Pick up the Jujutsu Kaisen manga at chapter 178. Complete arc table with chapter ranges, anime-to-manga map, the Modulo sequel and where to read officially.",
     "category": "Reading Guide",
     "author": "MangaPulse Editorial Staff",
-    "publishedAt": "November 26, 2026",
-    "readTime": "11 min read",
+    "publishedAt": "November 28, 2026",
+    "lastVerified": "November 2026",
+    "readTime": "7 min read",
     "coverImage": "/images/guides/101517-FrJtb3Th3HtF.jpg",
     "tags": [
       "Jujutsu Kaisen",
       "Culling Game",
       "Gege Akutami",
-      "Shonen Jump",
-      "Simulpub"
+      "Shinjuku Showdown",
+      "Reading Order",
+      "MAPPA"
+    ],
+    "relatedSlugs": [
+      "chainsaw-man-reading-order-and-release-guide",
+      "dandadan-manga-guide-and-simulpub-timing",
+      "tokyo-ghoul-and-tokyo-ghoul-re-complete-reading-guide"
     ],
     "sections": [
       {
-        "heading": "1. The Anime-to-Manga Transition: Chapter 138",
+        "heading": "Jujutsu Kaisen Manga Guide: Where to Start After the Anime",
         "body": [
-          "The conclusion of MAPPA's Jujutsu Kaisen Season 2 (The Shibuya Incident Arc) adapts the manga up through Chapter 137. Readers eager to know what happens next should begin directly at Chapter 138, which marks the start of the Itadori Extermination Arc and sets the stage for the Culling Game.",
-          "Chapter 138 immediately throws readers into the chaotic political aftermath of Shibuya: Gojo Satoru is sealed and declared an exile, Principal Yaga is sentenced to death, and Special Grade sorcerer Yuta Okkotsu returns from Africa under a binding vow to execute Yuji Itadori for Sukuna's atrocities."
-        ]
-      },
-      {
-        "heading": "2. The Complete Post-Shibuya Arc Roadmap",
-        "body": [
-          "Here is the precise reading roadmap from Shibuya through the series climax:"
+          "Gege Akutami's Jujutsu Kaisen is complete. The manga ran from March 2018 to late September 2024 and ended with chapter 271, so you can read the whole story now with no waiting for new chapters.",
+          "The anime has adapted a large part of it, with more to come. This guide shows exactly where each season stops, so you can pick up the manga from the right chapter.",
+          "Spoilers note: Arc names only. No plot or character outcomes are revealed below."
         ],
         "table": {
           "headers": [
-            "Arc Name",
-            "Chapter Range",
-            "Key Events & Focus"
+            "Attribute",
+            "Details"
           ],
           "rows": [
             [
-              "Itadori Extermination Arc",
-              "Chapters 138–143",
-              "Yuta hunts Yuji; Choso defends his brother; Megumi requests Yuji's help"
+              "Creator",
+              "Gege Akutami"
             ],
             [
-              "Perfect Preparation Arc",
-              "Chapters 144–158",
-              "Maki's massacre of the Zen'in Clan; recruiting Kinji Hakari at the fight club"
+              "Manga status",
+              "Complete, 271 chapters in 30 volumes"
             ],
             [
-              "Culling Game: Tokyo Colonies",
-              "Chapters 159–175",
-              "Hiromi Higuruma's domain court; Megumi vs Reggie Star; Angel's revelation"
+              "Serialization",
+              "Weekly Shonen Jump, March 2018 – September 2024"
             ],
             [
-              "Culling Game: Sendai & Sakurajima",
-              "Chapters 176–198",
-              "Yuta's four-way battle; Maki reaches Toji's zero-cursed-energy enlightenment"
+              "Prequel",
+              "Jujutsu Kaisen 0 (separate volume & 2021 film)"
             ],
             [
-              "Shinjuku Showdown Arc",
-              "Chapters 221–271",
-              "Gojo vs Sukuna; Kashimo, Yuta, Higuruma, and Yuji's multi-wave assault"
+              "Sequel / Spin-off",
+              "Jujutsu Kaisen Modulo (story by Akutami, art by Yuji Iwasaki)"
+            ],
+            [
+              "Anime Adaptations",
+              "Season 1 (2020), Season 2 (2023), Season 3 Part 1 (Jan–Mar 2026)"
             ]
           ]
         }
       },
       {
-        "heading": "3. Decoding the Culling Game: Kenjaku's 8 Master Rules",
+        "heading": "Where to Start After the Anime",
         "body": [
-          "Kenjaku's Culling Game is not merely a deathmatch—it is a massive cursed ritual designed to optimize cursed energy across Japan and force humanity's merger with Master Tengen.",
-          "Understanding the rules is crucial: 1. Players must declare participation within 19 days. 2. Failure results in cursed technique removal (death). 3. Non-players entering a barrier become players. 4. Killing sorcerers awards 5 points, killing civilians awards 1 point. 5. Spending 100 points allows a player to negotiate adding a new rule with the Game Master.",
-          "The high-stakes battles featuring modern prodigies (Hakari, Higuruma) and ancient resurrected sorcerers (Kashimo, Ryu Ishigoori, Takako Uro) deliver the most complex domain expansion interactions in modern manga."
+          "Season 3 Part 1 ends around chapter 177. Chapter numbers can differ slightly depending on how a platform splits chapters, so check the preceding chapter's events if you want to be sure."
+        ],
+        "table": {
+          "headers": [
+            "You've watched…",
+            "Start the manga at…"
+          ],
+          "rows": [
+            [
+              "Nothing",
+              "Chapter 1"
+            ],
+            [
+              "Season 1",
+              "Chapter 65"
+            ],
+            [
+              "Season 2",
+              "Chapter 137"
+            ],
+            [
+              "Season 3 Part 1",
+              "About chapter 178"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Every Arc, with Chapter Ranges",
+        "image": {
+          "src": "/images/guides/101517-FrJtb3Th3HtF.jpg",
+          "alt": "Jujutsu Kaisen key visual featuring Yuji Itadori and Jujutsu Tech sorcerers",
+          "caption": "From the Shibuya Incident into the Culling Game and Shinjuku Showdown, Akutami's modern dark fantasy spans 271 chapters."
+        },
+        "body": [
+          "Arc boundaries differ by a chapter or two between sources (for example, the Culling Game is listed as ending at 221 or 222). The ranges below are the most common official breakdowns.",
+          "Jujutsu Kaisen 0, the prequel, is a separate volume that has also been adapted as a 2021 film. You can read it any time, but most people read it after the first arc or after the main series."
+        ],
+        "table": {
+          "headers": [
+            "Arc",
+            "Chapters",
+            "Anime Coverage"
+          ],
+          "rows": [
+            [
+              "Introduction",
+              "1–5",
+              "Season 1"
+            ],
+            [
+              "Cursed Womb",
+              "6–9",
+              "Season 1"
+            ],
+            [
+              "Cursed Training",
+              "10–18",
+              "Season 1"
+            ],
+            [
+              "Vs. Mahito",
+              "19–31",
+              "Season 1"
+            ],
+            [
+              "Kyoto Goodwill Event",
+              "32–54",
+              "Season 1"
+            ],
+            [
+              "Death Painting",
+              "55–64",
+              "Season 1"
+            ],
+            [
+              "Hidden Inventory (Gojo's Past)",
+              "65–79",
+              "Season 2"
+            ],
+            [
+              "Shibuya Incident",
+              "79–136",
+              "Season 2"
+            ],
+            [
+              "Itadori's Extermination",
+              "137–143",
+              "Season 3"
+            ],
+            [
+              "Perfect Preparation",
+              "144–158",
+              "Season 3"
+            ],
+            [
+              "Culling Game",
+              "159–221",
+              "Season 3 Part 1 covers the first half"
+            ],
+            [
+              "Shinjuku Showdown",
+              "222–271",
+              "Not yet adapted"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "What's Next in the Anime & Jujutsu Kaisen Modulo",
+        "body": [
+          "• **Season 3 Part 1**: The Culling Game Part 1 aired as 12 episodes from January 8 to March 26, 2026.",
+          "• **Season 3 Part 2 (Season 4)**: Announced the day the Part 1 finale aired, and MAPPA has it in active production. No official premiere date has been confirmed yet.",
+          "• **Jujutsu Kaisen: Execution**: A theatrical compilation film of the Shibuya Incident premiered in Japan on November 7, 2025, and included the first two Culling Game episodes.",
+          "• **Jujutsu Kaisen Modulo**: A short sequel from the original universe, with the story written by Gege Akutami and art by Yuji Iwasaki. It began in September 2025. Check official publisher pages for current status and international releases."
         ]
       },
       {
-        "heading": "4. Official Digital Simulpub Reading on MANGA Plus",
+        "heading": "Where to Read Jujutsu Kaisen Officially & FAQ",
         "body": [
-          "All official chapters of Jujutsu Kaisen are published simultaneously worldwide on Shueisha's MANGA Plus service and the Viz Media Shonen Jump platform every Sunday at 15:00 UTC (10:00 AM EST / 00:00 JST Monday).",
-          "The three latest chapters are always 100% free to read without registration. Viz Media's $2.99/mo subscription provides access to the complete 271-chapter archive in high-resolution digital formatting."
-        ]
+          "For complete platform comparisons, check our [simulpub guide](/guides/official-manga-simulpub-guide-2026).",
+          "**Is the Jujutsu Kaisen manga finished?** Yes. It concluded in late September 2024 with chapter 271.",
+          "**Where does Season 3 end in the manga?** Around chapter 177. Start reading at chapter 178.",
+          "**When is Season 4 or Culling Game Part 2?** It is currently in production at MAPPA; no release date has been confirmed.",
+          "**How many chapters are in the Culling Game arc?** Approximately 63 chapters, spanning from chapter 159 to 221.",
+          "**Do I need to read Jujutsu Kaisen 0?** It is optional but adds vital emotional context for Yuta Okkotsu and Suguru Geto.",
+          "**Is the manga identical to the anime?** They follow the exact same storyline, though MAPPA expands action sequences and reorders minor scenes for cinematic pacing."
+        ],
+        "table": {
+          "headers": [
+            "Option",
+            "Best for",
+            "Link"
+          ],
+          "rows": [
+            [
+              "MANGA Plus",
+              "Free first and latest chapters, plus MAX subscription",
+              "[mangaplus.shueisha.co.jp](https://mangaplus.shueisha.co.jp)"
+            ],
+            [
+              "Shonen Jump (Viz)",
+              "Complete 271-chapter digital archive in English",
+              "[viz.com/shonen-jump](https://www.viz.com/shonen-jump)"
+            ],
+            [
+              "Print and digital volumes",
+              "Owning physical volumes and box sets",
+              "[Amazon (Jujutsu Kaisen Volumes)](https://www.amazon.com/s?k=Jujutsu+Kaisen+manga+volume&i=stripbooks&tag=mangapulse-20)"
+            ],
+            [
+              "Library apps",
+              "Borrowing volumes for free with library card",
+              "[Libby](https://libbyapp.com) · [Hoopla](https://www.hoopladigital.com)"
+            ],
+            [
+              "Anime (Seasons 1–3 Part 1)",
+              "Watching the animated series",
+              "[Crunchyroll](https://www.crunchyroll.com)"
+            ]
+          ]
+        }
       }
     ]
   },
   {
     "slug": "omniscient-readers-viewpoint-webtoon-vs-webnovel-guide",
-    "title": "Omniscient Reader's Viewpoint (ORV): Webtoon vs Webnovel Differences & Arc Roadmap",
-    "summary": "An in-depth guide to sing N song's modern meta-fiction phenomenon: scenario progression, Dokja Kim's Fourth Wall, webtoon pacing compared to the 551-chapter webnovel, and official translation sources.",
-    "category": "Series Analysis",
+    "title": "Omniscient Reader's Viewpoint: Webtoon vs Novel, Season 2 Status & Where to Read (2026)",
+    "summary": "Should you read the Omniscient Reader's Viewpoint webtoon or the novel? How far each has gone, Season 2's return, English print volumes and where to read officially.",
+    "category": "Reading Guide",
     "author": "MangaPulse Editorial Staff",
-    "publishedAt": "November 26, 2026",
-    "readTime": "12 min read",
+    "publishedAt": "November 28, 2026",
+    "lastVerified": "November 2026",
+    "readTime": "6 min read",
     "coverImage": "/images/guides/119257-RtxJMRCunHXc.jpg",
     "tags": [
       "Omniscient Reader",
-      "ORV",
       "Webtoon",
       "Webnovel",
-      "Korean Manhwa"
+      "singNsong",
+      "REDICE Studio",
+      "Ize Press"
+    ],
+    "relatedSlugs": [
+      "tower-of-god-complete-reading-order-and-lore-guide",
+      "solo-leveling-to-ragnarok-sequel-reading-guide",
+      "where-to-legally-read-korean-manhwa-guide"
     ],
     "sections": [
       {
-        "heading": "1. The Premise: The Only Reader in an Apocalyptic Reality",
+        "heading": "Omniscient Reader's Viewpoint: Webtoon vs Novel in 2026",
         "body": [
-          "Omniscient Reader's Viewpoint (ORV) tells the story of Dokja Kim, an unremarkable office contractor whose sole solace in life was reading an obscure 3,149-chapter web novel titled 'Three Ways to Survive in a Ruined World' (TWSA). The instant the novel concludes, reality disintegrates as the fictional scenarios manifest in modern Seoul under the sadistic supervision of Dokbi stream broadcasters.",
-          "Armed with complete meta-knowledge of every scenario, item location, and character fate, Dokja manipulates the narrative stream while protecting the original novel's hardened protagonist, Yoo Joonghyuk.",
-          "What elevates ORV above conventional system regression stories is its profound philosophical meditation on the relationship between author, reader, and fictional protagonist."
-        ]
-      },
-      {
-        "heading": "2. Webtoon Adaptation vs. 551-Chapter Original Webnovel",
-        "body": [
-          "Illustrated by Sleepy-C under REDICE Studio, the webtoon adaptation is celebrated for its breathtaking visual pacing and dynamic action choreography. However, readers should understand the structural conversion ratio:",
-          "• Chapter Conversion Ratio: The webtoon adapts approximately 1 to 1.3 webnovel chapters per webtoon episode. At episode 240, the comic covers roughly Chapter 210 of the 551-chapter webnovel.",
-          "• Internal Monologues: The original Munpia novel features extensive philosophical internal monologues regarding Dokja's psychological trauma and the protective nature of his 'Fourth Wall' skill that are necessarily streamlined visually in comic panels.",
-          "• Name Localization: Official translations maintain consistent naming conventions (Dokja Kim, Yoo Joonghyuk, Han Sooyoung, Shin Yoosung), unlike early unofficial fan translations."
-        ]
-      },
-      {
-        "heading": "3. Major Scenario Arcs Progression",
-        "body": [
-          "Below is the strategic progression of key scenarios in the narrative:"
+          "Omniscient Reader's Viewpoint (often shortened to ORV) follows Kim Dokja, an ordinary office worker whose only comfort was a long-running web novel titled Three Ways to Survive in a Ruined World. On the day it ends after over 3,000 chapters, its apocalyptic scenarios abruptly begin happening in real life—and he is the only reader who knows how the world ends.",
+          "It exists as both a complete Korean web novel and an ongoing serialized webtoon, and they stand at very different narrative milestones. This guide explains which to read first and where each format stands.",
+          "Spoilers note: Premise only. No scenario or plot outcomes are revealed below."
         ],
         "table": {
           "headers": [
-            "Scenario / Arc",
-            "Webnovel Ch.",
-            "Webtoon Ep.",
-            "Core Narrative Objective"
+            "Format",
+            "Web Novel",
+            "Webtoon"
           ],
           "rows": [
             [
-              "Subway Car & Bridge",
-              "Ch. 1–15",
-              "Ep. 1–13",
-              "Initial survival; killing an organism to pass the 1st scenario"
+              "Author",
+              "singNsong (Sing Shong)",
+              "Adapted from the novel by REDICE Studio"
             ],
             [
-              "Chungmuro & Green Zone",
-              "Ch. 16–35",
-              "Ep. 14–32",
-              "Securing landlord territory; alliance with Yoo Joonghyuk"
+              "Artist",
+              "None (Prose novel)",
+              "Sleepy-C (REDICE Studio)"
             ],
             [
-              "Absolute Throne Arc",
-              "Ch. 66–75",
-              "Ep. 63–72",
-              "Dokja destroys the Absolute Throne to refuse constellational enslavement"
+              "Status",
+              "Complete, 551 main chapters (2018–2020) + side stories",
+              "Ongoing, Season 2 began November 24, 2026"
             ],
             [
-              "Disaster of Floods (Shin Yoosung)",
-              "Ch. 93–108",
-              "Ep. 90–105",
-              "Taming the 5th scenario beast; confronting Shin Yoosung's future trauma"
+              "Narrative Progress",
+              "100% of the core story complete",
+              "About 49% of the novel at the end of Season 1"
             ],
             [
-              "Dark Castle & Demon Realm",
-              "Ch. 143–188",
-              "Ep. 140–185",
-              "73rd Demon King scenario; Dokja's heroic sacrifice and exile"
+              "Official English",
+              "Ize Press physical novel editions",
+              "WEBTOON app and Ize Press print graphic novels"
             ]
           ]
         }
       },
       {
-        "heading": "4. Where to Read Legally",
+        "heading": "Webtoon or Novel: Which Should You Read First?",
         "body": [
-          "The official English webtoon is serialized weekly on LINE Webtoon. The complete original webnovel is officially localized on Webnovel. Ize Press publishes collector full-color physical webtoon volumes in English, available on [Amazon](https://www.amazon.com/s?k=Omniscient+Reader+Viewpoint+novel+manhwa&i=stripbooks&tag=mangapulse-20)."
+          "A spoiler warning: the webtoon is only about halfway through the story (roughly 49%), so reading the novel will reveal major future scenario outcomes. If you want to experience the visual cliffhangers in pure sequence, stick with the comic.",
+          "The webtoon also trims some of Kim Dokja's deeper philosophical inner monologues, so novel readers note that the prose provides unmatched psychological depth for the characters' motivations."
+        ],
+        "table": {
+          "headers": [
+            "If you want…",
+            "Choose…"
+          ],
+          "rows": [
+            [
+              "Free reading in English with stunning full-color art",
+              "The webtoon on WEBTOON"
+            ],
+            [
+              "The complete story from beginning to end right now",
+              "The novel (Munpia / Ize Press)"
+            ],
+            [
+              "To avoid comic spoilers and enjoy weekly surprises",
+              "Stay with the webtoon as Season 2 releases"
+            ],
+            [
+              "A physical collector edition on your bookshelf",
+              "Ize Press volumes of either format"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Where the Webtoon & Novel Stand",
+        "image": {
+          "src": "/images/guides/119257-RtxJMRCunHXc.jpg",
+          "alt": "Kim Dokja and Yoo Joonghyuk in Omniscient Reader official art",
+          "caption": "Season 1 concluded at Episode 311; Season 2 officially launched November 24, 2026 starting from Episode 312."
+        },
+        "body": [
+          "• **Webtoon Season 1**: Concluded at chapter 311 in June 2026 after adapting nearly half the original webnovel.",
+          "• **Webtoon Season 2**: Began serialization on November 24, 2026, picking up directly with chapter 312.",
+          "• **English Scheduling**: English chapters release weekly on Tuesdays on WEBTOON.",
+          "• **The Web Novel**: The original ran on Munpia from January 2018 to January 2020, ending its main storyline at 551 chapters. A sequel series of side stories began in February 2024. The revised Korean e-book encompasses 20 volumes.",
+          "• **English Print Releases**: Ize Press has been publishing full-color webtoon volumes since 2023 (Volume 12 arrived October 2026, Volume 13 scheduled January 2027). The English prose novel from Ize Press launched in July 2025 (Volume 5 scheduled November 2026).",
+          "• **Anime Adaptation**: Aniplex and Crunchyroll officially announced a television anime adaptation at Anime Expo 2024. Production is underway with no confirmed premiere date."
         ]
+      },
+      {
+        "heading": "Where to Read Officially & FAQ",
+        "body": [
+          "For broader webtoon apps and token economies, check our [Korean manhwa platform guide](/guides/where-to-legally-read-korean-manhwa-guide).",
+          "**Is Omniscient Reader's Viewpoint finished?** The original novel is complete. The webtoon is ongoing, with Season 2 launching November 24, 2026.",
+          "**How much of the novel has the comic adapted?** Approximately 49% through the end of Season 1 (chapter 311).",
+          "**Is it on WEBTOON in English?** Yes, titled Omniscient Reader, updated weekly on Tuesdays.",
+          "**Can I read the novel in English?** Yes, via Ize Press's official physical volumes and authorized e-books.",
+          "**Is there an anime adaptation?** Yes, an anime has been greenlit by Aniplex and Crunchyroll, currently in production."
+        ],
+        "table": {
+          "headers": [
+            "Format",
+            "Where to Read",
+            "Link"
+          ],
+          "rows": [
+            [
+              "Webtoon (English, free)",
+              "WEBTOON (as Omniscient Reader)",
+              "[webtoons.com](https://www.webtoons.com)"
+            ],
+            [
+              "Webtoon (Print volumes)",
+              "Ize Press collector paperbacks",
+              "[Amazon (ORV Graphic Novels)](https://www.amazon.com/s?k=Omniscient+Reader+Viewpoint+novel+manhwa&i=stripbooks&tag=mangapulse-20)"
+            ],
+            [
+              "Novel (English print)",
+              "Ize Press official translated novel",
+              "[Amazon (ORV Novel)](https://www.amazon.com/s?k=Omniscient+Reader+Viewpoint+novel+ize+press&i=stripbooks&tag=mangapulse-20)"
+            ],
+            [
+              "Library borrowing",
+              "Free digital volumes with library card",
+              "[Libby](https://libbyapp.com) · [Hoopla](https://www.hoopladigital.com)"
+            ],
+            [
+              "Korean original",
+              "Naver Webtoon & Munpia",
+              "Official Korean Apps"
+            ]
+          ]
+        }
       }
     ]
   },
   {
     "slug": "vinland-saga-reading-guide-the-four-major-sagas",
-    "title": "Vinland Saga Arc Progression: Understanding the 4 Major Sagas & Thorfinn's Pacifist Journey",
-    "summary": "Makoto Yukimura's historical epic deconstructed: War Arc (Prologue), Slave Arc (Farmland), Eastern Expedition Arc, and the final Vinland Settlement Arc.",
-    "category": "Series Analysis",
+    "title": "Vinland Saga Reading Guide: The Four Arcs, Chapter Ranges & Where to Start After Season 2",
+    "summary": "Finished Vinland Saga Season 2? Continue the manga at chapter 100. All four arcs with chapter ranges, anime coverage, Season 3 status and official places to read the completed series.",
+    "category": "Reading Guide",
     "author": "MangaPulse Editorial Staff",
-    "publishedAt": "November 26, 2026",
-    "readTime": "11 min read",
+    "publishedAt": "November 28, 2026",
+    "lastVerified": "November 2026",
+    "readTime": "6 min read",
     "coverImage": "/images/guides/30642-MeizzL2WDv6C.jpg",
     "tags": [
       "Vinland Saga",
       "Makoto Yukimura",
-      "Historical Manga",
-      "Seinen",
-      "Reading Guide"
+      "Thorfinn",
+      "Farmland Arc",
+      "Reading Order",
+      "Kodansha"
+    ],
+    "relatedSlugs": [
+      "berserk-reading-order-and-arc-chronology-guide",
+      "tokyo-ghoul-and-tokyo-ghoul-re-complete-reading-guide",
+      "chainsaw-man-reading-order-and-release-guide"
     ],
     "sections": [
       {
-        "heading": "1. The Structural Architecture of Vinland Saga",
+        "heading": "Vinland Saga Reading Guide: Four Arcs & Where to Start",
         "body": [
-          "Serialized originally in Weekly Shonen Magazine before transitioning to Kodansha's monthly Monthly Afternoon, Makoto Yukimura conceived Vinland Saga as a four-act exploration of violence, atonement, and societal peace during the Viking Age (c. 1013–1025 CE).",
-          "The series shifts fundamentally across its four sagas: 1. The War Arc (Chapters 1–54), 2. The Slave Arc / Farmland (Chapters 55–99), 3. The Eastern Expedition Arc / Baltic Sea War (Chapters 100–166), and 4. The Vinland Arc (Chapter 167 to the conclusion)."
-        ]
-      },
-      {
-        "heading": "2. The Four Distinct Eras Table",
-        "body": [
-          "Yukimura's narrative evolution is illustrated across the four major eras:"
+          "Makoto Yukimura's Vinland Saga is a historical epic set in the early 11th century. It begins as a visceral Viking revenge story and matures into an unforgettable meditation on violence, trauma, atonement, and the arduous pursuit of peace.",
+          "The manga is completely finished: it concluded on July 25, 2025 with chapter 220, spanning 29 collected volumes over 20 years of serialization. The acclaimed anime adaptation has covered roughly half of Thorfinn's life so far.",
+          "Spoilers note: None beyond arc names, chapter boundaries, and thematic tone."
         ],
         "table": {
           "headers": [
-            "Saga / Arc Name",
-            "Chapter Range",
-            "Tone / Genre",
-            "Thorfinn's State & Philosophy"
+            "Attribute",
+            "Details"
           ],
           "rows": [
             [
-              "1. War Arc (Prologue)",
-              "Chapters 1–54",
-              "Brutal Historical Action",
-              "Vengeance-driven teenage soldier consumed by Askeladd's duel obsession"
+              "Creator",
+              "Makoto Yukimura"
             ],
             [
-              "2. Slave Arc (Farmland)",
-              "Chapters 55–99",
-              "Psychological Drama",
-              "Traumatized slave on Ketil's farm; spiritual rebirth; 'I have no enemies'"
+              "Magazine",
+              "Weekly Shonen Magazine (early), then Kodansha's Monthly Afternoon"
             ],
             [
-              "3. Eastern Expedition Arc",
-              "Chapters 100–166",
-              "Merchant Adventure & Baltic War",
-              "Trading narwhal horns to fund a pacifist settlement; confronting Jomsvikings"
+              "Status",
+              "Complete, 220 chapters in 29 volumes"
             ],
             [
-              "4. Vinland Settlement Arc",
-              "Chapters 167–216+",
-              "Historical Tragedy & Realism",
-              "Founding Arnheid's Village in North America; native coexistence tensions"
+              "Final Chapter",
+              "Published July 25, 2025; final volume followed September 2025"
+            ],
+            [
+              "Anime Seasons",
+              "Season 1 (2019, 24 eps by WIT), Season 2 (2023, 24 eps by MAPPA)"
+            ],
+            [
+              "Season 3 Status",
+              "Not officially announced (author debunked early rumors in Jan 2026)"
+            ],
+            [
+              "English Publisher",
+              "Kodansha USA (Deluxe hardcover omnibus and digital)"
             ]
           ]
         }
       },
       {
-        "heading": "3. From Revenge to Pacifism: The Farmland Turning Point",
+        "heading": "The Four Arcs & Chapter Ranges",
         "body": [
-          "While the first arc captivated readers with brutal combat and Askeladd's masterstroke political intrigue, the Slave Arc subverts standard action expectations. Stripped of his daggers and enslaved on Ketil's farm, Thorfinn is forced to confront the hundreds of souls he slaughtered as an unthinking soldier.",
-          "Yukimura uses this quiet agricultural setting to deliver manga's most profound philosophical examination of guilt, introducing Thorfinn's vow of total non-violence and his quest to create a land free of slavery and war across the western sea."
-        ]
+          "Sources occasionally differ by one chapter on the boundary between Arcs 2 and 3 (chapter 99 vs 100). If you are picking up directly from Season 2, start at chapter 100."
+        ],
+        "table": {
+          "headers": [
+            "#",
+            "Arc",
+            "Chapters",
+            "Volumes",
+            "Tone",
+            "Anime"
+          ],
+          "rows": [
+            [
+              "1",
+              "War (Prologue)",
+              "1–54",
+              "1–8",
+              "Brutal historical action, mercenary revenge",
+              "Season 1"
+            ],
+            [
+              "2",
+              "Slave (Farmland)",
+              "55–99",
+              "8–14",
+              "Quiet, deeply emotional psychological drama",
+              "Season 2"
+            ],
+            [
+              "3",
+              "Eastern Expedition",
+              "100–166",
+              "15–21",
+              "Epic nautical trade, adventure, regional conflict",
+              "Not adapted"
+            ],
+            [
+              "4",
+              "Vinland",
+              "167–220",
+              "22–29",
+              "Settlement, philosophical climax, and legacy",
+              "Not adapted"
+            ]
+          ]
+        }
       },
       {
-        "heading": "4. Official English Releases & Kodansha Licensing",
+        "heading": "Where to Start After the Anime & Will There Be Season 3?",
+        "image": {
+          "src": "/images/guides/30642-MeizzL2WDv6C.jpg",
+          "alt": "Thorfinn Karlsefni portrait from Vinland Saga",
+          "caption": "Season 1 covers chapters 1–54; Season 2 concludes at chapter 99. The Eastern Expedition begins at Chapter 100."
+        },
         "body": [
-          "In English, Kodansha USA publishes Vinland Saga in premium 2-in-1 hardcover editions as well as digital volume releases on [Amazon (Vinland Saga Deluxe)](https://www.amazon.com/s?k=Vinland+Saga+Deluxe+Edition&i=stripbooks&tag=mangapulse-20), Kindle, and BookWalker. Active monthly chapters release via Kodansha's digital K Manga service."
-        ]
+          "• **Finished Nothing**: Start at Chapter 1, or watch Season 1 first.",
+          "• **Finished Season 1**: Start at Chapter 55 (the Slave/Farmland arc).",
+          "• **Finished Seasons 1 & 2**: Start at Chapter 100 (the Eastern Expedition arc).",
+          "**Season 3 Status**: As of 2026, no Season 3 has been officially greenlit. When rumors surfaced that production was quietly underway, creator Makoto Yukimura clarified on X that no official production updates had reached him. Because the manga is 100% complete, the entire source material is ready whenever the animation committee moves forward."
+        ],
+        "table": {
+          "headers": [
+            "You've watched…",
+            "Start the manga at…"
+          ],
+          "rows": [
+            [
+              "Nothing",
+              "Chapter 1 (or watch Season 1 first)"
+            ],
+            [
+              "Season 1",
+              "Chapter 55"
+            ],
+            [
+              "Seasons 1 and 2",
+              "Chapter 100"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Where to Read Vinland Saga Officially & FAQ",
+        "body": [
+          "**Is Vinland Saga finished?** Yes. The manga concluded with chapter 220 in July 2025.",
+          "**Where does Season 2 end?** At chapter 99. Pick up at chapter 100.",
+          "**Is Season 3 confirmed?** Not yet officially announced.",
+          "**Can I read Vinland Saga for free?** Check library apps like Libby and Hoopla, which stock Kodansha's official digital volumes."
+        ],
+        "table": {
+          "headers": [
+            "Option",
+            "Best for",
+            "Link"
+          ],
+          "rows": [
+            [
+              "Kodansha USA Deluxe volumes",
+              "Premium 2-in-1 hardcover collector editions",
+              "[Amazon (Vinland Saga Deluxe)](https://www.amazon.com/s?k=Vinland+Saga+Deluxe+Edition&i=stripbooks&tag=mangapulse-20)"
+            ],
+            [
+              "K Manga",
+              "Kodansha's official digital reader",
+              "[kmanga.kodansha.com](https://kmanga.kodansha.com)"
+            ],
+            [
+              "Digital Retailers",
+              "Kindle & digital reading",
+              "[Amazon Kindle](https://www.amazon.com/s?k=Vinland+Saga+Kindle&i=digital-text&tag=mangapulse-20) · BookWalker"
+            ],
+            [
+              "Library apps",
+              "Borrowing complete volumes free with library card",
+              "[Libby](https://libbyapp.com) · [Hoopla](https://www.hoopladigital.com)"
+            ],
+            [
+              "Anime (Seasons 1 & 2)",
+              "Watching the 48-episode adaptation",
+              "Crunchyroll & Netflix"
+            ]
+          ]
+        }
       }
     ]
   },
   {
     "slug": "tower-of-god-complete-reading-order-and-lore-guide",
-    "title": "Tower of God Floor Climbing & Lore Guide: The 10 Great Families, Zahard, and Seasons 1–3",
-    "summary": "Navigate SIU's massive Korean webtoon epic: how the Tower's ranking system works, the origin of the 10 Great Family Heads, Baam's irregular nature, and Season 1–3 reading order.",
+    "title": "Tower of God Reading Guide: Seasons 1–3, Hiatus Status & Where to Start After the Anime",
+    "summary": "Tower of God has 652 chapters across three seasons and is on hiatus before Season 4. Where each anime season ends, how to read the webtoon, and where to read it officially.",
     "category": "Reading Guide",
     "author": "MangaPulse Editorial Staff",
-    "publishedAt": "November 27, 2026",
-    "readTime": "12 min read",
+    "publishedAt": "November 28, 2026",
+    "lastVerified": "November 2026",
+    "readTime": "6 min read",
     "coverImage": "/images/guides/85143-IKyCdaJKfa2M.jpg",
     "tags": [
       "Tower of God",
       "SIU",
+      "Twenty-Fifth Baam",
       "Webtoon",
-      "Lore Guide",
-      "Korean Manhwa"
+      "Naver",
+      "Reading Order"
+    ],
+    "relatedSlugs": [
+      "solo-leveling-to-ragnarok-sequel-reading-guide",
+      "omniscient-readers-viewpoint-webtoon-vs-webnovel-guide",
+      "where-to-legally-read-korean-manhwa-guide"
     ],
     "sections": [
       {
-        "heading": "1. The Architecture of the Tower: Rules of the Shinsu",
+        "heading": "Tower of God Reading Guide: Where It Stands & Where to Start",
         "body": [
-          "Created by Korean author SIU in 2010, Tower of God stands alongside Noblesse and God of High School as the foundational triumvirate of modern South Korean webtoons. The entire narrative takes place inside a colossal structure composed of at least 135 confirmed floors, each roughly the size of the North American continent.",
-          "Within the Tower, physical laws are dictated by Shinsu (Divine Water)—a versatile substance that acts as air, water, and energy. Residents who ascend are termed 'Regulars,' while those who conquer the 134th floor become immortal 'Rankers.'"
-        ]
-      },
-      {
-        "heading": "2. The Season Breakdown Table",
-        "body": [
-          "SIU organizes the 600+ chapter webtoon into three sweeping seasons:"
+          "Tower of God by SIU debuted on June 30, 2010 on Naver Webtoon, making it one of the foundational global cornerstones of Korean digital comics. A young boy named Twenty-Fifth Baam enters a colossal, mysterious tower to pursue his companion Rachel, ascending floor by floor through grueling trials that test cunning, combat, and moral integrity.",
+          "The epic spans 652 chapters across three completed seasons. Following the Season 3 finale in February 2025, the series entered an extended production hiatus with no Season 4 return date announced. With over 600 chapters available for free, now is an ideal time to catch up.",
+          "Spoilers note: None beyond the core premise and overarching season structure."
         ],
         "table": {
           "headers": [
-            "Season",
-            "Episode Range",
-            "Focal Protagonist / Persona",
-            "Key Arc Milestones"
+            "Attribute",
+            "Details"
           ],
           "rows": [
             [
-              "Season 1",
-              "Episodes 1–78",
-              "Twenty-Fifth Baam",
-              "The Floor of Tests, Crown Game, Hide-and-Seek, Rachel's Betrayal"
+              "Creator",
+              "SIU"
             ],
             [
-              "Season 2",
-              "Episodes 79–384",
-              "Jue Viole Grace (FUG Candidate)",
-              "20th Floor, Workshop Battle, Train City, Hell Train, Floor of Death, Hidden Floor"
+              "Debut",
+              "June 30, 2010 on Naver Webtoon"
             ],
             [
-              "Season 3",
-              "Episodes 385+",
-              "Baam (The Slayer Candidate)",
-              "Cage Arc, Wall of Coexistence, Nest War, Po Bidau vs Lo Po Bia Family War"
+              "Structure",
+              "Three seasons: 78 + 337 + 235 chapters (plus prologues)"
+            ],
+            [
+              "Total Chapters",
+              "652 continuous entries on WEBTOON"
+            ],
+            [
+              "Current Status",
+              "On hiatus following Season 3 finale (February 2025)"
+            ],
+            [
+              "Season 4",
+              "No official return date announced"
+            ],
+            [
+              "Official English",
+              "WEBTOON (free to read) and Ize Press print graphic novels"
+            ],
+            [
+              "Anime Adaptation",
+              "Season 1 (2020), Season 2 (2024 in 2 cours) on Crunchyroll"
             ]
           ]
         }
       },
       {
-        "heading": "3. The 10 Great Families & King Zahard",
+        "heading": "The Three Seasons & Where to Start",
         "body": [
-          "King Zahard and the 10 Great Family Heads (Khun, Arie, Ha, Tu Perie, Eurasia, Po Bidau, Hendo Lok, Yeon, Ari, Lo Po Bia) established contracts with the Floor Guardians guaranteeing absolute rule over the Tower. However, 'Irregulars'—beings who forced open the Tower's outer doors from the outside world without an invitation from Headon—are entirely exempt from Guardian contracts.",
-          "Baam's uncontainable shinsu absorption, innate resistance to spellcraft, and refusal to conform to Zahard's oppressive social hierarchy make him the ultimate threat to the established order."
-        ]
+          "On the English WEBTOON app, episodes are numbered continuously up to 652, with Season 2 starting around #79 and Season 3 around #416. On Naver's Korean service, each season is numbered separately."
+        ],
+        "table": {
+          "headers": [
+            "Season",
+            "Chapters",
+            "Anime Coverage"
+          ],
+          "rows": [
+            [
+              "Season 1",
+              "78 chapters (+ prologue)",
+              "Season 1 anime (note: the anime cuts significant lore)"
+            ],
+            [
+              "Season 2",
+              "337 chapters (+ prologue)",
+              "Season 2 anime covers up to roughly Chapter 110"
+            ],
+            [
+              "Season 3",
+              "235 chapters",
+              "Not yet adapted"
+            ]
+          ]
+        }
       },
       {
-        "heading": "4. Where to Read Legally",
+        "heading": "Where to Pick Up After the Anime",
+        "image": {
+          "src": "/images/guides/85143-IKyCdaJKfa2M.jpg",
+          "alt": "Baam, Khun, and Rak ascending the Tower in Tower of God official visual",
+          "caption": "Season 2 adapted the Return of the Prince and Workshop Battle arcs up to Season 2 Chapter 110."
+        },
         "body": [
-          "Official English translations are published weekly on LINE Webtoon, with official graphic novels localized on [Amazon](https://www.amazon.com/s?k=Tower+of+God+graphic+novel&i=stripbooks&tag=mangapulse-20)."
-        ]
+          "• **Watched Nothing**: Start at Season 1, Chapter 1.",
+          "• **Watched Season 1 of the Anime**: We strongly recommend starting from Season 1, Chapter 1. The anime compressed tests and altered relationship dynamics that become crucial later.",
+          "• **Watched Seasons 1 & 2 of the Anime**: Start at Season 2, Chapter 111 (the beginning of the Hell Train arc).",
+          "• **The Hiatus**: The Season 3 finale arrived February 23, 2025 on WEBTOON and acts as a satisfying milestone. Creator SIU has periodically paused serialization for health recovery, and the official comic page confirms the series will return for Season 4.",
+          "• **Spin-Off**: A side story titled Tower of God: Urek Mazino has been publishing chapters independently."
+        ],
+        "table": {
+          "headers": [
+            "You've watched…",
+            "Start the webtoon at…"
+          ],
+          "rows": [
+            [
+              "Nothing",
+              "Season 1, Chapter 1"
+            ],
+            [
+              "Season 1 Anime",
+              "Season 1, Chapter 1 (worth rereading for world lore)"
+            ],
+            [
+              "Seasons 1 & 2 Anime",
+              "Season 2, around Chapter 111"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Where to Read Tower of God Officially & FAQ",
+        "body": [
+          "**Is Tower of God finished?** No. Season 3 concluded in February 2025, and the series is currently on hiatus prior to Season 4.",
+          "**Is Tower of God free?** Yes. All 652 chapters can be read free on the WEBTOON app without an account.",
+          "**Where does Season 2 of the anime end?** Around Season 2, Chapter 110.",
+          "**How many chapters total?** 652 continuous chapters."
+        ],
+        "table": {
+          "headers": [
+            "Option",
+            "Best for",
+            "Link"
+          ],
+          "rows": [
+            [
+              "WEBTOON",
+              "Free English reading for all 652 chapters",
+              "[webtoons.com](https://www.webtoons.com)"
+            ],
+            [
+              "Print Graphic Novels",
+              "Official full-color English collector books",
+              "[Amazon (Tower of God Graphic Novels)](https://www.amazon.com/s?k=Tower+of+God+graphic+novel&i=stripbooks&tag=mangapulse-20)"
+            ],
+            [
+              "Anime (Seasons 1 & 2)",
+              "Watching the animated series",
+              "[Crunchyroll](https://www.crunchyroll.com)"
+            ],
+            [
+              "Library apps",
+              "Borrowing graphic novels free with a library card",
+              "[Libby](https://libbyapp.com) · [Hoopla](https://www.hoopladigital.com)"
+            ]
+          ]
+        }
       }
     ]
   },
   {
     "slug": "hunter-x-hunter-succession-contest-arc-guide",
-    "title": "Hunter x Hunter Succession Contest Arc Explained: Nen Battles, 14 Kakin Princes & Dark Continent",
-    "summary": "A navigational map for Yoshihiro Togashi's most complex narrative arc: the Kakin Empire's Black Whale voyage, Guardian Spirit Beasts, Kurapika's Nen abilities, and Phantom Troupe vs Hisoka.",
-    "category": "Series Analysis",
+    "title": "Hunter x Hunter Manga After the Anime: Start at Chapter 340, Succession Contest Guide & Hiatus Status",
+    "summary": "Finished Hunter x Hunter's anime? Continue at manga chapter 340. What the Succession Contest arc is, how far the manga has gone (chapter 420), why it's on hiatus again and where to read.",
+    "category": "Reading Guide",
     "author": "MangaPulse Editorial Staff",
-    "publishedAt": "November 27, 2026",
-    "readTime": "12 min read",
+    "publishedAt": "November 28, 2026",
+    "lastVerified": "November 2026",
+    "readTime": "6 min read",
     "coverImage": "/images/guides/30026-JXfraiazLTQe.jpg",
     "tags": [
       "Hunter x Hunter",
-      "Togashi",
+      "Yoshihiro Togashi",
       "Succession Contest",
+      "Dark Continent",
       "Kurapika",
       "Shonen Jump"
     ],
+    "relatedSlugs": [
+      "blue-lock-neo-egoist-league-and-bidding-guide",
+      "jujutsu-kaisen-manga-continuation-and-culling-game-guide",
+      "chainsaw-man-reading-order-and-release-guide"
+    ],
     "sections": [
       {
-        "heading": "1. The Voyage of the Black Whale 1",
+        "heading": "Hunter x Hunter After the Anime: Where to Start & What You're Walking Into",
         "body": [
-          "Following the Chimera Ant Arc and Chairman Election Arc, Yoshihiro Togashi transitioned Hunter x Hunter into what critics consider the most cerebrally complex battle-shonen arc ever serialized: the Succession Contest Arc (Chapter 349 onward).",
-          "Set aboard the Black Whale 1—a gargantuan cruise vessel carrying 200,000 citizens toward the uncharted Dark Continent—the narrative follows a royal blood-sport between the 14 princes of the Kakin Empire, where only one may survive to inherit the throne."
-        ]
-      },
-      {
-        "heading": "2. The 14 Princes of Kakin & Succession Battle Directory",
-        "body": [
-          "Each prince receives a parasitic Guardian Spirit Beast powered by the deceased first king's Urn Ceremony:"
+          "Hunter x Hunter by Yoshihiro Togashi is universally recognized as one of shonen manga's finest masterpieces—and one of its most notoriously patient. Madhouse's 2011 anime adaptation concluded at episode 148, covering the first 339 chapters. Everything that follows exists exclusively on the printed page.",
+          "This guide covers where to pick up, what the current Succession Contest arc entails, and how the series publishes in batch schedules.",
+          "Spoilers note: Premise setup only. No plot outcomes or casualties within the Succession Contest are revealed."
         ],
         "table": {
           "headers": [
-            "Prince Rank",
-            "Prince Name",
-            "Spirit Beast / Nen Type",
-            "Key Bodyguard / Strategic Stance"
+            "Attribute",
+            "Details"
           ],
           "rows": [
             [
-              "1st Prince",
-              "Benjamin",
-              "Militant / Transfer Technique",
-              "Commands Kakin Royal Army; absorbs deceased loyalists' Nen"
+              "Creator",
+              "Yoshihiro Togashi (also creator of Yu Yu Hakusho)"
             ],
             [
-              "2nd Prince",
-              "Camilla",
-              "Counteractive 'Cat's Name'",
-              "Invites death to activate post-mortem resurrection by crushing the killer"
+              "Serialization",
+              "Weekly Shonen Jump, launched March 1998"
             ],
             [
-              "4th Prince",
-              "Tserriednich",
-              "Prodigious Specialist / Precognition",
-              "Parallel future sight (10 seconds); terrifying dual Guardian Beasts"
+              "Status",
+              "Ongoing, serialized in irregular batch releases"
             ],
             [
-              "9th Prince",
-              "Halkenburg",
-              "Enhancement / Arrow Posse",
-              "Unstoppable collective Nen arrow backed by unanimous loyalist will"
+              "Latest Chapter",
+              "Chapter 420 (published late 2026)"
             ],
             [
-              "14th Prince",
-              "Wobble",
-              "Infant (Spirit Beast Unmanifested)",
-              "Protected by Kurapika; focal point of the lower deck survival defense"
+              "Collected Volumes",
+              "39 volumes in Japan (Volume 39 released July 3, 2026)"
+            ],
+            [
+              "Anime Adaptation",
+              "2011 television anime by Madhouse (148 episodes)"
             ]
           ]
         }
       },
       {
-        "heading": "3. Kurapika's Strategic Masterclass: Emperor Time Penalties",
+        "heading": "Where to Start After the Anime",
         "body": [
-          "Togashi structures the arc not around physical brawl choreography, but intense information warfare, legal maneuvering, and contractual Nen conditions.",
-          "Kurapika's 'Steal Chain' allows him to temporarily drain an enemy's Nen technique, but using 'Emperor Time' (granting 100% mastery over all Nen affinities) carries a catastrophic toll: every single second spent in Emperor Time burns one hour of Kurapika's total human lifespan."
-        ]
+          "The 2011 anime concludes with the 13th Hunter Chairman Election at Chapter 339. Chapter 340 is the very first chapter never animated, kicking off the Dark Continent Expedition and Succession Contest.",
+          "For fans of the 1999 Nippon Animation adaptation: it adapted through Chapter 101, and its OVAs covered through Greed Island (Chapter 185). Viewers can jump directly into the Chimera Ant arc at Chapter 186."
+        ],
+        "table": {
+          "headers": [
+            "You've watched…",
+            "Start the manga at…"
+          ],
+          "rows": [
+            [
+              "Nothing",
+              "Chapter 1 (or watch the 2011 anime first)"
+            ],
+            [
+              "The 1999 Anime + OVAs",
+              "Chimera Ant arc, Chapter 186"
+            ],
+            [
+              "The 2011 Anime (148 episodes)",
+              "Chapter 340 (Dark Continent Expedition)"
+            ]
+          ]
+        }
       },
       {
-        "heading": "4. Official English Releases & Weekly Shonen Jump Archiving",
+        "heading": "The Arc Structure & The Succession Contest",
+        "image": {
+          "src": "/images/guides/30026-JXfraiazLTQe.jpg",
+          "alt": "Gon, Killua, Kurapika and Leorio in Hunter x Hunter official visual",
+          "caption": "Chapter 340 boards the Black Whale No. 1, plunging Kurapika and the Kakin Empire into a lethal battle for the throne."
+        },
         "body": [
-          "Hunter x Hunter is published in Weekly Shonen Jump. Whenever Togashi delivers new chapter batches, they release simultaneously on MANGA Plus and Viz Media. Physical collected volumes (Volume 37 and 38) are officially distributed worldwide on [Amazon](https://www.amazon.com/s?k=Hunter+x+Hunter+manga+volume&i=stripbooks&tag=mangapulse-20)."
-        ]
+          "**What the Succession Contest is**: Following the Election arc, the narrative boards the Black Whale No. 1, an immense multi-tiered ocean vessel bound for the uncharted Dark Continent. Aboard ship, fourteen princes of the Kakin Empire engage in a lethal royal succession battle governed by Guardian Spirit Beasts and complex Nen contracts. Kurapika takes center stage as bodyguard and strategist.",
+          "**Publication Pace**: In late June 2026, Togashi returned from an 18-month hiatus, publishing a 10-chapter batch from chapter 411 through 420. The manga then entered a scheduled hiatus for health management. Shueisha confirmed Hunter x Hunter will publish in periodic 10-chapter batches rather than weekly serialization."
+        ],
+        "table": {
+          "headers": [
+            "Arc",
+            "Chapters",
+            "Anime Coverage"
+          ],
+          "rows": [
+            [
+              "Hunter Exam through Greed Island",
+              "1–185",
+              "2011 anime (Episodes 1–75)"
+            ],
+            [
+              "Chimera Ant",
+              "186–318",
+              "2011 anime (Episodes 76–136)"
+            ],
+            [
+              "13th Hunter Chairman Election",
+              "319–339",
+              "2011 anime (Episodes 137–148)"
+            ],
+            [
+              "Dark Continent / Succession Contest",
+              "340–420+",
+              "Not adapted in animation"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Where to Read Hunter x Hunter Officially & FAQ",
+        "body": [
+          "**Where does the anime end?** At Chapter 339. Start reading at Chapter 340.",
+          "**Is Hunter x Hunter finished?** No. It is actively written and publishes in batches as Togashi completes them.",
+          "**How many chapters are currently out?** 420 chapters.",
+          "**Is there a new anime season?** None has been announced."
+        ],
+        "table": {
+          "headers": [
+            "Option",
+            "Best for",
+            "Link"
+          ],
+          "rows": [
+            [
+              "MANGA Plus",
+              "Free access to first and latest batch drops",
+              "[mangaplus.shueisha.co.jp](https://mangaplus.shueisha.co.jp)"
+            ],
+            [
+              "Shonen Jump (Viz)",
+              "Complete 420-chapter digital archive in English",
+              "[viz.com/shonen-jump](https://www.viz.com/shonen-jump)"
+            ],
+            [
+              "Print Volumes",
+              "Owning physical graphic novels",
+              "[Amazon (Hunter x Hunter Manga)](https://www.amazon.com/s?k=Hunter+x+Hunter+manga+volume&i=stripbooks&tag=mangapulse-20)"
+            ],
+            [
+              "Library apps",
+              "Borrowing volumes with library card",
+              "[Libby](https://libbyapp.com) · [Hoopla](https://www.hoopladigital.com)"
+            ],
+            [
+              "Anime (2011)",
+              "Streaming the 148-episode adaptation",
+              "Crunchyroll & Netflix"
+            ]
+          ]
+        }
       }
     ]
   },
   {
     "slug": "blue-lock-neo-egoist-league-and-bidding-guide",
-    "title": "Blue Lock Neo Egoist League Guide: European Clubs, Master Strikers & Auction Bidding Values",
-    "summary": "Everything you need to understand Blue Lock's most competitive arc: the 5 European philosophies (Germany, England, Italy, France, Spain), salary bidding rankings, and Isagi's Meta-Vision.",
-    "category": "Series Analysis",
+    "title": "Blue Lock Manga After the Anime: Start at Chapter 152, Neo Egoist League Guide & Season 3 Status",
+    "summary": "Finished Blue Lock Season 2? Start the manga at chapter 152. The Neo Egoist League explained, the arc map through the U-20 World Cup, Season 3 status and where to read officially.",
+    "category": "Reading Guide",
     "author": "MangaPulse Editorial Staff",
-    "publishedAt": "November 27, 2026",
-    "readTime": "11 min read",
+    "publishedAt": "November 28, 2026",
+    "lastVerified": "November 2026",
+    "readTime": "6 min read",
     "coverImage": "/images/guides/106130-4UbnMTU80zur.jpg",
     "tags": [
       "Blue Lock",
       "Neo Egoist League",
+      "U-20 World Cup",
       "Muneyuki Kaneshiro",
-      "Kodansha",
-      "Sports Manga"
+      "Yoichi Isagi",
+      "Kodansha"
+    ],
+    "relatedSlugs": [
+      "spy-x-family-complete-arc-roadmap-and-canon-timeline",
+      "dandadan-manga-guide-and-simulpub-timing",
+      "jujutsu-kaisen-manga-continuation-and-culling-game-guide"
     ],
     "sections": [
       {
-        "heading": "1. Jinpachi Ego's Phase Two: The Neo Egoist League Concept",
+        "heading": "Blue Lock After the Anime: Where to Start & What the Neo Egoist League Is",
         "body": [
-          "Following Blue Lock's stunning victory over the Japan U-20 team, Jinpachi Ego unveiled the program's second phase: the Neo Egoist League (NEL). To prepare for the U-20 World Cup, the remaining 35 Blue Lock players are sorted into five environments modeled after Europe's elite football leagues, each led by an international Master Striker.",
-          "The entire tournament is broadcast globally via 'Blue Lock TV,' transforming player performances into an open-market auction where global club owners bid real-world salaries on prospective talent."
-        ]
-      },
-      {
-        "heading": "2. The Five European Philosophies & Club Breakdown",
-        "body": [
-          "Each European team represents a distinct ideological extreme of modern football:"
+          "Muneyuki Kaneshiro (story) and Yusuke Nomura's (art) Blue Lock is an intense psychological sports thriller that turns football into an ego-driven battle royale. Three hundred elite youth strikers are quarantined within the Blue Lock facility to forge the singular, unstoppable striker capable of winning Japan the World Cup.",
+          "The anime has completed its first two seasons, concluding with the Japan U-20 clash. Season 3 has been officially announced to adapt the Neo Egoist League, but the manga is already far ahead past chapter 360 into the U-20 World Cup.",
+          "Spoilers note: Arc setup only. No match scores, bidding values, or elimination outcomes are revealed."
         ],
         "table": {
           "headers": [
-            "Stratum / Club",
-            "European League",
-            "Master Striker",
-            "Core Football Philosophy",
-            "Key Blue Lock Players"
+            "Attribute",
+            "Details"
           ],
           "rows": [
             [
-              "Bastard München",
-              "German Bundesliga",
-              "Noel Noa",
-              "Logical Rationality & Numerical Efficiency",
-              "Yoichi Isagi, Michael Kaiser, Meguru Bachira (ex), Kurona"
+              "Creators",
+              "Muneyuki Kaneshiro (Story), Yusuke Nomura (Art)"
             ],
             [
-              "Manshine City",
-              "English Premier League",
-              "Chris Prince",
-              "Physical Science, Speed & Muscular Power",
-              "Seishiro Nagi, Reo Mikage, Hyoma Chigiri"
+              "Magazine",
+              "Weekly Shonen Magazine (Kodansha), running since August 2018"
             ],
             [
-              "Ubers",
-              "Italian Serie A",
-              "Marc Snuffy",
-              "Tactical Organization & Defensive Teamwork",
-              "Shoei Baro, Oliver Aiku, Jyubei Aryu, Ikki Niko"
+              "Status",
+              "Ongoing weekly serialization (over 360 chapters)"
             ],
             [
-              "Paris X Gen (PXG)",
-              "French Ligue 1",
-              "Julian Loki",
-              "Individual Ambition, Hybrid Talents & Speed",
-              "Rin Itoshi, Ryusei Shidou, Tabito Karasu, Aoshi Tokimitsu"
+              "Volumes",
+              "41 volumes in Japan as of late 2026"
             ],
             [
-              "FC Barcha",
-              "Spanish La Liga",
-              "Lavinho",
-              "Creative Freedom, Technique & Street Dribbling",
-              "Meguru Bachira, Rensuke Kunigami (ex), Otoya"
+              "Anime Seasons",
+              "Season 1 (Oct 2022, 24 eps), Season 2 (Oct 2024, 14 eps)"
+            ],
+            [
+              "Season 3 Status",
+              "Officially announced (Neo Egoist League arc), premiere date TBA"
+            ],
+            [
+              "English Release",
+              "K Manga (digital simulpub) & Kodansha USA (print volumes & omnibus)"
             ]
           ]
         }
       },
       {
-        "heading": "3. Evolution of Ego: Meta-Vision & Direct Volley",
+        "heading": "Where to Start After the Anime",
         "body": [
-          "Yoichi Isagi's breakthrough during the NEL centers on 'Meta-Vision'—the continuous scanning of central and peripheral vision to calculate the optimal future state of the pitch before defenders react. Combined with 'Egocentrism' (predicting what other players desire most), Isagi elevates himself from an underdog to a world-class playmaker and goalscorer."
+          "Season 2 concludes the Japan U-20 match around Chapters 149–151. Chapter 152 (Volume 18) launches the Neo Egoist League directly."
+        ],
+        "table": {
+          "headers": [
+            "You've watched…",
+            "Start the manga at…"
+          ],
+          "rows": [
+            [
+              "Nothing",
+              "Chapter 1"
+            ],
+            [
+              "Season 1",
+              "Around Chapter 95"
+            ],
+            [
+              "Seasons 1 and 2",
+              "Chapter 152 (Volume 18)"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "The Arc Map & The Five European Philosophies",
+        "image": {
+          "src": "/images/guides/106130-4UbnMTU80zur.jpg",
+          "alt": "Yoichi Isagi with puzzle pieces aura in Blue Lock official key art",
+          "caption": "In the Neo Egoist League, players choose between 5 European football philosophies broadcast live on Blue Lock TV."
+        },
+        "body": [
+          "**The Neo Egoist League (Chapters 152–302)**: Jinpachi Ego opens Blue Lock to the global stage. Surviving players are drafted onto five stratum clubs modeled after Europe's top leagues, each mentored by an elite world-class Master Striker.",
+          "Matches are streamed worldwide on 'Blue Lock TV,' where European club owners place multi-million-yen contract bids on players in real time after every match."
+        ],
+        "table": {
+          "headers": [
+            "Club Team",
+            "League Inspiration",
+            "Master Striker",
+            "Core Philosophy"
+          ],
+          "rows": [
+            [
+              "Bastard München",
+              "Germany (Bundesliga)",
+              "Noel Noa",
+              "Logical, clinical efficiency & rationality"
+            ],
+            [
+              "Manshine City",
+              "England (Premier League)",
+              "Chris Prince",
+              "Physical speed, athletic conditioning & power"
+            ],
+            [
+              "Ubers",
+              "Italy (Serie A)",
+              "Marc Snuffy",
+              "Tactical strategy, team design & disciplined organization"
+            ],
+            [
+              "Paris X Gen (PXG)",
+              "France (Ligue 1)",
+              "Julian Loki",
+              "Individual talent, speed, and modern innovation"
+            ],
+            [
+              "FC Barcha",
+              "Spain (La Liga)",
+              "Lavinho",
+              "Technical dribbling, flair, freedom and creativity"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Where the Manga Stands Today",
+        "body": [
+          "• **Current Arc**: The Neo Egoist League concluded at Chapter 302. The manga is currently in the high-stakes **U-20 World Cup Arc** (past Chapter 360).",
+          "• **Simulpub Timing**: New chapters release weekly on Wednesdays in Japan, and arrive in official English translation on Kodansha's K Manga platform.",
+          "• **Spin-Off**: Blue Lock: Episode Nagi explores the story from Seishiro Nagi and Reo Mikage's point of view, and was adapted into a feature film in 2024."
         ]
       },
       {
-        "heading": "4. Official Digital Simulpub & Kodansha Access",
+        "heading": "Where to Read Blue Lock Officially & FAQ",
         "body": [
-          "Blue Lock serializes in Kodansha's Weekly Shonen Magazine. Official English chapters drop weekly on Kodansha's K Manga app, while physical collected volumes are available on [Amazon](https://www.amazon.com/s?k=Blue+Lock+manga+volume&i=stripbooks&tag=mangapulse-20)."
-        ]
+          "**Where does Season 2 of the anime end?** Around chapter 151. Pick up at Chapter 152.",
+          "**Is Blue Lock finished?** No, it is an ongoing weekly manga.",
+          "**What chapters does Season 3 cover?** Season 3 will adapt the Neo Egoist League (Chapters 152 to 302).",
+          "**Is the Neo Egoist League still ongoing in the manga?** No. It wrapped up at Chapter 302, and the manga has advanced to the U-20 World Cup."
+        ],
+        "table": {
+          "headers": [
+            "Option",
+            "Best for",
+            "Link"
+          ],
+          "rows": [
+            [
+              "K Manga",
+              "Weekly English simulpub chapters with free and coin access",
+              "[kmanga.kodansha.com](https://kmanga.kodansha.com)"
+            ],
+            [
+              "Kodansha USA Volumes",
+              "Physical English graphic novels and omnibus editions",
+              "[Amazon (Blue Lock Manga Volumes)](https://www.amazon.com/s?k=Blue+Lock+manga+volume&i=stripbooks&tag=mangapulse-20)"
+            ],
+            [
+              "Library apps",
+              "Borrowing digital volumes free with library card",
+              "[Libby](https://libbyapp.com) · [Hoopla](https://www.hoopladigital.com)"
+            ],
+            [
+              "Anime (Seasons 1–2)",
+              "Watching the 38-episode animated series",
+              "[Crunchyroll](https://www.crunchyroll.com)"
+            ]
+          ]
+        }
       }
     ]
   },
   {
     "slug": "tokyo-ghoul-and-tokyo-ghoul-re-complete-reading-guide",
-    "title": "Why You Must Read the Tokyo Ghoul & Tokyo Ghoul:re Manga: Anime vs Manga Differences",
-    "summary": "An honest breakdown of why Sui Ishida's psychological dark fantasy manga is drastically different from the anime adaptation, including Root A's diverging path and :re's complex CCG investigations.",
+    "title": "Tokyo Ghoul Reading Order: Manga, :re, Anime Gaps & Where to Start After Each Season",
+    "summary": "The complete Tokyo Ghoul reading guide: 143 chapters, then :re's 179. Which anime seasons follow the manga, why Root A isn't canon, where to jump in, and where to read officially.",
     "category": "Reading Guide",
     "author": "MangaPulse Editorial Staff",
-    "publishedAt": "November 27, 2026",
-    "readTime": "11 min read",
+    "publishedAt": "November 28, 2026",
+    "lastVerified": "November 2026",
+    "readTime": "6 min read",
     "coverImage": "/images/guides/63327-uaFaG1HAJ0tK.jpg",
     "tags": [
       "Tokyo Ghoul",
+      "Tokyo Ghoul:re",
       "Sui Ishida",
-      "Anime vs Manga",
-      "Seinen",
-      "Dark Fantasy"
+      "Ken Kaneki",
+      "Reading Order",
+      "Viz Media"
+    ],
+    "relatedSlugs": [
+      "blue-lock-neo-egoist-league-and-bidding-guide",
+      "berserk-reading-order-and-arc-chronology-guide",
+      "chainsaw-man-reading-order-and-release-guide"
     ],
     "sections": [
       {
-        "heading": "1. The Disconnect Between the Anime and Manga",
+        "heading": "Tokyo Ghoul Reading Order: Where to Start & What to Skip",
         "body": [
-          "Sui Ishida's Tokyo Ghoul (143 chapters) and its sequel Tokyo Ghoul:re (179 chapters) represent one of the most prominent examples in modern anime history where an anime adaptation diverged catastrophically from its source material.",
-          "While Season 1 adapted the early volumes relatively faithfully (albeit rushing key psychological character moments), Season 2 (titled Tokyo Ghoul Root A) completely discarded the manga's canon plotline in favor of an unproduced draft where Kaneki inexplicably joins the terrorist organization Aogiri Tree."
+          "Sui Ishida's Tokyo Ghoul is a dark psychological fantasy following Ken Kaneki, a college student who survives a fatal encounter with a ghoul only to be transformed into a half-ghoul hybrid. The narrative is told across two connected manga series totaling 322 chapters across 30 volumes.",
+          "While Season 1 of the anime adapted the early manga faithfully, Season 2 (Root A) diverted into an anime-original storyline that ignored the manga's canon. When Tokyo Ghoul:re was adapted in 2018, it animated the manga sequel directly—leaving anime viewers deeply bewildered. This guide provides the complete reading order and fixes the anime gaps.",
+          "Spoilers note: Narrative structure only. No major plot twists or character fates are revealed."
+        ],
+        "table": {
+          "headers": [
+            "Attribute",
+            "Tokyo Ghoul (Part 1)",
+            "Tokyo Ghoul:re (Part 2)"
+          ],
+          "rows": [
+            [
+              "Role",
+              "Original series",
+              "Direct sequel and conclusion"
+            ],
+            [
+              "Chapters",
+              "143 chapters",
+              "179 chapters"
+            ],
+            [
+              "Volumes",
+              "14 volumes",
+              "16 volumes"
+            ],
+            [
+              "Magazine",
+              "Weekly Young Jump",
+              "Weekly Young Jump"
+            ],
+            [
+              "Serialization",
+              "Sept 2011 – Sept 2014",
+              "Oct 2014 – July 2018"
+            ],
+            [
+              "Status",
+              "Complete",
+              "Complete (Total: 322 chapters)"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "The Definitive Reading Order",
+        "body": [
+          "1. **Tokyo Ghoul (Volumes 1–14 / Chapters 1–143)**: Read first from Chapter 1.",
+          "2. **Tokyo Ghoul:re (Volumes 1–16 / Chapters 1–179)**: Read immediately after finishing the original series.",
+          "3. **Optional Side Stories**: Tokyo Ghoul: Jack (prequel volume about Kishou Arima's youth), Tokyo Ghoul: Joker (side story featuring Juzo Suzuya), and light novels (Days, Void, Past) published by Viz Media."
         ]
       },
       {
-        "heading": "2. Anime Adaptation vs Manga Canon Comparison",
+        "heading": "How the Anime Lines Up with the Manga",
+        "image": {
+          "src": "/images/guides/63327-uaFaG1HAJ0tK.jpg",
+          "alt": "Ken Kaneki wearing his iconic ghoul mask in Tokyo Ghoul official visual",
+          "caption": "Root A (Season 2) diverged entirely from the manga; Tokyo Ghoul:re requires reading the manga canon to make narrative sense."
+        },
         "body": [
-          "To understand where the television broadcast diverged from Sui Ishida's canon writing, consult the breakdown below:"
+          "• **Season 1 (12 eps)**: Roughly covers Chapters 1–61. Faithful, though internal psychological monologue is trimmed.",
+          "• **Tokyo Ghoul √A / Root A (12 eps)**: Completely anime-original. It departs from the manga and is **not canon**.",
+          "• **Tokyo Ghoul:re Season 3 (12 eps)**: Covers :re Chapters 1–58, operating strictly on manga canon as if Root A never occurred.",
+          "• **Tokyo Ghoul:re Part 2 / Season 4 (12 eps)**: Covers :re Chapters 59–179, compressing 120 chapters into 12 episodes."
         ],
         "table": {
           "headers": [
             "Anime Season",
             "Episodes",
-            "Adapted Manga Range",
-            "Critical Deviations & Missing Canon"
+            "Manga Chapters Covered",
+            "Canon Status"
           ],
           "rows": [
             [
               "Tokyo Ghoul (Season 1)",
-              "Episodes 1–12",
-              "Chapters 1–66",
-              "Rushed pacing; cut Dr. Kanou lab investigation and Touka/Kaneki training"
+              "12",
+              "Roughly chapters 1–61",
+              "Faithful adaptation"
             ],
             [
               "Tokyo Ghoul √A (Season 2)",
-              "Episodes 1–12",
-              "Anime Original Alternate",
-              "NON-CANON. Kaneki joins Aogiri Tree; completely erases Kaneki's anti-Aogiri faction"
+              "12",
+              "Anime-original alternate path",
+              "Non-canon"
             ],
             [
-              "Tokyo Ghoul:re (Part 1)",
-              "Episodes 1–12",
-              ":re Chapters 1–58",
-              "Assumes Root A never happened; confusing return of characters with zero setup"
+              "Tokyo Ghoul:re (Season 3)",
+              "12",
+              ":re chapters 1–58",
+              "Follows manga canon"
             ],
             [
-              "Tokyo Ghoul:re (Part 2)",
-              "Episodes 13–24",
-              ":re Chapters 59–179",
-              "Crammed 121 chapters into 12 episodes (~10 chapters/ep); destroyed narrative clarity"
+              "Tokyo Ghoul:re Part 2 (Season 4)",
+              "12",
+              ":re chapters 59–179",
+              "Canon but heavily rushed"
             ]
           ]
         }
       },
       {
-        "heading": "3. Why Starting from Chapter 1 is Mandatory",
+        "heading": "Where to Start After the Anime",
         "body": [
-          "Because Root A was non-canon, when Studio Pierrot adapted Tokyo Ghoul:re in 2018, they treated the manga as if Root A had never occurred. Anime-only viewers were left baffled by sudden appearances of characters who were dead or omitted in Season 2.",
-          "Furthermore, Ishida's breathtaking scratchboard inkwork, literary references to Franz Kafka and Hermann Hesse, and meticulous RC-cell biological lore were almost completely stripped out of the television broadcast."
-        ]
+          "Because Root A diverged completely, viewers who only watched the anime should start at **Chapter 61** of the original Tokyo Ghoul (or Chapter 1 for Ishida's complete artwork and foreshadowing)."
+        ],
+        "table": {
+          "headers": [
+            "You've watched…",
+            "Start the manga at…"
+          ],
+          "rows": [
+            [
+              "Nothing",
+              "Tokyo Ghoul Chapter 1"
+            ],
+            [
+              "Season 1 Only",
+              "Tokyo Ghoul Chapter 61"
+            ],
+            [
+              "Seasons 1 & 2 (including Root A)",
+              "Tokyo Ghoul Chapter 61 (Root A is non-canon)"
+            ],
+            [
+              "All Four Seasons",
+              "Chapter 1 for the true story, or :re Chapter 59 for the rushed ending"
+            ]
+          ]
+        }
       },
       {
-        "heading": "4. Official English Releases on Viz Media",
+        "heading": "Where to Read Tokyo Ghoul Officially & FAQ",
         "body": [
-          "Both complete series are licensed and published in official English translation by Viz Media. Deluxe 14-volume and 16-volume box sets are available on [Amazon (Tokyo Ghoul Box Sets)](https://www.amazon.com/s?k=Tokyo+Ghoul+manga+box+set&i=stripbooks&tag=mangapulse-20), and all digital chapters are accessible through the Viz Manga subscription library."
-        ]
+          "**Is Tokyo Ghoul finished?** Yes. Both the original 143-chapter series and 179-chapter :re sequel are complete.",
+          "**Do I need to read the original before :re?** Absolutely yes. :re directly builds on the original's climax.",
+          "**Is Root A canon?** No. It is an anime-only alternate route."
+        ],
+        "table": {
+          "headers": [
+            "Option",
+            "Best for",
+            "Link"
+          ],
+          "rows": [
+            [
+              "Viz Media",
+              "Official English digital manga chapters",
+              "[viz.com](https://www.viz.com)"
+            ],
+            [
+              "Complete Box Sets",
+              "Owning the full 30 volumes in collector box sets",
+              "[Amazon (Tokyo Ghoul Box Sets)](https://www.amazon.com/s?k=Tokyo+Ghoul+manga+box+set&i=stripbooks&tag=mangapulse-20)"
+            ],
+            [
+              "Library apps",
+              "Borrowing digital volumes free with a library card",
+              "[Libby](https://libbyapp.com) · [Hoopla](https://www.hoopladigital.com)"
+            ],
+            [
+              "Anime (All 4 Seasons)",
+              "Streaming the animated series",
+              "Crunchyroll"
+            ]
+          ]
+        }
       }
     ]
   },
   {
     "slug": "spy-x-family-complete-arc-roadmap-and-canon-timeline",
-    "title": "Spy x Family Mission Roadmap: Operation Strix Canon Timeline, Stella Stars & Wise Lore",
-    "summary": "Track Tatsuya Endo's espionage comedy: Twilight's Operation Strix timeline, Anya's Stella Star progression, Garden Assassin lore, and Jump+ biweekly simulpub releases.",
+    "title": "Spy x Family Manga After the Anime: Start at Chapter 88, Arc Map & Release Schedule",
+    "summary": "Finished Spy x Family Season 3? Continue the manga at chapter 88. Anime-to-manga map, arc ranges, biweekly release times by time zone, Season 4 status and where to read free.",
     "category": "Reading Guide",
     "author": "MangaPulse Editorial Staff",
     "publishedAt": "November 28, 2026",
-    "readTime": "10 min read",
+    "lastVerified": "November 2026",
+    "readTime": "6 min read",
     "coverImage": "/images/guides/108556-iCiPfU0GU4OM.jpg",
     "tags": [
       "Spy x Family",
       "Tatsuya Endo",
       "Operation Strix",
-      "Shonen Jump+",
-      "Simulpub"
+      "Loid Forger",
+      "Anya Forger",
+      "Shonen Jump+"
+    ],
+    "relatedSlugs": [
+      "dandadan-manga-guide-and-simulpub-timing",
+      "chainsaw-man-reading-order-and-release-guide",
+      "official-manga-simulpub-guide-2026"
     ],
     "sections": [
       {
-        "heading": "1. The Cold War Setting: Westalis vs. Ostania",
+        "heading": "Spy x Family After the Anime: Where to Start & What's Next",
         "body": [
-          "Created by Tatsuya Endo on Shueisha's Shonen Jump+ platform, Spy x Family is set in a fictionalized mid-20th-century Europe divided between the democratic Western nation of Westalis and the authoritarian Eastern nation of Ostania (inspired by Cold War-era East/West Berlin).",
-          "The plot centers on Westalis's premier intelligence agent, code-named 'Twilight,' who is tasked with 'Operation Strix'—infiltrating the inner social circle of reclusive Ostanian National Unity Party leader Donovan Desmond."
-        ]
-      },
-      {
-        "heading": "2. The Operation Strix Architecture Table",
-        "body": [
-          "Operation Strix requires careful coordination between three distinct secrets:"
+          "Tatsuya Endo's Spy x Family is a masterclass in espionage action and domestic comedy. It chronicles the fabricated Forger family: master Westalis spy Twilight (disguised as psychiatrist Loid Forger), skilled Garden assassin Thorn Princess (disguised as civil servant Yor Briar), telepathic orphan Anya, and precognitive dog Bond. Each conceals their secret identity from the others while collaborating to prevent war between Westalis and Ostania.",
+          "The anime has completed three seasons. Season 4 and a second theatrical film have been officially announced for 2027. The manga is actively publishing biweekly on Shonen Jump+, with new chapters dropping free on MANGA Plus.",
+          "Spoilers note: Premise and arc roadmap only. No mission twists or political spoilers are disclosed."
         ],
         "table": {
           "headers": [
-            "Persona / Agent",
-            "Cover Identity",
-            "Secret Reality",
-            "Mission Function in Operation Strix"
+            "Attribute",
+            "Details"
           ],
           "rows": [
             [
-              "Twilight (Loid Forger)",
-              "Psychiatrist at Berlint General",
-              "Master Spy for WISE",
-              "Orchestrates family dynamic; plans entry to Eden Academy Imperial Scholars"
+              "Creator",
+              "Tatsuya Endo"
             ],
             [
-              "Yor Forger (Briar)",
-              "City Hall Clerk",
-              "The Thorn Princess (Garden Assassin)",
-              "Provides maternal cover; lethal combat defense against national security threats"
+              "Magazine",
+              "Shonen Jump+ (Shueisha), launched March 2019"
             ],
             [
-              "Anya Forger (Test Subject 007)",
-              "6-Year-Old Elementary Student",
-              "Telepathic Esper",
-              "Reads thoughts; bridges communication; pursues Stella Stars through social antics"
+              "Status",
+              "Ongoing, biweekly releases"
             ],
             [
-              "Bond Forger (Subject 8)",
-              "Pyrenean Mountain Dog",
-              "Precognitive Canine",
-              "Foresees impending family fatalities, alerting Anya to avert disaster"
+              "Latest Chapter",
+              "Chapter 144 (late 2026)"
+            ],
+            [
+              "Collected Volumes",
+              "18 volumes in Japan; 16 in English by Viz Media"
+            ],
+            [
+              "Anime Series",
+              "Three completed seasons + 2023 movie Code: White"
+            ],
+            [
+              "Season 4 & Film 2",
+              "Officially announced for 2027 by Toho Animation"
             ]
           ]
         }
       },
       {
-        "heading": "3. Major Canon Story Arcs to Track",
+        "heading": "Where to Start After the Anime",
         "body": [
-          "Key milestones in the manga include the Eden Academy Admissions Arc, the Doggy Crisis Arc (introducing precognitive canine Bond), the Great Cruise Adventure Arc (Yor's bodyguard assignment), and the Red Circus Hijacking Arc (Anya's leadership under terror siege).",
-          "Official chapters are published biweekly on Sundays at 15:00 UTC on MANGA Plus by Shueisha and Viz Media with free simultaneous access."
-        ]
+          "Season 3 adapted roughly through Chapter 87. Starting at Chapter 88 (Volume 13) puts you directly onto unadapted manga territory."
+        ],
+        "table": {
+          "headers": [
+            "You've watched…",
+            "Start the manga at…"
+          ],
+          "rows": [
+            [
+              "Nothing",
+              "Chapter 1"
+            ],
+            [
+              "Season 1, Part 1",
+              "Chapter 18"
+            ],
+            [
+              "Season 1, Part 2",
+              "Chapter 39"
+            ],
+            [
+              "Season 2",
+              "Chapter 60 (post-Cruise arc)"
+            ],
+            [
+              "Season 3",
+              "Chapter 88 (Volume 13)"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Arc Roadmap & Canon Timeline",
+        "image": {
+          "src": "/images/guides/108556-iCiPfU0GU4OM.jpg",
+          "alt": "The Forger family (Loid, Yor, Anya, and Bond) in Spy x Family official key art",
+          "caption": "Season 3 concluded at Chapter 87; Chapter 88 onward features unadapted missions and Eden Academy progression."
+        },
+        "body": [
+          "Arc names follow common official and fan guides. Chapters 6–17 encompass the early family-forming and school-entry phases, while later arcs continue beyond Chapter 88 into unadapted territory."
+        ],
+        "table": {
+          "headers": [
+            "Arc",
+            "Chapters",
+            "Anime Adaptation"
+          ],
+          "rows": [
+            [
+              "Forming the Forger Family",
+              "1–5",
+              "Season 1 (Episodes 1–3)"
+            ],
+            [
+              "Eden Academy Admissions",
+              "6–17",
+              "Season 1 (Episodes 4–12)"
+            ],
+            [
+              "Finding Bond (Doggy Crisis)",
+              "18–23",
+              "Season 1 (Episodes 13–15)"
+            ],
+            [
+              "Midterms & Nightfall (Campbelldon Tennis)",
+              "24–37",
+              "Season 1 (Episodes 16–25)"
+            ],
+            [
+              "First Contact & School Life",
+              "38–44",
+              "Season 1 finale & Season 2 premiere"
+            ],
+            [
+              "Great Cruise Adventure (Yor's Escort Mission)",
+              "45–57",
+              "Season 2"
+            ],
+            [
+              "Post-Cruise & WISE Briefings",
+              "58–63",
+              "Season 2 finale & Season 3 premiere"
+            ],
+            [
+              "Friendship Schemes & Red Circus Hijacking",
+              "64–78",
+              "Season 3"
+            ],
+            [
+              "Ostania Elite & Desmond Intel",
+              "79–87",
+              "Season 3"
+            ],
+            [
+              "Unadapted Manga Arcs",
+              "88–144+",
+              "Not yet adapted in animation"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Biweekly Release Schedule by Time Zone",
+        "body": [
+          "New chapters release biweekly on Sundays at 15:00 UTC (Monday midnight in Japan). The latest three chapters are always 100% free to read on MANGA Plus and Viz Media."
+        ],
+        "table": {
+          "headers": [
+            "Region / Timezone",
+            "Release Time (Sunday)"
+          ],
+          "rows": [
+            [
+              "US Pacific (PST / PDT)",
+              "7:00 AM PST / 8:00 AM PDT"
+            ],
+            [
+              "US Eastern (EST / EDT)",
+              "10:00 AM EST / 11:00 AM EDT"
+            ],
+            [
+              "United Kingdom (GMT / BST)",
+              "3:00 PM GMT / 4:00 PM BST"
+            ],
+            [
+              "Central Europe (CET / CEST)",
+              "4:00 PM CET / 5:00 PM CEST"
+            ],
+            [
+              "India Standard Time (IST)",
+              "8:30 PM IST"
+            ],
+            [
+              "Japan Standard Time (JST)",
+              "Monday 12:00 AM JST"
+            ],
+            [
+              "Australia (AEDT)",
+              "Monday 2:00 AM AEDT"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Where to Read Spy x Family Officially & FAQ",
+        "body": [
+          "**Where does Season 3 end?** Around Chapter 87. Start the manga at Chapter 88.",
+          "**Is Spy x Family finished?** No, it is an ongoing biweekly manga.",
+          "**When is Season 4?** Announced for 2027 along with a second feature film.",
+          "**Is the movie Code: White canon?** It tells an original standalone story supervised by Tatsuya Endo that fits neatly into the anime timeline without altering the manga."
+        ],
+        "table": {
+          "headers": [
+            "Option",
+            "Best for",
+            "Link"
+          ],
+          "rows": [
+            [
+              "MANGA Plus",
+              "Free access to latest simulpub chapters + MAX subscription",
+              "[mangaplus.shueisha.co.jp](https://mangaplus.shueisha.co.jp)"
+            ],
+            [
+              "Shonen Jump (Viz)",
+              "Complete digital chapter archive in high resolution",
+              "[viz.com/shonen-jump](https://www.viz.com/shonen-jump)"
+            ],
+            [
+              "Print and digital volumes",
+              "Owning physical volumes (English Volume 16 out now)",
+              "[Amazon (Spy x Family Manga Volumes)](https://www.amazon.com/s?k=Spy+x+Family+manga+volume&i=stripbooks&tag=mangapulse-20)"
+            ],
+            [
+              "Library apps",
+              "Borrowing digital volumes free with a library card",
+              "[Libby](https://libbyapp.com) · [Hoopla](https://www.hoopladigital.com)"
+            ],
+            [
+              "Anime (Seasons 1–3)",
+              "Watching the animated series",
+              "[Crunchyroll](https://www.crunchyroll.com)"
+            ]
+          ]
+        }
       }
     ]
   }
