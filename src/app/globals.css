@@ -102,11 +102,9 @@ html.light [class*="from-[#0f1217]"],
 html.light [class*="from-[#171b26]"],
 html.light [class*="from-slate-900"],
 html.light [class*="from-slate-950"],
-html.light [class*="from-black"],
 html.light [class*="to-[#13171f]"],
 html.light [class*="to-[#0c0e12]"],
 html.light [class*="to-slate-900"],
-html.light [class*="to-black"],
 html.light [class*="bg-slate-900"],
 html.light [class*="bg-slate-950"],
 html.light [class*="bg-[#13171f]/"],
@@ -114,6 +112,13 @@ html.light .bg-slate-900\/60 {
   background-image: none !important;
   background-color: #ffffff !important;
   border-color: #cbd5e1 !important;
+}
+
+/* Ensure gradient overlays over images never become solid opaque backgrounds in light mode */
+html.light .pointer-events-none,
+html.light [class*="via-transparent"],
+html.light [class*="to-transparent"] {
+  background-color: transparent !important;
 }
 
 /* Soft dark badge/strip fills inverted for light readability */

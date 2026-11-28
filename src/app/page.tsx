@@ -147,10 +147,9 @@ export default async function HomePage() {
     .filter((m) => m.nextAiringChapter && m.status === "RELEASING")
     .slice(0, 3);
 
-  const featuredGuides: GuideArticle[] = [
-    EDITORIAL_GUIDES.find((g) => g.slug === "one-piece-final-saga-reading-guide"),
-    EDITORIAL_GUIDES.find((g) => g.slug === "jujutsu-kaisen-manga-continuation-and-culling-game-guide"),
-  ].filter(Boolean) as GuideArticle[];
+  const featuredGuide =
+    EDITORIAL_GUIDES.find((g) => g.slug === "one-piece-final-saga-reading-guide") ||
+    EDITORIAL_GUIDES[0];
 
   return (
     <div className="space-y-16 pb-20 pt-6">
@@ -216,9 +215,9 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* Section 1.5: Featured In-Depth Reading Guides & Arc Chronologies */}
-      {featuredGuides.length > 0 && (
-        <section id="featured-guides" className="max-w-7xl mx-auto px-4 lg:px-8 space-y-4">
+      {/* Section 1.5: Featured Editorial Reading Guide (Hero Showcase) */}
+      {featuredGuide && (
+        <section id="featured-guide" className="max-w-7xl mx-auto px-4 lg:px-8 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#1e2430] gap-2">
             <div className="flex items-center gap-2.5">
               <div className="w-7 h-7 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center flex-shrink-0">
@@ -227,7 +226,7 @@ export default async function HomePage() {
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="text-base font-bold text-white uppercase tracking-wider text-xs">
-                    Featured Reading Orders & Arc Guides
+                    Featured Reading Guide
                   </h2>
                   <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">
                     EDITORIAL
@@ -247,54 +246,64 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {featuredGuides.map((guide) => (
-              <Link
-                key={guide.slug}
-                href={`/guides/${guide.slug}`}
-                className="group relative rounded-xl bg-[#13171f] hover:bg-[#181d27] border border-[#2a3344] hover:border-[#3d4960] p-4 sm:p-5 flex flex-col sm:flex-row gap-4 justify-between transition-all duration-200 hover:-translate-y-0.5 shadow-lg overflow-hidden"
-              >
-                {/* Cover Thumbnail */}
-                <div className="relative w-full sm:w-32 md:w-36 aspect-[16/10] sm:aspect-[3/4] rounded-lg overflow-hidden bg-[#0c0e12] border border-[#1e2430] flex-shrink-0">
-                  <img
-                    src={guide.coverImage || "/placeholder-cover.png"}
-                    alt={guide.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-md border border-white/10 text-[9px] font-mono font-bold text-amber-300 uppercase">
-                    {guide.category}
-                  </div>
+          <div className="relative rounded-2xl overflow-hidden bg-[#13171f] border border-[#2a3344] p-6 sm:p-8 shadow-xl group">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30 uppercase">
+                    Featured Guide
+                  </span>
+                  <span className="text-xs font-mono text-[#94a1b5]">
+                    {featuredGuide.category}
+                  </span>
+                  <span className="text-[#5e6b82]">•</span>
+                  <span className="text-xs text-[#94a1b5] flex items-center gap-1">
+                    <Clock className="w-3 h-3 text-blue-400" />
+                    {featuredGuide.readTime}
+                  </span>
                 </div>
 
-                {/* Content Side */}
-                <div className="flex-1 flex flex-col justify-between min-w-0 space-y-2">
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-[#94a1b5]">
-                      <span>{guide.publishedAt}</span>
-                      <span className="flex items-center gap-1 text-[#cbd5e1]">
-                        <Clock className="w-3 h-3 text-blue-400" />
-                        {guide.readTime}
-                      </span>
-                    </div>
+                <Link href={`/guides/${featuredGuide.slug}`} className="block group-hover:text-blue-400 transition-colors">
+                  <h3 className="text-xl sm:text-3xl font-black text-white leading-tight">
+                    {featuredGuide.title}
+                  </h3>
+                </Link>
 
-                    <h3 className="font-bold text-sm sm:text-base text-white group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                      {guide.title}
-                    </h3>
-                    <p className="text-xs text-[#94a1b5] leading-relaxed line-clamp-2 sm:line-clamp-3">
-                      {guide.summary}
-                    </p>
-                  </div>
+                <p className="text-xs sm:text-sm text-[#94a1b5] leading-relaxed line-clamp-3">
+                  {featuredGuide.summary}
+                </p>
 
-                  <div className="pt-2 border-t border-[#1e2430] flex items-center justify-end text-xs">
-                    <span className="text-blue-400 font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                      <span>Read Guide</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                <div className="flex flex-wrap items-center gap-2 pt-2">
+                  {featuredGuide.tags.slice(0, 6).map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#0c0e12] border border-[#1e2430] text-[#94a1b5]"
+                    >
+                      #{tag}
                     </span>
-                  </div>
+                  ))}
                 </div>
-              </Link>
-            ))}
+
+                <div className="pt-2">
+                  <Link
+                    href={`/guides/${featuredGuide.slug}`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-colors shadow-lg shadow-blue-500/20"
+                  >
+                    <span>Read Complete Guide</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 relative aspect-[16/10] rounded-xl overflow-hidden border border-[#2a3344] bg-[#0c0e12]">
+                <img
+                  src={featuredGuide.coverImage}
+                  alt={featuredGuide.title}
+                  loading="eager"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+            </div>
           </div>
         </section>
       )}
@@ -460,7 +469,7 @@ export default async function HomePage() {
       <section className="max-w-7xl mx-auto px-4 lg:px-8">
         <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-[#13171f] via-[#10141b] to-[#0c0e12] border border-[#2a3344] relative overflow-hidden shadow-2xl">
           <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
-          
+
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#1e2430] mb-6 relative z-10">
             <div>
               <div className="flex items-center gap-2">
