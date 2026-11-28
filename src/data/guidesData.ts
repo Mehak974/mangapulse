@@ -109,9 +109,9 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "Official Platform Matrix & Free Chapter Policies",
         "image": {
-          "src": "/guides/simulpub-matrix.svg",
-          "alt": "Official comparison matrix of MANGA Plus, Viz Media, K Manga, and Library Apps",
-          "caption": "Official platform comparison matrix: flagship series, free chapter rules, and monthly subscription tiers."
+          "src": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/125828-wnmpFCNg0WkK.jpg",
+          "alt": "Official Shonen Jump simulpub manga series artwork",
+          "caption": "Flagship series like Sakamoto Days, One Piece, and Chainsaw Man release weekly English simulpubs simultaneously with Japan."
         },
         "body": [
           "**[MANGA Plus (Shueisha)](https://mangaplus.shueisha.co.jp)**: Best for the newest Shonen Jump chapters, free, in many languages. Free reading covers the first and latest chapters of most series (One Piece, Chainsaw Man, Sakamoto Days, Dandadan). MANGA Plus MAX is an optional subscription, mobile app only ($1.99/mo Standard, $4.99/mo Deluxe in the US, with regional pricing in developing markets). Available worldwide except China, Japan and South Korea. [Open MANGA Plus →](https://mangaplus.shueisha.co.jp)",
@@ -260,9 +260,9 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "Where to Start: Anime-to-Manga Milestone Map",
         "image": {
-          "src": "/guides/csm-flow-map.svg",
-          "alt": "Timeline showing which Chainsaw Man chapters each anime release adapts",
-          "caption": "Direct visual mapping between animated anime releases and corresponding manga chapter milestones."
+          "src": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/127230-o8IRwCGVr9KW.jpg",
+          "alt": "Chainsaw Man television anime key visual by MAPPA",
+          "caption": "MAPPA's television anime adapts Chapters 1 through 38, setting up the theatrical Reze Arc movie covering Chapters 39–52."
         },
         "body": [
           "Season 1 adapts chapters 1–38. The Reze Arc movie covers chapters 39–52, and the anime sequel announced for the Assassins Arc will adapt chapters 53–70."
@@ -350,9 +350,9 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "Part 2: Academy Saga (Chapters 98–232)",
         "image": {
-          "src": "/guides/csm-sagas.svg",
-          "alt": "Comparison card contrasting Part 1 Public Safety with Part 2 Academy Saga",
-          "caption": "Part 1's gritty Public Safety urban devil-hunting vs Part 2's psychological high-school mystery."
+          "src": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx105778-euxXZEIfDY2u.png",
+          "alt": "Chainsaw Man official manga Volume 1 cover art by Tatsuki Fujimoto",
+          "caption": "Tatsuki Fujimoto's complete 232-chapter manga transitions from Part 1's Public Safety devil hunters to Part 2's psychological Academy Saga."
         },
         "body": [
           "Part 2 moves to a high-school setting and introduces Asa Mitaka, who is bound to the War Devil (Yoru). Its pace and tone differ from Part 1, emphasizing psychological tension, complex social dynamics, and surreal comedy alongside visceral battles.",
@@ -570,9 +570,9 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "The Primary Platforms Compared",
         "image": {
-          "src": "/guides/manhwa-platforms.svg",
-          "alt": "Platform comparison for Korean manhwa: WEBTOON, Tappytoon, Manta, and Lezhin",
-          "caption": "Comparing the primary legal manhwa portals: free tiers, coin economics, and the Tapas sunset notice."
+          "src": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/151807-37yfQA3ym8PA.jpg",
+          "alt": "Solo Leveling official key art",
+          "caption": "Global webtoon phenomena like Solo Leveling are licensed across official digital platforms including Tappytoon, WEBTOON, and Manta."
         },
         "body": [
           "**[WEBTOON (Naver)](https://www.webtoons.com)**: Best for beginners and free reading. The largest English catalog. Originals are free to read on a weekly schedule. Fast Pass lets you unlock new episodes early with coins. Ad Pass unlocks select episodes after watching an ad. (Note: WEBTOON ended Daily Pass on May 29, 2025; older guides mentioning Daily Pass are outdated). Home to Tower of God, Lookism, True Beauty, Lore Olympus, and Omniscient Reader. [Open WEBTOON →](https://www.webtoons.com)",
@@ -741,9 +741,9 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "Where to Start After the Anime: Chapter Roadmap",
         "image": {
-          "src": "/guides/dandadan-roadmap.svg",
-          "alt": "Dandadan anime to manga roadmap showing Season 1, Season 2, and Chapter 72 jump-in",
-          "caption": "Direct visual timeline: Season 1 & 2 coverage, and jumping into the manga at Chapter 72."
+          "src": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/171018-SpwPNAduszXl.jpg",
+          "alt": "Dandadan official anime adaptation visual by Science Saru",
+          "caption": "Science Saru's anime adaptation covers Chapters 1 through 71 across two seasons; readers can start immediately at Chapter 72."
         },
         "body": [
           "Season 1 adapted roughly chapters 1–33, and Season 2 covered chapters 34–71 (concluding the Evil Eye arc). **Chapter 72** (collected in Volume 9) picks up directly after Season 2's finale."
@@ -928,9 +928,9 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "The International Rights & Distribution Chain",
         "image": {
-          "src": "/guides/licensing-pipeline.svg",
-          "alt": "The official manga licensing pipeline from Mangaka to Japanese Publisher, Licensing, English Platform, and Reader",
-          "caption": "The 5-step rights chain connecting Japanese magazine serialization to global smartphone readers."
+          "src": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/106130-4UbnMTU80zur.jpg",
+          "alt": "Official licensed manga publication artwork",
+          "caption": "International licensing agreements allow global platforms like MANGA Plus, Viz Media, and K Manga to publish simultaneous translated chapters worldwide."
         },
         "body": [
           "When a series is licensed abroad, the foreign publisher negotiates with the Japanese publisher or its licensing agency, not the mangaka directly. The contract defines: **Territory** (which countries are covered), **Format** (print, digital, audio), **Term** (license duration), and **Fees** (minimum guarantees plus royalties on sales).",
@@ -983,183 +983,355 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
   },
   {
     "slug": "berserk-reading-order-and-arc-chronology-guide",
-    "title": "The Complete Berserk Reading Order: Arc Chronology, Anime Adaptation Gaps & Studio Gaga Continuation",
-    "summary": "A definitive guide to Kentaro Miura's dark fantasy masterpiece: the 5 major narrative arcs, why starting at Chapter 0A (Black Swordsman) is critical, where the 1997 and 2016 anime cut off, and how Studio Gaga continues the saga.",
+    "title": "Berserk Reading Order: Every Arc, Chapter Range, Anime Gaps & Where to Read (2026)",
+    "summary": "The complete Berserk reading guide: five arcs with chapter ranges, what each anime covers, how Studio Gaga continues the story after Miura, and where to read it officially.",
     "category": "Reading Guide",
     "author": "MangaPulse Editorial Staff",
-    "publishedAt": "November 25, 2026",
-    "readTime": "12 min read",
+    "publishedAt": "November 28, 2026",
+    "readTime": "8 min read",
     "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/30002-3TuoSMl20fUX.jpg",
     "tags": [
       "Berserk",
-      "Reading Order",
       "Kentaro Miura",
-      "Dark Fantasy",
-      "Seinen"
+      "Guts",
+      "Studio Gaga",
+      "Kouji Mori",
+      "Dark Horse",
+      "Reading Order"
     ],
     "sections": [
       {
-        "heading": "1. The Architectural Structure of Kentaro Miura's Epic",
+        "heading": "Berserk Reading Order: Every Arc, the Anime Gaps, and Where to Read",
         "body": [
-          "Kentaro Miura's Berserk stands universally acknowledged as the pinnacle of dark fantasy manga. Over 364 chapters drawn with peerless hatching, anatomical precision, and existential weight, Miura created an indelible portrait of human resilience raging against preordained causality.",
-          "Unlike standard chronological stories, Berserk is framed across five distinct narrative movements: the Black Swordsman Arc (Prologue), the Golden Age Arc (Flashback), the Conviction Arc, the Millennium Falcon Arc, and the Fantasia Arc. Understanding why Miura structured the story non-linearly is the single most important key for new readers."
+          "Kentaro Miura's Berserk is one of the most influential dark fantasy manga ever made. It is also unfinished: Miura died in May 2021, and the story is being continued by his studio under the supervision of his lifelong friend Kouji Mori.",
+          "The structure is unusual, with a long flashback in the middle, so a guide helps. This one covers the arcs, what the anime skips, and where to read officially."
         ],
         "callout": {
-          "title": "Berserk Reading Order Golden Rule",
-          "text": "Never skip the Black Swordsman Arc (Volumes 1–3 / Chapters 0A–0P). Even though the 1997 anime begins during the Golden Age, the manga's opening establishes the tragic thematic weight of the Brand of Sacrifice."
-        }
-      },
-      {
-        "heading": "2. Arc-by-Arc Chronology & Chapter Directory",
-        "body": [
-          "Here is the complete canonical progression of Kentaro Miura's masterpiece:"
-        ],
+          "title": "Content Warning",
+          "text": "Berserk is a mature series with graphic violence and psychological horror. The most intense and disturbing content is concentrated in the Golden Age arc."
+        },
         "table": {
           "headers": [
-            "Arc Name",
-            "Volume Range",
-            "Chapter Range",
-            "Key Conflict & Thematic Significance"
+            "Aspect",
+            "Details"
           ],
           "rows": [
             [
-              "Black Swordsman Arc",
-              "Volumes 1–3",
-              "Chapters 0A–0P",
-              "Guts hunts Apostles in Koka Castle; introduction of the Behelit and God Hand"
+              "Creator",
+              "Kentaro Miura (died May 2021)"
             ],
             [
-              "Golden Age Arc",
-              "Volumes 3–14",
-              "Chapters 0P–094",
-              "The Band of the Hawk; Guts and Griffith's bond; the catastrophic Eclipse"
+              "Continuation",
+              "Studio Gaga, supervised by Kouji Mori"
             ],
             [
-              "Conviction Arc",
-              "Volumes 14–21",
-              "Chapters 095–176",
-              "Lost Children Chapter; the Tower of Conviction; Mozgus; Griffith's rebirth"
+              "Magazine",
+              "Young Animal (Hakusensha)"
             ],
             [
-              "Millennium Falcon Arc",
-              "Volumes 22–35",
-              "Chapters 177–307",
-              "Holy Demon War; the Berserker Armor; Ganishka; World Transformation"
+              "Status",
+              "Ongoing, irregular schedule"
             ],
             [
-              "Fantasia Arc",
-              "Volumes 35+",
-              "Chapters 308–364+",
-              "Elf Island (Skellig); Casca's memory restoration; Griffith's Falconia"
+              "Started",
+              "1989 (Monthly Animal House), Young Animal since 1992"
+            ],
+            [
+              "English edition",
+              "Dark Horse Comics"
             ]
           ]
         }
       },
       {
-        "heading": "3. The Critical Gaps in Anime Adaptations",
+        "heading": "Reading Order: Start at the Beginning",
         "body": [
-          "A frequent question among newcomers is whether watching the anime allows them to skip parts of the manga. The definitive answer is an emphatic NO.",
-          "The celebrated 1997 Nippon Television anime directed by Naohito Takahashi is a cinematic marvel of pacing and musical scoring (courtesy of Susumu Hirasawa), but it was forced by broadcast censors to omit Skull Knight, Puck the Elf, and the Black Swordsman prologue, leaving the narrative hanging immediately after the Eclipse with zero explanation of how Guts and Casca survived.",
-          "Furthermore, the 2016/2017 CG anime attempted to cover the Conviction and early Millennium Falcon arcs, but skipped the seminal 'Lost Children Chapter' (Volumes 14–16) entirely, depriving viewers of Rosine's tragic fairy metaphor and Guts' most grueling psychological crucible."
+          "Read in publication order, from Volume 1. The first arc (Black Swordsman) is set after the second (Golden Age) in story time, but Miura placed it first for a deliberate thematic reason, and the narrative works best that way.",
+          "The Black Swordsman arc takes place between chapters 94 and 95 chronologically, which is why the opening chapters drop readers into media res with Guts already bearing the Brand of Sacrifice."
+        ],
+        "table": {
+          "headers": [
+            "#",
+            "Arc Name",
+            "Chapters",
+            "Volumes"
+          ],
+          "rows": [
+            [
+              "1",
+              "Black Swordsman",
+              "0-1 to 0-8 (8 prologue episodes)",
+              "1–3"
+            ],
+            [
+              "2",
+              "Golden Age (flashback)",
+              "0-9 to 94",
+              "3–14"
+            ],
+            [
+              "3",
+              "Conviction",
+              "95–176",
+              "14–21"
+            ],
+            [
+              "4",
+              "Millennium Falcon",
+              "177–307",
+              "22–35"
+            ],
+            [
+              "5",
+              "Fantasia",
+              "308 onward",
+              "35 onward"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "What the Anime Covers (and What It Doesn't)",
+        "image": {
+          "src": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/10218-dzK2H746bXEZ.jpg",
+          "alt": "Berserk Golden Age Arc film trilogy official artwork",
+          "caption": "The 2012–2013 Golden Age film trilogy restored key characters omitted from the 1997 anime, including the Skull Knight."
+        },
+        "body": [
+          "None of the animated adaptations reach the end of the manga. The most recent television anime stops in the first half of the Millennium Falcon arc.",
+          "**The 1997 Anime's Gaps**: To fit 25 episodes, the 1997 television series removed characters including Puck and the Skull Knight. As a result, the finale leaves Guts's survival of the Eclipse unexplained. The 2012–2013 films restored these vital elements."
+        ],
+        "table": {
+          "headers": [
+            "Adaptation",
+            "Years",
+            "Covers",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "Berserk (TV)",
+              "1997–98",
+              "Part of Black Swordsman, then Golden Age (25 episodes)",
+              "Ends right after the Eclipse"
+            ],
+            [
+              "The Golden Age Arc (films I–III)",
+              "2012–13",
+              "Golden Age retelling",
+              "First animated appearance of the Skull Knight"
+            ],
+            [
+              "Berserk (TV)",
+              "2016–17",
+              "Conviction arc, then start of Millennium Falcon",
+              "Sequel to the films"
+            ],
+            [
+              "Golden Age Arc: Memorial Edition",
+              "2022",
+              "Golden Age, re-cut from films",
+              "Episodic series format"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Where to Start if You've Watched the Anime",
+        "body": [
+          "Because every animated adaptation cuts subplots, side characters, and worldbuilding, starting the manga from Volume 1 remains the universally recommended path."
+        ],
+        "table": {
+          "headers": [
+            "You've seen...",
+            "Start the manga at..."
+          ],
+          "rows": [
+            [
+              "Nothing",
+              "Volume 1"
+            ],
+            [
+              "The 1997 series",
+              "Volume 1 (you'll cover the same story with the missing pieces like Skull Knight and Puck)"
+            ],
+            [
+              "The films",
+              "Volume 1, or the Conviction arc (Volume 14) if you want to move forward quickly"
+            ],
+            [
+              "The 2016–17 series",
+              "Chapter 95 for a refresher, then continue into the Millennium Falcon arc (Volume 22)"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "After Miura: The Studio Gaga Continuation",
+        "image": {
+          "src": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx30002-Cul4OeN7bYtn.jpg",
+          "alt": "Berserk Volume 1 official manga cover by Kentaro Miura",
+          "caption": "Kentaro Miura's dark fantasy epic continues under Studio Gaga and Kouji Mori, with complete English editions published by Dark Horse."
+        },
+        "body": [
+          "Kentaro Miura died in May 2021. His final chapter, Chapter 364, was published posthumously that September, and the series resumed in June 2022 as 'Original work by Kentaro Miura, Manga by Studio Gaga, Supervised by Kouji Mori' starting at Chapter 365.",
+          "Mori, a childhood friend and fellow mangaka, has said the team works from Miura's notes and their personal discussions over decades. The art is executed by Miura's dedicated assistants at Studio Gaga, carrying the narrative forward from where he left it.",
+          "**Release Schedule**: Young Animal publishes every two weeks, but Berserk appears irregularly rather than every issue. Chapters often arrive in concentrated bursts after long breaks."
         ]
       },
       {
-        "heading": "4. Studio Gaga & Kouji Mori: Continuing Miura's Vision",
+        "heading": "Where to Read Berserk Officially & FAQ",
         "body": [
-          "Following Kentaro Miura's untimely passing in May 2021 from acute aortic dissection, the manga community feared Berserk would remain forever unfinished. However, in June 2022, publisher Hakusensha announced that serialization would resume under the dedicated hands of Studio Gaga (Miura's team of studio assistants) and lifelong confidant Kouji Mori.",
-          "Mori is the sole person to whom Miura disclosed the entire narrative architecture—down to the exact final chapter, dialogue beats, and character resolutions—decades prior during their shared youth. Studio Gaga's continuation operates with extreme editorial discipline: if Miura did not explicitly describe a scene to Mori, it is not drawn."
-        ]
-      },
-      {
-        "heading": "5. Where to Read and Collect Berserk Officially",
-        "body": [
-          "In North America and Europe, Dark Horse Comics publishes the official English localization. For physical collectors, the definitive way to experience the manga is Dark Horse's leatherette 'Berserk Deluxe Edition' oversized 7x10 hardcovers, which collect three volumes per tome with uncompressed original raster art.",
-          "Digital volumes are available through Dark Horse Digital, BookWalker, Comixology, and Amazon Kindle."
+          "Berserk is not hosted on MANGA Plus or Viz's simulpub apps. It is published in English by Dark Horse Comics across standard paperbacks and oversized faux-leather Deluxe Editions collecting three volumes each.",
+          "• **Dark Horse Volumes & Deluxe Editions**: Print collectors' definitive format ([darkhorse.com](https://www.darkhorse.com)).",
+          "• **Digital Volumes**: [BookWalker](https://global.bookwalker.jp) and Kindle.",
+          "• **Public Library Borrowing**: Free digital volumes via [Libby](https://libbyapp.com) and [Hoopla](https://www.hoopladigital.com).",
+          "**Can I skip the Black Swordsman arc?** No. It introduces the psychological tone, the Brand of Sacrifice, and Guts's relentless mission.",
+          "**Do I need to watch the anime first?** No. The manga is the definitive experience; adaptations cover only a fraction of the overarching narrative.",
+          "**Is Berserk finished?** No. Studio Gaga and Kouji Mori are actively continuing serialization.",
+          "Related reading: [Vinland Saga reading guide →](/guides/vinland-saga-reading-guide-the-four-major-sagas)"
         ]
       }
     ]
   },
   {
     "slug": "solo-leveling-to-ragnarok-sequel-reading-guide",
-    "title": "Solo Leveling to Solo Leveling: Ragnarok — The Complete Sequel Reading Order & Lore Transition Guide",
-    "summary": "How Solo Leveling transitions into its official sequel Ragnarok: Sung Suho's awakening, the Itarim external gods, webtoon adaptation progress, and where to read legally.",
+    "title": "Solo Leveling to Ragnarok: Reading Order, Side Stories & Where to Read the Sequel (2026)",
+    "summary": "How to read Solo Leveling and its sequel Ragnarok: 179 main chapters, the 21-chapter epilogue, then Ragnarok's manhwa and novel, plus hiatus status and where to read officially.",
     "category": "Reading Guide",
     "author": "MangaPulse Editorial Staff",
-    "publishedAt": "November 25, 2026",
-    "readTime": "11 min read",
+    "publishedAt": "November 28, 2026",
+    "readTime": "6 min read",
     "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/105398-4UrEhdqZukrg.jpg",
     "tags": [
       "Solo Leveling",
-      "Ragnarok",
+      "Solo Leveling Ragnarok",
+      "Sung Jinwoo",
+      "Sung Suho",
       "Manhwa",
-      "Webtoon",
-      "Sequel Guide"
+      "Webnovel",
+      "Reading Order"
     ],
     "sections": [
       {
-        "heading": "1. The Bridge: Solo Leveling's Epilogue and Side Stories",
+        "heading": "Solo Leveling to Ragnarok: How to Read the Sequel",
         "body": [
-          "Following the climactic conclusion of Sung Jinwoo's battle against the Monarchs in Chapter 179 of the original webtoon, many casual readers mistakenly stopped before reading the official 21-chapter Side Story & Epilogue run (Chapters 180–200).",
-          "The Side Stories are essential canon: they depict Jinwoo resetting the timeline with the Cup of Reincarnation, living in a peaceful reconstructed world without dimensional gates, marrying S-rank Hunter Cha Hae-In, and raising their son, Sung Suho, who inherits the latent powers of the Shadow Monarch.",
-          "In these chapters, Jinwoo realizes Suho's immature body cannot handle the immense gravitational weight of the Shadow Monarch's mana, choosing to temporarily seal Suho's memories and magical core until he matures."
-        ],
-        "callout": {
-          "title": "Canonical Reading Order",
-          "text": "Step 1: Solo Leveling Main Webtoon (Chapters 1–179) → Step 2: Canon Epilogue & Side Stories (Chapters 180–200) → Step 3: Solo Leveling: Ragnarok Webtoon (Chapter 1 onward)."
-        }
-      },
-      {
-        "heading": "2. Enter Ragnarok: A New Cosmic Threat (The Itarim)",
-        "body": [
-          "Solo Leveling: Ragnarok shifts perspective from Jinwoo—who is engaged in an eternal war across the dimensional boundary alongside his shadow army—to his college-aged son, Sung Suho.",
-          "When extraterrestrial deities known as the 'Itarim' (Outer Gods from dead universes created after the Absolute Being's demise) seek to invade Earth to harvest its rich mana reserves, Suho's sealed powers awaken during a dungeon break at his university campus.",
-          "Unlike his father, who started as an E-rank dagger assassin, Suho operates with a versatile combat style: shadow summoning, beast transformation (from the Monarch of White Flames), and spectral telekinesis."
-        ]
-      },
-      {
-        "heading": "3. Key Factions & Power Scaling in Ragnarok",
-        "body": [
-          "Ragnarok significantly expands the cosmology established by original author Chugong:"
+          "Solo Leveling is complete, and its official sequel, Solo Leveling: Ragnarok, continues the story with the next generation. The two series connect through an essential epilogue that many casual readers inadvertently skip.",
+          "This guide details the complete canonical reading order, the current status of the sequel, and where to read each part legally."
         ],
         "table": {
           "headers": [
-            "Faction",
-            "Origin / Domain",
-            "Key Representatives",
-            "Role in Ragnarok"
+            "Aspect",
+            "Solo Leveling",
+            "Solo Leveling: Ragnarok"
           ],
           "rows": [
             [
-              "The Shadow Monarch",
-              "Ruler of Death / Earth",
-              "Sung Jinwoo, Beru, Igris",
-              "Defending the outer cosmic dimensional rift against the Itarim"
+              "Original author",
+              "Chugong",
+              "Daul (with Chugong's blessing)"
             ],
             [
-              "The Itarim",
-              "Outer Deities from Dead Universes",
-              "Apostles of the Outer Gods",
-              "Invading multiple dimensions to absorb mana and replace the Absolute Being"
+              "Protagonist",
+              "Sung Jinwoo",
+              "Sung Suho (Jinwoo's son)"
             ],
             [
-              "Sung Suho",
-              "Shadow Monarch Successor",
-              "Suho, Gray, Shadow Pets",
-              "Rebuilding Earth's Hunter defensive network and conquering dimensional dungeons"
+              "Manhwa status",
+              "Complete: 200 chapters",
+              "On hiatus at roughly chapter 68"
             ],
             [
-              "Hunters Association",
-              "Humanity's Vanguard",
-              "Woo Jinchul, Cha Hae-In",
-              "Managing new dungeon outbreaks caused by Itarim spatial rifts"
+              "Novel status",
+              "Complete: 270 chapters",
+              "Complete in Korean and English"
+            ],
+            [
+              "Manhwa art",
+              "Jang Sung-rak (DUBU, REDICE)",
+              "JIN (REDICE Studio)"
+            ],
+            [
+              "English print",
+              "Yen Press",
+              "Yen Press / Ize Press"
             ]
           ]
         }
       },
       {
-        "heading": "4. Official Platforms for Legal Reading",
+        "heading": "The Definitive Reading Order",
+        "image": {
+          "src": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/151807-37yfQA3ym8PA.jpg",
+          "alt": "Solo Leveling anime official visual featuring Sung Jinwoo and shadow army",
+          "caption": "The 21-chapter epilogue (Chapters 180–200) bridges Sung Jinwoo's completed journey directly into the next generation."
+        },
         "body": [
-          "The complete Solo Leveling manhwa is officially licensed in English across Tapas, Tappytoon, and Pocket Comics. Yen Press publishes high-quality collector graphic novels and box sets under its Ize Press imprint. The Ragnarok webtoon adaptation releases on KakaoPage and Tapas."
+          "1. **Solo Leveling Manhwa, Chapters 1–179**: The complete main story covering Sung Jinwoo's rise from E-rank hunter to Shadow Monarch.",
+          "2. **Side Stories and Epilogue, Chapters 180–200**: 21 canonical chapters set after the main ending. They explore Jinwoo's family life and directly establish Suho's powers and origin.",
+          "3. **Solo Leveling: Ragnarok**: Read the sequel manhwa up to Chapter 68, then continue into the completed webnovel.",
+          "**If you came from the anime**: Season 2 adapted up to roughly Chapter 110. The television anime does not reach the epilogue, so readers must finish Chapters 180–200 before starting Ragnarok."
+        ]
+      },
+      {
+        "heading": "What Ragnarok is About & Current Serialization Status",
+        "body": [
+          "Ragnarok follows Sung Suho in a world once again threatened by dimensional gates. The narrative introduces a formidable extraterrestrial threat known as the Itarim (Outer Gods) and expands upon the Monarch mythology.",
+          "**The Manhwa Hiatus**: The Ragnarok manhwa paused following Season 2 (at Chapter 68). Reports indicate illustrator JIN began mandatory South Korean military service (typically 18–21 months). The production committee confirmed Season 3 is planned, but no return date has been announced."
+        ],
+        "table": {
+          "headers": [
+            "Format",
+            "Status",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "Novel (Korean)",
+              "Finished",
+              "Completed in July 2025"
+            ],
+            [
+              "Novel (English)",
+              "Finished",
+              "All final translated chapters released August 2026"
+            ],
+            [
+              "Manhwa (Digital)",
+              "On hiatus",
+              "Paused at chapter 68; Season 3 planned"
+            ],
+            [
+              "Manhwa (English print)",
+              "Releasing",
+              "Volume 1 released July 2026, Volume 2 October 2026 by Yen Press"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Should You Read the Webnovel Instead?",
+        "image": {
+          "src": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx179445-ho0nb7baJ1a5.jpg",
+          "alt": "Solo Leveling: Ragnarok official manhwa cover featuring Sung Suho",
+          "caption": "Solo Leveling: Ragnarok follows Jinwoo's son, Sung Suho, confronting the cosmic Itarim across an ongoing manhwa and complete webnovel."
+        },
+        "body": [
+          "If you want the complete Ragnarok story right now, yes. The webnovel by Daul is 100% finished in both Korean and English, providing several hundred chapters of story beyond the manhwa's hiatus point.",
+          "The manhwa delivers REDICE Studio's signature visual spectacle, but will remain paused until production resumes."
+        ]
+      },
+      {
+        "heading": "Where to Read Officially & FAQ",
+        "body": [
+          "⚠️ **Tapas Closure Notice**: Tapas will terminate service on March 31, 2027. Unlocked content will not transfer. Check our [Korean manhwa platform guide](/guides/where-to-legally-read-korean-manhwa-guide) for details.",
+          "• **Solo Leveling Manhwa**: [Tappytoon](https://www.tappytoon.com) (digital) and [Yen Press](https://yenpress.com) (print graphic novels).",
+          "• **Solo Leveling Novel**: [Webnovel](https://www.webnovel.com) and Yen Press physical hardcovers.",
+          "• **Ragnarok Manhwa**: Tappytoon (digital) and Ize Press (print).",
+          "**Do I need to read the side stories before Ragnarok?** Yes. Chapters 180–200 are canon and set up the foundation for Suho's journey.",
+          "**Is Solo Leveling finished?** Yes. The story is complete across 200 chapters.",
+          "**Is the Ragnarok manhwa cancelled?** No, it is on a temporary production hiatus.",
+          "Related reading: [Where to read manhwa legally →](/guides/where-to-legally-read-korean-manhwa-guide)"
         ]
       }
     ]
