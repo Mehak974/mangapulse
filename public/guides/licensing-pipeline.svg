@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 450" width="1000" height="450">
+  <defs>
+    <linearGradient id="lpBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d18"/>
+      <stop offset="100%" stop-color="#141a2e"/>
+    </linearGradient>
+    <filter id="lpGlow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="450" fill="url(#lpBg)"/>
+
+  <!-- Title Pill -->
+  <rect x="290" y="25" width="420" height="34" rx="17" fill="#141f38" stroke="#eab308" stroke-width="1.5"/>
+  <text x="500" y="47" fill="#fde047" font-family="system-ui, sans-serif" font-size="12" font-weight="900" letter-spacing="1.5" text-anchor="middle">THE OFFICIAL MANGA LICENSING PIPELINE</text>
+
+  <!-- 5 Pipeline Steps -->
+  <g transform="translate(40, 110)">
+    <!-- 1. Mangaka -->
+    <g transform="translate(0, 0)" filter="url(#lpGlow)">
+      <rect x="0" y="0" width="165" height="220" rx="12" fill="#0f172a" stroke="#eab308" stroke-width="2"/>
+      <rect x="15" y="15" width="135" height="30" rx="6" fill="#713f12"/>
+      <text x="82" y="35" fill="#fde047" font-family="system-ui" font-size="11" font-weight="900" text-anchor="middle">1. MANGAKA</text>
+
+      <text x="15" y="75" fill="#ffffff" font-family="system-ui" font-size="13" font-weight="800">Original Creator</text>
+      <text x="15" y="95" fill="#94a3b8" font-family="system-ui" font-size="11">• Story, manuscript &amp; art</text>
+      <text x="15" y="115" fill="#94a3b8" font-family="system-ui" font-size="11">• Studio assistants</text>
+
+      <line x1="15" y1="130" x2="150" y2="130" stroke="#1e293b"/>
+      <text x="15" y="155" fill="#fde047" font-family="system-ui" font-size="10" font-weight="800">COMPENSATION:</text>
+      <text x="15" y="175" fill="#cbd5e1" font-family="system-ui" font-size="10">Page rate + domestic royalties</text>
+      <text x="15" y="195" fill="#64748b" font-family="system-ui" font-size="9">Foreign share per contract</text>
+    </g>
+
+    <!-- 2. Japanese Publisher -->
+    <g transform="translate(190, 0)" filter="url(#lpGlow)">
+      <rect x="0" y="0" width="165" height="220" rx="12" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+      <rect x="15" y="15" width="135" height="30" rx="6" fill="#1e3a8a"/>
+      <text x="82" y="35" fill="#93c5fd" font-family="system-ui" font-size="11" font-weight="900" text-anchor="middle">2. PUBLISHER</text>
+
+      <text x="15" y="75" fill="#ffffff" font-family="system-ui" font-size="13" font-weight="800">Japanese Rights</text>
+      <text x="15" y="95" fill="#94a3b8" font-family="system-ui" font-size="11">• Shueisha / Kodansha</text>
+      <text x="15" y="115" fill="#94a3b8" font-family="system-ui" font-size="11">• Weekly magazines</text>
+
+      <line x1="15" y1="130" x2="150" y2="130" stroke="#1e293b"/>
+      <text x="15" y="155" fill="#60a5fa" font-family="system-ui" font-size="10" font-weight="800">ROLE:</text>
+      <text x="15" y="175" fill="#cbd5e1" font-family="system-ui" font-size="10">Holds foreign rights &amp; IP</text>
+      <text x="15" y="195" fill="#64748b" font-family="system-ui" font-size="9">Negotiates overseas terms</text>
+    </g>
+
+    <!-- 3. Licensing Agency -->
+    <g transform="translate(380, 0)" filter="url(#lpGlow)">
+      <rect x="0" y="0" width="165" height="220" rx="12" fill="#0f172a" stroke="#eab308" stroke-width="2"/>
+      <rect x="15" y="15" width="135" height="30" rx="6" fill="#713f12"/>
+      <text x="82" y="35" fill="#fde047" font-family="system-ui" font-size="11" font-weight="900" text-anchor="middle">3. LICENSING</text>
+
+      <text x="15" y="75" fill="#ffffff" font-family="system-ui" font-size="13" font-weight="800">Rights Agreement</text>
+      <text x="15" y="95" fill="#94a3b8" font-family="system-ui" font-size="11">• Territory &amp; language</text>
+      <text x="15" y="115" fill="#94a3b8" font-family="system-ui" font-size="11">• Print vs Digital rights</text>
+
+      <line x1="15" y1="130" x2="150" y2="130" stroke="#1e293b"/>
+      <text x="15" y="155" fill="#fde047" font-family="system-ui" font-size="10" font-weight="800">TERMS:</text>
+      <text x="15" y="175" fill="#cbd5e1" font-family="system-ui" font-size="10">Minimum guarantee (MG)</text>
+      <text x="15" y="195" fill="#64748b" font-family="system-ui" font-size="9">Plus revenue royalties</text>
+    </g>
+
+    <!-- 4. English Platform -->
+    <g transform="translate(570, 0)" filter="url(#lpGlow)">
+      <rect x="0" y="0" width="165" height="220" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+      <rect x="15" y="15" width="135" height="30" rx="6" fill="#064e3b"/>
+      <text x="82" y="35" fill="#6ee7b7" font-family="system-ui" font-size="11" font-weight="900" text-anchor="middle">4. LOCALIZER</text>
+
+      <text x="15" y="75" fill="#ffffff" font-family="system-ui" font-size="13" font-weight="800">English Platform</text>
+      <text x="15" y="95" fill="#94a3b8" font-family="system-ui" font-size="11">• Viz / MANGA Plus</text>
+      <text x="15" y="115" fill="#94a3b8" font-family="system-ui" font-size="11">• Translation &amp; lettering</text>
+
+      <line x1="15" y1="130" x2="150" y2="130" stroke="#1e293b"/>
+      <text x="15" y="155" fill="#34d399" font-family="system-ui" font-size="10" font-weight="800">DELIVERY:</text>
+      <text x="15" y="175" fill="#cbd5e1" font-family="system-ui" font-size="10">Simultaneous chapter drop</text>
+      <text x="15" y="195" fill="#64748b" font-family="system-ui" font-size="9">Global app infrastructure</text>
+    </g>
+
+    <!-- 5. Consumer / Reader -->
+    <g transform="translate(760, 0)" filter="url(#lpGlow)">
+      <rect x="0" y="0" width="160" height="220" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+      <rect x="15" y="15" width="130" height="30" rx="6" fill="#0c4a6e"/>
+      <text x="80" y="35" fill="#7dd3fc" font-family="system-ui" font-size="11" font-weight="900" text-anchor="middle">5. READER</text>
+
+      <text x="15" y="75" fill="#ffffff" font-family="system-ui" font-size="13" font-weight="800">Global Audience</text>
+      <text x="15" y="95" fill="#94a3b8" font-family="system-ui" font-size="11">• Official reads &amp; subs</text>
+      <text x="15" y="115" fill="#94a3b8" font-family="system-ui" font-size="11">• Library borrowing</text>
+
+      <line x1="15" y1="130" x2="145" y2="130" stroke="#1e293b"/>
+      <text x="15" y="155" fill="#38bdf8" font-family="system-ui" font-size="10" font-weight="800">IMPACT:</text>
+      <text x="15" y="175" fill="#cbd5e1" font-family="system-ui" font-size="10">Funds serialization renewal</text>
+      <text x="15" y="195" fill="#64748b" font-family="system-ui" font-size="9">Justifies anime adaptations</text>
+    </g>
+  </g>
+
+  <!-- Bottom Explanatory Banner -->
+  <g transform="translate(150, 365)">
+    <rect x="0" y="0" width="700" height="42" rx="8" fill="#141c2e" stroke="#233252"/>
+    <text x="350" y="26" fill="#94a3b8" font-family="system-ui" font-size="11" text-anchor="middle">
+      Subscription and purchase dollars flow to the Japanese publisher to finance the license; mangaka receive royalties based on contract terms.
+    </text>
+  </g>
+</svg>

@@ -40,7 +40,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "author": "MangaPulse Editorial Staff",
     "publishedAt": "November 28, 2026",
     "readTime": "8 min read",
-    "coverImage": "/guides/simulpub-hero.svg",
+    "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/30013-hbbRZqC5MjYh.jpg",
     "tags": [
       "Simulpub",
       "MANGA Plus",
@@ -107,15 +107,25 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
         }
       },
       {
-        "heading": "How Simulpubs Work & Worldwide Release Schedules",
+        "heading": "Official Platform Matrix & Free Chapter Policies",
         "image": {
-          "src": "/guides/simulpub-flowchart.svg",
-          "alt": "Flowchart helping readers choose between free, subscription and borrowing options for legal manga",
-          "caption": "Decision flowchart: choosing between zero-cost simulpubs, subscription vaults, and digital library borrowing."
+          "src": "/guides/simulpub-matrix.svg",
+          "alt": "Official comparison matrix of MANGA Plus, Viz Media, K Manga, and Library Apps",
+          "caption": "Official platform comparison matrix: flagship series, free chapter rules, and monthly subscription tiers."
         },
         "body": [
-          "Japan's big publishers (Shueisha, Kodansha, Kadokawa, Shogakukan) run or partner with global apps. A new chapter is translated and released at roughly the same time as the Japanese magazine or app.",
-          "Release times vary by series: Weekly Shonen Jump chapters release on the Japanese Monday at 00:00 JST, which is Sunday 15:00 UTC. Shonen Jump+ and other digital-first series run on their own schedules. Always check the series page on MANGA Plus or Viz for the exact day and hour."
+          "**[MANGA Plus (Shueisha)](https://mangaplus.shueisha.co.jp)**: Best for the newest Shonen Jump chapters, free, in many languages. Free reading covers the first and latest chapters of most series (One Piece, Chainsaw Man, Sakamoto Days, Dandadan). MANGA Plus MAX is an optional subscription, mobile app only ($1.99/mo Standard, $4.99/mo Deluxe in the US, with regional pricing in developing markets). Available worldwide except China, Japan and South Korea. [Open MANGA Plus →](https://mangaplus.shueisha.co.jp)",
+          "**[Shonen Jump (Viz Media)](https://www.viz.com/shonen-jump)**: Best for reading older Shonen Jump series from chapter 1 (Jujutsu Kaisen, My Hero Academia, Bleach). Subscription of about $2.99/month with a 100 chapters/day reading cap. Newest 3 chapters on ongoing series are always free. [Open Shonen Jump →](https://www.viz.com/shonen-jump)",
+          "**[Viz Manga](https://www.viz.com/read)**: Best for a cheaper all-you-can-read option that also includes Shogakukan titles. Subscription of about $1.99/month. [Open Viz Manga →](https://www.viz.com/read)",
+          "**[K Manga (Kodansha)](https://kmanga.kodansha.com)**: Best for Kodansha series such as Blue Lock, Vinland Saga, and Attack on Titan. Free chapters on rotating titles with daily point tickets, and coin purchases for newer chapters. [Open K Manga →](https://kmanga.kodansha.com)",
+          "**[Comikey](https://www.comikey.com) and [Mangamo](https://www.mangamo.com)**: Best for discovering licensed series outside the big publishers. Both offer free starter chapters and paid access beyond that. [Comikey →](https://www.comikey.com) · [Mangamo →](https://www.mangamo.com)"
+        ]
+      },
+      {
+        "heading": "How Simulpubs Work & Worldwide Release Schedules",
+        "body": [
+          "Japan's big publishers run or partner with global apps. A new chapter is translated and released at roughly the same time as the Japanese magazine or app.",
+          "Weekly Shonen Jump chapters release on the Japanese Monday at 00:00 JST, which is Sunday 15:00 UTC. Shonen Jump+ and digital-first series run on their own schedules. Check the series page on MANGA Plus or Viz for exact drop times."
         ],
         "table": {
           "headers": [
@@ -159,35 +169,15 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
         }
       },
       {
-        "heading": "The Primary Platforms Compared",
-        "image": {
-          "src": "/guides/simulpub-lineup.svg",
-          "alt": "Three phones showing different manga reading app layouts",
-          "caption": "Comparison of official mobile reading layouts: catalog grid, infinite vertical scroll, and chapter vaults."
-        },
-        "body": [
-          "**[MANGA Plus (Shueisha)](https://mangaplus.shueisha.co.jp)**: Best for the newest Shonen Jump chapters, free, in many languages. Free reading covers the first and latest chapters of most series. MANGA Plus MAX is an optional subscription, mobile app only. In the US the Standard plan is $1.99/month and the Deluxe plan is $4.99/month, with regional pricing in other countries. Available worldwide except China, Japan and South Korea. [Open MANGA Plus →](https://mangaplus.shueisha.co.jp)",
-          "**[Shonen Jump (Viz Media)](https://www.viz.com/shonen-jump)**: Best for reading older Shonen Jump series from chapter 1. Subscription of about $2.99/month. Newest chapters on many series are free to read. Simulpub plus a large archive of completed and ongoing titles. [Open Shonen Jump →](https://www.viz.com/shonen-jump)",
-          "**[Viz Manga](https://www.viz.com/read)**: Best for a cheaper all-you-can-read option that also includes Shogakukan titles. Subscription of about $1.99/month. [Open Viz Manga →](https://www.viz.com/read)",
-          "**[K Manga (Kodansha)](https://kmanga.kodansha.com)**: Best for Kodansha series such as Blue Lock and Vinland Saga. Free chapters on rotating titles, with newer chapters on a ticket and coin model. [Open K Manga →](https://kmanga.kodansha.com)",
-          "**[Comikey](https://www.comikey.com) and [Mangamo](https://www.mangamo.com)**: Best for discovering licensed series outside the big three. Both offer free starter chapters and paid access beyond that. [Comikey →](https://www.comikey.com) · [Mangamo →](https://www.mangamo.com)"
-        ]
-      },
-      {
         "heading": "Free and Legal: The Options People Miss",
         "body": [
-          "**Library apps**: [Libby](https://libbyapp.com) and [Hoopla](https://www.hoopladigital.com) let you borrow complete manga volumes with a local library card. Selection depends on your local library system and includes thousands of licensed Kodansha and Viz graphic novels with zero ads and zero cost.",
+          "**Library apps**: [Libby](https://libbyapp.com) and [Hoopla](https://www.hoopladigital.com) let you borrow complete graphic novel volumes with a local library card. Selection depends on your local library system and includes thousands of licensed Kodansha and Viz volumes with zero ads and zero cost.",
           "**Free chapters on subscription apps**: MANGA Plus, Viz and K Manga all offer free access to part of their catalogs without requiring any credit card or upfront payment.",
           "**Starter chapters**: Mangamo and Comikey let you sample dozens of series before deciding whether to unlock further chapters."
         ]
       },
       {
         "heading": "Why Legal Reading Matters to Mangaka",
-        "image": {
-          "src": "/guides/simulpub-creator.svg",
-          "alt": "Manga artist's desk with a tablet, pens and a phone showing reader numbers",
-          "caption": "Official chapter readership metrics directly influence magazine serialization renewals and anime adaptations."
-        },
         "body": [
           "Publishers use official readership counts on their apps to decide which series continue, which get anime adaptations, and which are cancelled. A chapter read on an authorized platform counts toward that metric directly.",
           "Reading on pirate sites gives creators nothing and exposes readers to malware and intrusive ad trackers.",
@@ -215,7 +205,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "author": "MangaPulse Editorial Staff",
     "publishedAt": "November 28, 2026",
     "readTime": "8 min read",
-    "coverImage": "/guides/csm-hero.svg",
+    "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/105778-ppHaMwown6c9.jpg",
     "tags": [
       "Chainsaw Man",
       "Reading Order",
@@ -268,9 +258,9 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
         }
       },
       {
-        "heading": "Where to Start: Pick Your Path After the Anime",
+        "heading": "Where to Start: Anime-to-Manga Milestone Map",
         "image": {
-          "src": "/guides/csm-anime-map.svg",
+          "src": "/guides/csm-flow-map.svg",
           "alt": "Timeline showing which Chainsaw Man chapters each anime release adapts",
           "caption": "Direct visual mapping between animated anime releases and corresponding manga chapter milestones."
         },
@@ -360,9 +350,9 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "Part 2: Academy Saga (Chapters 98–232)",
         "image": {
-          "src": "/guides/csm-split.svg",
-          "alt": "Split illustration contrasting a rainy urban street with a quiet school hallway",
-          "caption": "Part 1's gritty Public Safety urban chaos vs Part 2's psychological high-school mystery."
+          "src": "/guides/csm-sagas.svg",
+          "alt": "Comparison card contrasting Part 1 Public Safety with Part 2 Academy Saga",
+          "caption": "Part 1's gritty Public Safety urban devil-hunting vs Part 2's psychological high-school mystery."
         },
         "body": [
           "Part 2 moves to a high-school setting and introduces Asa Mitaka, who is bound to the War Devil (Yoru). Its pace and tone differ from Part 1, emphasizing psychological tension, complex social dynamics, and surreal comedy alongside visceral battles.",
@@ -456,7 +446,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       }
     ]
   },
-  {
+{
     "slug": "one-piece-final-saga-reading-guide",
     "title": "One Piece Final Saga Reading Guide: Egghead Island, Elbaf, and the Road to Laugh Tale",
     "summary": "Navigate the climactic final era of Eiichiro Oda's record-breaking epic: the Void Century revelations, the 5 Elders, Elbaf lore, and where to catch up on official simulpubs.",
@@ -510,121 +500,483 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
   },
   {
     "slug": "where-to-legally-read-korean-manhwa-guide",
-    "title": "The Ultimate Guide to Reading Korean Webtoons & Manhwa Legally in 2026",
-    "summary": "A comprehensive breakdown of legal South Korean webtoon platforms: WEBTOON, Tapas, Tappytoon, Lezhin, and KakaoPage. Avoid pirate aggregators and support original creators.",
-    "category": "Platform Comparison",
+    "title": "Where to Read Manhwa & Webtoons Legally in 2026: WEBTOON, Tappytoon, Manta & More",
+    "summary": "The best legal places to read Korean manhwa in English, with free and paid options compared, plus what the Tapas shutdown in March 2027 means for your library.",
+    "category": "Reading Guide",
     "author": "MangaPulse Editorial Staff",
-    "publishedAt": "November 21, 2026",
-    "readTime": "10 min read",
+    "publishedAt": "November 28, 2026",
+    "readTime": "8 min read",
     "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/105398-4UrEhdqZukrg.jpg",
     "tags": [
       "Manhwa",
       "Webtoons",
-      "Tapas",
+      "WEBTOON",
       "Tappytoon",
-      "Legal Reading"
+      "Manta",
+      "Solo Leveling",
+      "Tapas Shutdown"
     ],
     "sections": [
       {
-        "heading": "1. The Explosive Rise of Korean Webtoons",
+        "heading": "Where to Read Manhwa and Webtoons Legally in 2026",
         "body": [
-          "South Korean webtoons have become a dominant global storytelling medium, inspiring multi-million-dollar anime adaptations (Solo Leveling, Tower of God, Omniscient Reader, Lookism) and international live-action Netflix sensations (Sweet Home, All of Us Are Dead, Moving).",
-          "Designed specifically for vertical scrolling on smartphones with vibrant full-color panels, webtoons operate on fundamentally different publishing pipelines than traditional Japanese black-and-white print manga."
+          "Korean webtoons are made for phones: full color, vertical scroll, and new episodes on a weekly schedule. Several have become global hits, with anime adaptations such as Solo Leveling, Tower of God and Lookism, and live-action series like Sweet Home, All of Us Are Dead and Moving.",
+          "Licensing is fragmented, so a series is usually on one or two platforms rather than all of them. This guide shows where to look, how the free and paid systems work, and what is changing this year."
+        ],
+        "callout": {
+          "title": "CRITICAL ALERT: Tapas is Closing",
+          "text": "Tapas will end service on March 31, 2027 (23:59 PT). Ink sales stopped on October 1, 2026, and unlocked episodes will not transfer to other Kakao platforms. Readers must spend remaining Ink balances before closure."
+        },
+        "table": {
+          "headers": [
+            "If you want...",
+            "Start with",
+            "Cost model"
+          ],
+          "rows": [
+            [
+              "The biggest free catalog",
+              "[WEBTOON](https://www.webtoons.com)",
+              "Free, with ad and coin unlocks"
+            ],
+            [
+              "Premium licensed romance, fantasy and BL",
+              "[Tappytoon](https://www.tappytoon.com)",
+              "Points, free unlock timers, optional membership"
+            ],
+            [
+              "To binge on a flat fee",
+              "[Manta](https://manta.net)",
+              "Subscription from ~$4.99/mo"
+            ],
+            [
+              "Mature (18+) titles",
+              "[Lezhin Comics](https://www.lezhinus.com)",
+              "Coins per episode"
+            ],
+            [
+              "Free reading with patience",
+              "[Comikey](https://www.comikey.com)",
+              "Keys, daily free passes and ads"
+            ],
+            [
+              "Print editions",
+              "[Yen Press](https://yenpress.com) and other publishers",
+              "Per volume"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "The Primary Platforms Compared",
+        "image": {
+          "src": "/guides/manhwa-platforms.svg",
+          "alt": "Platform comparison for Korean manhwa: WEBTOON, Tappytoon, Manta, and Lezhin",
+          "caption": "Comparing the primary legal manhwa portals: free tiers, coin economics, and the Tapas sunset notice."
+        },
+        "body": [
+          "**[WEBTOON (Naver)](https://www.webtoons.com)**: Best for beginners and free reading. The largest English catalog. Originals are free to read on a weekly schedule. Fast Pass lets you unlock new episodes early with coins. Ad Pass unlocks select episodes after watching an ad. (Note: WEBTOON ended Daily Pass on May 29, 2025; older guides mentioning Daily Pass are outdated). Home to Tower of God, Lookism, True Beauty, Lore Olympus, and Omniscient Reader. [Open WEBTOON →](https://www.webtoons.com)",
+          "**[Tappytoon](https://www.tappytoon.com)**: Best for licensed romance fantasy, villainess, and BL manhwa. Free chapters via timed unlocks, plus points and an optional Club membership. Official English home to Solo Leveling. [Open Tappytoon →](https://www.tappytoon.com)",
+          "**[Manta](https://manta.net)**: Best for binge reading on a budget. Subscription from about $4.99/month, with free starter chapters. Carries Under the Oak Tree and Disobey the Duke. [Open Manta →](https://manta.net)",
+          "**[Lezhin Comics](https://www.lezhinus.com)**: Best for mature, psychological thriller, and BL series (Killing Stalking, Jinx). Coin per episode with timed 'Wait Until Free' unlocks. Adult titles are hosted in a dedicated adult app. [Open Lezhin →](https://www.lezhinus.com)",
+          "**[Comikey](https://www.comikey.com) and [Toomics](https://www.toomics.com)**: Best for free reading and expanded catalog. Comikey covers manga, manhwa, and manhua with keys and daily passes. [Comikey →](https://www.comikey.com) · [Toomics →](https://www.toomics.com)"
         ]
       },
       {
-        "heading": "2. Overview of the Top 5 Official Webtoon Platforms",
+        "heading": "How Free Unlocking Works Across Platforms",
         "body": [
-          "• 1. WEBTOON (Naver): The largest digital comic platform in the world. Houses flagship original serializations including Tower of God, I'm the Max-Level Newbie, True Beauty, and Lore Olympus. The majority of completed and ongoing series support free daily reading via the 'Daily Pass' mobile app system.",
-          "• 2. Tapas (Kakao Entertainment): Kakao's primary Western distribution arm. Specializes in hit action-fantasy and villainess regression manhwa, featuring Solo Leveling, A Returner's Magic Should Be Special, and The Beginning After the End.",
-          "• 3. Tappytoon: A major Korean publisher partnership hub featuring top titles like Solo Leveling, Solo Max-Level Newbie, and The Villainess Lives Again. Offers chapter rental models and free ticket rewards for ad watching.",
-          "• 4. Lezhin Comics: Renowned for premium mature, romance, thriller, and psychological series with high visual production standards.",
-          "• 5. Manta Comics: Operates a unique flat-rate 'all-you-can-read' subscription model for a low monthly fee ($4.99/mo), eliminating pay-per-chapter microtransactions for its entire catalogue."
+          "Waiting is the cheapest route but slow on long series. Paying per chapter adds up quickly on 100+ episode titles, which is why binge readers often prefer an unlimited flat subscription like Manta."
+        ],
+        "table": {
+          "headers": [
+            "Term",
+            "What it means"
+          ],
+          "rows": [
+            [
+              "Free episodes",
+              "The opening chapters are free, and so are most WEBTOON Originals on a weekly schedule"
+            ],
+            [
+              "Wait Until Free (Time Till Free)",
+              "A timer unlocks one episode per series every few hours up to 24 hours"
+            ],
+            [
+              "Fast Pass",
+              "Pay coins to read new episodes before they become free to the public"
+            ],
+            [
+              "Ad Pass",
+              "Watch a short ad to unlock an episode for a limited 3-day window"
+            ],
+            [
+              "Coins or points",
+              "Pay per episode, often cheaper when purchased in volume bundles"
+            ],
+            [
+              "Subscription",
+              "A flat monthly fee for unlimited reading on catalog titles, as on Manta"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Where to Find Popular Series Officially",
+        "body": [
+          "Licensing changes over time, so always check the series landing page on each platform before subscribing."
+        ],
+        "table": {
+          "headers": [
+            "Series",
+            "Official Reading Platform"
+          ],
+          "rows": [
+            [
+              "Solo Leveling",
+              "Tappytoon (Tapas until it closes). Print from Yen Press."
+            ],
+            [
+              "Tower of God",
+              "WEBTOON (Naver)"
+            ],
+            [
+              "Lookism",
+              "WEBTOON (Naver)"
+            ],
+            [
+              "True Beauty",
+              "WEBTOON (Naver)"
+            ],
+            [
+              "Lore Olympus",
+              "WEBTOON (Naver)"
+            ],
+            [
+              "Omniscient Reader's Viewpoint",
+              "WEBTOON (Naver)"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Tapas is Closing: What Every Reader Must Do",
+        "body": [
+          "If you read on Tapas, act before March 31, 2027:",
+          "• **Spend your Ink**: Ink cannot be refunded, and no new Ink could be purchased after October 1, 2026.",
+          "• **Don't expect a library transfer**: Unlocked purchases cannot transfer to Kakao Page, Kakao Webtoon, or other corporate apps.",
+          "• **Check where your series is migrating**: Look for licenses shifting to WEBTOON, Tappytoon, or Manta.",
+          "• **Consider print editions**: Physical graphic novels or licensed e-books from Yen Press / Ize Press are the only guaranteed way to keep a permanent archive."
         ]
       },
       {
-        "heading": "3. Supporting Creators vs The Risk of Pirate Aggregators",
+        "heading": "Frequently Asked Questions",
         "body": [
-          "Unlike Japanese publishing houses that employ in-house editorial staff, Korean manhwa are produced by creative studios (such as REDICE Studio, YLab, and Studio Dragon) where colorists, sketch artists, line inducers, and 3D background modelers work under rigorous weekly deadlines.",
-          "Pirate scanlation aggregators siphon billions of pageviews away from legal apps, jeopardizing artist health compensation, studio viability, and licensing budgets. Reading on official apps directly funds the hard-working studio artists behind the canvas."
+          "**What's the best free place to read manhwa legally?** WEBTOON, which has the largest free catalog. Add Comikey or the wait-until-free options on other platforms.",
+          "**Is Solo Leveling on WEBTOON?** No. Solo Leveling is licensed on Tappytoon (and Tapas until it closes). Physical editions are published by Yen Press.",
+          "**Which is the cheapest way to binge?** Manta's subscription (from ~$4.99/mo), if the series you want is included in its unlimited catalog.",
+          "**Can I keep what I bought on Tapas?** No. Access ends permanently on March 31, 2027, with no transfers or refunds provided.",
+          "**Is Lezhin free?** Partly. It has timed free unlocks on select titles, but newer and mature chapters require coins.",
+          "Related reading: [Legal manga simulpubs →](/guides/official-manga-simulpub-guide-2026)"
         ]
       }
     ]
   },
   {
     "slug": "dandadan-manga-guide-and-simulpub-timing",
-    "title": "Dandadan Manga Guide: Yōkai Folklore, Sci-Fi Aliens, and Tuesday Simulpub Release Timing",
-    "summary": "Everything you need to know about Yukinobu Tatsu's chaotic masterpiece: Momo and Okarun's relationship, supernatural power systems, urban legends, and Jump+ drop schedules.",
-    "category": "Series Analysis",
+    "title": "Dandadan Manga Guide: Where to Start After the Anime, Chapter Map & Where to Read",
+    "summary": "Finished Dandadan Season 2? Start the manga at chapter 72. Anime-to-manga chapter map, release schedule, Season 3 status and official places to read.",
+    "category": "Reading Guide",
     "author": "MangaPulse Editorial Staff",
-    "publishedAt": "November 20, 2026",
-    "readTime": "9 min read",
+    "publishedAt": "November 28, 2026",
+    "readTime": "6 min read",
     "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/132029-V1x9JAh3G8QK.jpg",
     "tags": [
       "Dandadan",
       "Yukinobu Tatsu",
-      "Shonen Jump+",
-      "Momo",
-      "Okarun"
+      "Momo Ayase",
+      "Okarun",
+      "Science Saru",
+      "Anime to Manga"
     ],
     "sections": [
       {
-        "heading": "1. The Creative Mastermind Behind Dandadan",
+        "heading": "Dandadan Manga Guide: Where to Start After the Anime",
         "body": [
-          "Before creating Dandadan in April 2021, Yukinobu Tatsu honed his craft as the principal lead assistant to Tatsuki Fujimoto on Chainsaw Man and Fire Punch, as well as Yuji Kaku on Hell's Paradise: Jigokuraku. This elite pedigree is immediately apparent in Dandadan's visual mastery.",
-          "Tatsu seamlessly synthesizes high-concept sci-fi (alien abductions, subterranean cloning facilities, mechanical battles) with traditional Japanese urban folklore (Turbo Granny, Acrobatic Silky, Evil Gun, Reiko Kashima), wrapped in the tender, awkward teenage romantic comedy of protagonists Momo Ayase and Ken 'Okarun' Takakura."
+          "Dandadan is Yukinobu Tatsu's mix of supernatural horror, sci-fi and teenage romance. A girl who believes in ghosts (Momo Ayase) and a boy who believes in aliens (Ken Takakura / Okarun) each prove the other right, and the story escalates into high-octane occult battles.",
+          "The manga is still ongoing and well ahead of the anime adaptation, so you can jump straight into the story from wherever the television broadcast ended."
+        ],
+        "table": {
+          "headers": [
+            "Aspect",
+            "Details"
+          ],
+          "rows": [
+            [
+              "Creator",
+              "Yukinobu Tatsu"
+            ],
+            [
+              "Manga status",
+              "Ongoing (weekly, with occasional scheduled breaks)"
+            ],
+            [
+              "Started",
+              "April 6, 2021 on Shonen Jump+"
+            ],
+            [
+              "Anime adaptation",
+              "Science Saru: Season 1 (Oct–Dec 2024), Season 2 (Jul–Sep 2025), Season 3 set for 2027"
+            ],
+            [
+              "English manga",
+              "Shonen Jump (Viz) and MANGA Plus"
+            ],
+            [
+              "Current chapters",
+              "Chapter 254+ actively serializing"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Where to Start After the Anime: Chapter Roadmap",
+        "image": {
+          "src": "/guides/dandadan-roadmap.svg",
+          "alt": "Dandadan anime to manga roadmap showing Season 1, Season 2, and Chapter 72 jump-in",
+          "caption": "Direct visual timeline: Season 1 & 2 coverage, and jumping into the manga at Chapter 72."
+        },
+        "body": [
+          "Season 1 adapted roughly chapters 1–33, and Season 2 covered chapters 34–71 (concluding the Evil Eye arc). **Chapter 72** (collected in Volume 9) picks up directly after Season 2's finale."
+        ],
+        "table": {
+          "headers": [
+            "You've watched...",
+            "Start the manga at..."
+          ],
+          "rows": [
+            [
+              "Nothing yet",
+              "Chapter 1"
+            ],
+            [
+              "Season 1 only",
+              "Chapter 34"
+            ],
+            [
+              "Seasons 1 and 2",
+              "Chapter 72 (Volume 9)"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "What's Next in the Anime & Manga Arc Map",
+        "body": [
+          "A third season is set for 2027 by Science Saru. Fans and industry guides expect it to begin at chapter 72 and move into the massive Space Globalists arc (roughly chapters 74–120).",
+          "Seasons 1 and 2 stream on Crunchyroll and Netflix, depending on your regional availability."
+        ],
+        "table": {
+          "headers": [
+            "Range",
+            "Notes & Narrative Arcs"
+          ],
+          "rows": [
+            [
+              "Chapters 1–33",
+              "Covered by Season 1 (Turbo Granny & Acro-Silky)"
+            ],
+            [
+              "Chapters 34–71",
+              "Covered by Season 2 (Serpoians & Evil Eye Arc)"
+            ],
+            [
+              "Chapters 72–73",
+              "Immediate aftermath of Season 2 finale"
+            ],
+            [
+              "Chapters 74–120",
+              "Expected Season 3 material: Space Globalists Arc"
+            ],
+            [
+              "Chapters 121–128",
+              "Onbusuman Arc"
+            ],
+            [
+              "Chapters 129–254+",
+              "Later arcs, actively serializing on Shonen Jump+"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Worldwide Release Schedule & Simulpub Timing",
+        "body": [
+          "New chapters are released weekly on Shonen Jump+ in Japan and simultaneously worldwide on MANGA Plus and Viz's Shonen Jump. Because Japan is ahead of the Americas and Europe, the Japanese Tuesday release (00:00 JST) falls on **Monday** for Western readers (10:00 AM EST / 7:00 AM PST / 15:00 UTC).",
+          "The series occasionally takes short breaks (for example, in April–May 2026), so check the official MANGA Plus series page if a weekly slot is quiet."
         ]
       },
       {
-        "heading": "2. The Central Dynamic: Momo, Okarun, and the Lost Kintama",
+        "heading": "Where to Read Dandadan Legally",
         "body": [
-          "The series kicks off when Momo (who believes in ghosts but rejects extraterrestrials) and Okarun (an occult enthusiast obsessed with UFOs who rejects spirits) wager each other to visit paranormal hotspots. When both phenomena prove horrifyingly real, Okarun is cursed by the legendary Turbo Granny, losing his spirit balls (golden spheres imbued with immense spiritual energy).",
-          "What follows is an exhilarating cross-country quest across Kamikoshi to reclaim Okarun's missing anatomy while defending Earth from invading alien syndicates (Serpoians, Kur, Subterraneans) alongside an eccentric found family of spirit-wielding high schoolers."
-        ]
+          "MANGA Plus shows the three latest chapters for free. Older back-catalog chapters require a MANGA Plus MAX subscription, a Viz Shonen Jump subscription ($2.99/mo), or the printed graphic novel volumes."
+        ],
+        "table": {
+          "headers": [
+            "Option",
+            "Best for",
+            "Official Link"
+          ],
+          "rows": [
+            [
+              "MANGA Plus",
+              "Latest chapters, free",
+              "[Dandadan on MANGA Plus](https://mangaplus.shueisha.co.jp/titles/100171)"
+            ],
+            [
+              "Shonen Jump (Viz)",
+              "Full archive, plus latest chapters",
+              "[viz.com/shonen-jump](https://www.viz.com/shonen-jump)"
+            ],
+            [
+              "Print and digital volumes",
+              "Owning the physical books",
+              "[Viz Media](https://www.viz.com)"
+            ],
+            [
+              "Anime (Seasons 1–2)",
+              "Watching the animated series",
+              "[Crunchyroll](https://www.crunchyroll.com) · [Netflix](https://www.netflix.com)"
+            ]
+          ]
+        }
       },
       {
-        "heading": "3. Weekly Release Schedule on Shonen Jump+",
+        "heading": "About Creator Yukinobu Tatsu & FAQ",
         "body": [
-          "Dandadan publishes on Shueisha's digital Shonen Jump+ platform in Japan and releases globally every Tuesday at 15:00 UTC (10:00 AM EST / 00:00 JST Wednesday).",
-          "Official chapters are published on MANGA Plus with free access to the three most recent chapters. English physical volumes are localized and published by Viz Media with full-color cover jackets and bonus author commentaries."
+          "Before Dandadan, Yukinobu Tatsu worked as an assistant to prominent manga artists, including Tatsuki Fujimoto (Chainsaw Man) and Yuji Kaku (Hell's Paradise). That background shows in the series' energetic action paneling and intricate monster designs.",
+          "**Is the Dandadan manga finished?** No. It is ongoing and serializing weekly.",
+          "**Which chapter should I start at after Season 2?** Chapter 72.",
+          "**When is Season 3?** 2027, according to official production announcements.",
+          "**Is Dandadan free to read?** The latest three chapters are free on MANGA Plus and Viz without an account.",
+          "Related reading: [Chainsaw Man reading guide →](/guides/chainsaw-man-reading-order-and-release-guide)"
         ]
       }
     ]
   },
   {
     "slug": "digital-manga-licensing-and-scanlation-impact",
-    "title": "How Digital Manga Licensing Works: The Economics of Official Simulpubs vs Pirate Aggregators",
-    "summary": "A transparent look at the economics of digital manga publishing: translation rights, localization overhead, revenue distribution to mangaka, and why directory countdowns help funnel readers to legal platforms.",
+    "title": "How Manga Licensing Works: Who Gets Paid, What Piracy Costs & Why Official Reading Matters",
+    "summary": "How a manga gets from a Japanese magazine to your phone: who owns the rights, how licensing deals work, what piracy really costs, and what readers can do to support creators.",
     "category": "Industry Analysis",
     "author": "MangaPulse Editorial Staff",
-    "publishedAt": "November 19, 2026",
-    "readTime": "9 min read",
+    "publishedAt": "November 28, 2026",
+    "readTime": "7 min read",
     "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/101517-FrJtb3Th3HtF.jpg",
     "tags": [
-      "Licensing",
-      "Publishing",
-      "Industry Economics",
-      "Copyright"
+      "Manga Licensing",
+      "Publishing Industry",
+      "Mangaka Royalties",
+      "Anti-Piracy",
+      "MANGA Plus",
+      "Viz Media"
     ],
     "sections": [
       {
-        "heading": "1. Anatomy of a Digital Licensing Deal",
+        "heading": "How Manga Licensing Works: Who Owns It and Who Gets Paid",
         "body": [
-          "When a manga is licensed for international distribution, a complex legal and creative pipeline is set in motion. The process involves direct contracts between the Japanese master rights holder (e.g., Shueisha, Kodansha, or Kadokawa) and the localizing publisher (e.g., Viz Media, Kodansha USA, or Seven Seas).",
-          "Licensing fees, minimum guarantees, translation royalties, lettering adaptations, and digital rights management (DRM) agreements ensure that a percentage of every subscription dollar and purchased volume directly funds the original mangaka and their studio assistants."
+          "When you open a chapter in English, a lot has happened behind the scenes: rights have been negotiated, a translation has been commissioned, and a platform has been paid to host it. This guide explains that chain in plain terms, what piracy does to it, and where readers fit in.",
+          "• Japanese publishers (Shueisha, Kodansha, Shogakukan and others) usually hold the rights, not the individual artist.",
+          "• English publishers and platforms license those rights to translate and distribute in specific regions.",
+          "• How much reaches the creator depends on their publishing contract. It is not a fixed percentage of every overseas purchase.",
+          "• Piracy undercuts the whole chain, and publishers are now pursuing unauthorized distributors through criminal courts and automated AI tools."
+        ],
+        "table": {
+          "headers": [
+            "Role",
+            "What they do",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "Mangaka (creator)",
+              "Writes and draws the series, often with studio assistants",
+              "The artist and their workshop"
+            ],
+            [
+              "Japanese publisher",
+              "Serializes the series, holds IP and negotiates foreign rights",
+              "Shueisha, Kodansha, Shogakukan"
+            ],
+            [
+              "Licensing agency",
+              "Handles inquiries from foreign publishers and sets terms",
+              "In-house rights divisions or specialist agencies"
+            ],
+            [
+              "English publisher / platform",
+              "Licenses, translates, letters, edits and distributes",
+              "Viz Media, Yen Press, Seven Seas, MANGA Plus"
+            ],
+            [
+              "Reader",
+              "Pays, subscribes or reads free official chapters with ads",
+              "Global manga community"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "The International Rights & Distribution Chain",
+        "image": {
+          "src": "/guides/licensing-pipeline.svg",
+          "alt": "The official manga licensing pipeline from Mangaka to Japanese Publisher, Licensing, English Platform, and Reader",
+          "caption": "The 5-step rights chain connecting Japanese magazine serialization to global smartphone readers."
+        },
+        "body": [
+          "When a series is licensed abroad, the foreign publisher negotiates with the Japanese publisher or its licensing agency, not the mangaka directly. The contract defines: **Territory** (which countries are covered), **Format** (print, digital, audio), **Term** (license duration), and **Fees** (minimum guarantees plus royalties on sales).",
+          "**Three Common Models**:",
+          "1. **Print licensing**: A publisher like Viz or Yen Press translates and sells physical and digital graphic novels, usually following the Japanese volume releases.",
+          "2. **Digital simulpub licensing**: A platform releases translated chapters simultaneously with Japan. Shueisha's MANGA Plus is available worldwide except China, Japan and South Korea, while Viz's services are mainly tied to English-speaking territories.",
+          "3. **Direct global platforms**: Japanese publishers operate direct-to-consumer portals worldwide, eliminating overseas middlemen."
         ]
       },
       {
-        "heading": "2. The Real Cost of Scraper Sites",
+        "heading": "Who Actually Gets Paid?",
         "body": [
-          "Pirate aggregator sites operate with virtually zero creative overhead: they scrape digital files from official servers or fan translations, inject predatory advertising networks, and generate profit without contributing a single cent to the creators who wrote and drew the stories.",
-          "This dynamic directly depresses production budgets for assistant staff, limits the likelihood of secondary adaptations (such as anime or live-action projects), and threatens the longevity of mid-tier and debut serializations that rely on strong early volume sales to survive serialization cuts."
+          "A common misconception is that a set percentage of every overseas subscription dollar goes straight to the mangaka's bank account. In reality, foreign licensing revenue is paid to the Japanese publisher first under the terms of the master license.",
+          "The creator's share depends on their specific publishing contract. Creators generally receive royalties on Japanese domestic tankobon sales, and their foreign contract terms determine what portion of international licensing royalties they collect.",
+          "Buying officially supports the creator in two vital ways: it keeps the series commercially healthy (justifying continued serialization and anime greenlights), and it reduces reliance on pirate aggregators that pay creators zero."
         ]
       },
       {
-        "heading": "3. The MangaPulse Independent Mission",
+        "heading": "What Piracy Really Costs: Sourced Data & Caveats",
         "body": [
-          "MangaPulse operates strictly as an independent directory, release calendar, and reading tracker. By deliberately adopting a zero-image-hosting architecture and directing 100% of outbound traffic to verified publishers (MANGA Plus, Viz Media, Kodansha K Manga, WEBTOON, and Amazon), MangaPulse actively bridges the gap between excited fans and the legal platforms that sustain the manga industry."
+          "**Scale of the problem**: A study by the anti-piracy group ABJ examined 913 unauthorized websites and found approximately **2.8 billion visits in one month**, with total viewing time around 700 million hours. It estimated annual theoretical losses at around **¥8.5 trillion** (about US$55 billion).",
+          "**Caveat on the calculation**: That figure assumes every 30 minutes of pirate reading equals one lost ¥500 tankobon sale, assuming every pirate reader would otherwise have bought the book. Industry analysts consider this an upper-bound measure of consumption volume rather than actual lost cash revenue.",
+          "**Language and Country Demographics**: English was the single most common language on pirate sites at **51%**. By country viewing share, Indonesia accounted for 12.8%, Japan accounted for 12.4%, and the United States accounted for 11.2%."
+        ]
+      },
+      {
+        "heading": "Landmark Legal Actions & Industry Responses",
+        "body": [
+          "Japanese publishers and international authorities have escalated legal enforcement against unauthorized aggregators:",
+          "• **Mangamura Ruling (April 2024)**: The Tokyo District Court ordered the operator to pay ¥1.7 billion to Shogakukan, Kadokawa, and Shueisha.",
+          "• **Cloudflare Ruling (November 2025)**: The Tokyo District Court ordered Cloudflare to pay ¥500 million to four Japanese manga publishers for caching pirate infrastructure.",
+          "• **Bato.to Takedown (November 2025)**: Following the arrest of the main administrator, CODA confirmed the site and 60 associated mirror portals were permanently shut down by authorities.",
+          "• **AI Translation Tools**: Shueisha and Shogakukan have backed Mantra, an AI-assisted translation platform designed to release official foreign simulpubs faster and cheaper."
+        ]
+      },
+      {
+        "heading": "What Readers Can Do to Support Creators",
+        "body": [
+          "• **Start with free official options**: [MANGA Plus](https://mangaplus.shueisha.co.jp) and the free chapters on [Viz](https://www.viz.com/shonen-jump) cost nothing and count toward official readership metrics.",
+          "• **Subscribe where your series lives**: See our [simulpub guide](/guides/official-manga-simulpub-guide-2026).",
+          "• **Buy physical volumes for series you love**: Graphic novels from [Viz](https://www.viz.com), [Yen Press](https://yenpress.com), [Kodansha](https://kodansha.us) or [Seven Seas](https://sevenseasentertainment.com) keep a series commercially viable.",
+          "• **Borrow through library apps**: [Libby](https://libbyapp.com) and [Hoopla](https://www.hoopladigital.com) allow you to read complete graphic novels at no cost with a library card.",
+          "**Frequently Asked Questions**:",
+          "**Does buying an English volume pay the mangaka directly?** Revenue goes to the publisher under the license; creator royalties depend on contract terms.",
+          "**Is reading free chapters on MANGA Plus helpful?** Yes, it is 100% legal and registers as official readership that publishers track.",
+          "**Why isn't every series licensed everywhere?** Licenses are negotiated on a territory-by-territory basis, so regional availability varies."
         ]
       }
     ]

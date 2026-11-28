@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480">
+  <defs>
+    <linearGradient id="p1Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c0709"/>
+      <stop offset="100%" stop-color="#3d0f12"/>
+    </linearGradient>
+    <linearGradient id="p2Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06161c"/>
+      <stop offset="100%" stop-color="#0f2b38"/>
+    </linearGradient>
+    <filter id="sagaShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="480" fill="#090b12"/>
+
+  <!-- Left Card: Part 1 Public Safety Saga -->
+  <g transform="translate(40, 40)" filter="url(#sagaShadow)">
+    <rect x="0" y="0" width="445" height="400" rx="16" fill="url(#p1Grad)" stroke="#ef4444" stroke-width="2"/>
+    <rect x="25" y="25" width="220" height="34" rx="8" fill="#7f1d1d"/>
+    <text x="135" y="47" fill="#fecaca" font-family="system-ui" font-size="12" font-weight="900">PART 1: PUBLIC SAFETY</text>
+
+    <text x="25" y="95" fill="#ffffff" font-family="system-ui" font-size="20" font-weight="900">Chapters 1 – 97 (Volumes 1–11)</text>
+    <text x="25" y="120" fill="#f87171" font-family="system-ui" font-size="12" font-weight="700">Weekly Shonen Jump (Dec 2018 – Dec 2020)</text>
+
+    <line x1="25" y1="135" x2="420" y2="135" stroke="#451216"/>
+
+    <text x="25" y="165" fill="#fca5a5" font-family="system-ui" font-size="12" font-weight="800">MAIN PROTAGONISTS:</text>
+    <text x="25" y="185" fill="#e2e8f0" font-family="system-ui" font-size="12">• Denji (Chainsaw Devil hybrid)</text>
+    <text x="25" y="205" fill="#e2e8f0" font-family="system-ui" font-size="12">• Makima, Aki Hayakawa, Power</text>
+
+    <text x="25" y="240" fill="#fca5a5" font-family="system-ui" font-size="12" font-weight="800">NARRATIVE ARCS:</text>
+    <text x="25" y="260" fill="#cbd5e1" font-family="system-ui" font-size="11">• Introduction, Bat &amp; Eternity Devils (1–21)</text>
+    <text x="25" y="280" fill="#cbd5e1" font-family="system-ui" font-size="11">• Katana Man &amp; Bomb Girl Reze (22–52)</text>
+    <text x="25" y="300" fill="#cbd5e1" font-family="system-ui" font-size="11">• International Assassins &amp; Darkness Devil (53–70)</text>
+    <text x="25" y="320" fill="#cbd5e1" font-family="system-ui" font-size="11">• Gun Devil &amp; Control Devil Climax (71–97)</text>
+
+    <rect x="25" y="345" width="395" height="32" rx="6" fill="#180608" stroke="#ef4444"/>
+    <text x="222" y="366" fill="#fca5a5" font-family="system-ui" font-size="11" font-weight="800" text-anchor="middle">Tone: Kinetic, visceral urban devil-hunting</text>
+  </g>
+
+  <!-- Right Card: Part 2 Academy Saga -->
+  <g transform="translate(515, 40)" filter="url(#sagaShadow)">
+    <rect x="0" y="0" width="445" height="400" rx="16" fill="url(#p2Grad)" stroke="#14b8a6" stroke-width="2"/>
+    <rect x="25" y="25" width="220" height="34" rx="8" fill="#134e4a"/>
+    <text x="135" y="47" fill="#ccfbf1" font-family="system-ui" font-size="12" font-weight="900">PART 2: ACADEMY SAGA</text>
+
+    <text x="25" y="95" fill="#ffffff" font-family="system-ui" font-size="20" font-weight="900">Chapters 98 – 232 (Volumes 12–24)</text>
+    <text x="25" y="120" fill="#2dd4bf" font-family="system-ui" font-size="12" font-weight="700">Shonen Jump+ (July 2022 – March 2026)</text>
+
+    <line x1="25" y1="135" x2="420" y2="135" stroke="#133d47"/>
+
+    <text x="25" y="165" fill="#5eead4" font-family="system-ui" font-size="12" font-weight="800">MAIN PROTAGONISTS:</text>
+    <text x="25" y="185" fill="#e2e8f0" font-family="system-ui" font-size="12">• Asa Mitaka &amp; War Devil (Yoru)</text>
+    <text x="25" y="205" fill="#e2e8f0" font-family="system-ui" font-size="12">• Denji (High School Devil Hunter)</text>
+
+    <text x="25" y="240" fill="#5eead4" font-family="system-ui" font-size="12" font-weight="800">NARRATIVE ARCS:</text>
+    <text x="25" y="260" fill="#cbd5e1" font-family="system-ui" font-size="11">• Justice Devil &amp; Asa Introduction (98–111)</text>
+    <text x="25" y="280" fill="#cbd5e1" font-family="system-ui" font-size="11">• Dating Denji &amp; Aquarium Date (112–120)</text>
+    <text x="25" y="300" fill="#cbd5e1" font-family="system-ui" font-size="11">• Falling Devil Primal Fear (121–131)</text>
+    <text x="25" y="320" fill="#cbd5e1" font-family="system-ui" font-size="11">• Chainsaw Man Church &amp; Series Finale (132–232)</text>
+
+    <rect x="25" y="345" width="395" height="32" rx="6" fill="#081b24" stroke="#14b8a6"/>
+    <text x="222" y="366" fill="#5eead4" font-family="system-ui" font-size="11" font-weight="800" text-anchor="middle">Tone: High-school psychological mystery &amp; war</text>
+  </g>
+</svg>

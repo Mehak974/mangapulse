@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420">
+  <defs>
+    <linearGradient id="csmFlowBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0507"/>
+      <stop offset="50%" stop-color="#180709"/>
+      <stop offset="100%" stop-color="#240c0f"/>
+    </linearGradient>
+    <filter id="csmNodeGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#ef4444" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="420" fill="url(#csmFlowBg)"/>
+
+  <!-- Title Pill -->
+  <rect x="300" y="20" width="400" height="34" rx="17" fill="#2d0b10" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="500" y="42" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="12" font-weight="900" letter-spacing="1.5" text-anchor="middle">CHAINSAW MAN: ANIME TO MANGA READING MAP</text>
+
+  <!-- Central Horizontal Pipeline -->
+  <line x1="60" y1="180" x2="940" y2="180" stroke="#3b1115" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Segment 1: Season 1 -->
+  <line x1="60" y1="180" x2="240" y2="180" stroke="#f97316" stroke-width="10" stroke-linecap="round"/>
+  <!-- Segment 2: Reze Movie -->
+  <line x1="240" y1="180" x2="420" y2="180" stroke="#ef4444" stroke-width="10"/>
+  <!-- Segment 3: Assassins Arc -->
+  <line x1="420" y1="180" x2="600" y2="180" stroke="#a855f7" stroke-width="10"/>
+  <!-- Segment 4: Gun & Control Devils -->
+  <line x1="600" y1="180" x2="770" y2="180" stroke="#64748b" stroke-width="10"/>
+  <!-- Segment 5: Part 2 Academy -->
+  <line x1="770" y1="180" x2="940" y2="180" stroke="#10b981" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Milestone 1: Season 1 Anime -->
+  <g transform="translate(150, 180)">
+    <circle cx="0" cy="0" r="15" fill="#180709" stroke="#f97316" stroke-width="4"/>
+    <circle cx="0" cy="0" r="6" fill="#f97316"/>
+    <line x1="0" y1="-15" x2="0" y2="-35" stroke="#f97316" stroke-width="2"/>
+    <rect x="-80" y="-120" width="160" height="85" rx="10" fill="#1c090c" stroke="#f97316" stroke-width="1.5"/>
+    <text x="0" y="-98" fill="#fdba74" font-family="system-ui" font-size="12" font-weight="900" text-anchor="middle">ANIME SEASON 1</text>
+    <text x="0" y="-80" fill="#ffffff" font-family="monospace" font-size="13" font-weight="800" text-anchor="middle">Ch. 1 – 38</text>
+    <rect x="-65" y="-68" width="130" height="20" rx="4" fill="#7c2d12"/>
+    <text x="0" y="-54" fill="#ffedd5" font-family="system-ui" font-size="9" font-weight="700" text-anchor="middle">12 Episodes (Katana Man)</text>
+  </g>
+
+  <!-- Milestone 2: Reze Arc Movie (Theatrical) -->
+  <g transform="translate(330, 180)">
+    <circle cx="0" cy="0" r="15" fill="#180709" stroke="#ef4444" stroke-width="4"/>
+    <circle cx="0" cy="0" r="6" fill="#ef4444"/>
+    <line x1="0" y1="15" x2="0" y2="35" stroke="#ef4444" stroke-width="2"/>
+    <rect x="-80" y="35" width="160" height="85" rx="10" fill="#1c090c" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="0" y="58" fill="#fca5a5" font-family="system-ui" font-size="12" font-weight="900" text-anchor="middle">REZE ARC MOVIE</text>
+    <text x="0" y="76" fill="#ffffff" font-family="monospace" font-size="13" font-weight="800" text-anchor="middle">Ch. 39 – 52</text>
+    <rect x="-65" y="88" width="130" height="20" rx="4" fill="#7f1d1d"/>
+    <text x="0" y="102" fill="#fee2e2" font-family="system-ui" font-size="9" font-weight="700" text-anchor="middle">Theatrical Movie (Bomb Girl)</text>
+  </g>
+
+  <!-- Milestone 3: International Assassins Arc (Sequel) -->
+  <g transform="translate(510, 180)">
+    <circle cx="0" cy="0" r="15" fill="#180709" stroke="#a855f7" stroke-width="4"/>
+    <circle cx="0" cy="0" r="6" fill="#a855f7"/>
+    <line x1="0" y1="-15" x2="0" y2="-35" stroke="#a855f7" stroke-width="2"/>
+    <rect x="-80" y="-120" width="160" height="85" rx="10" fill="#1c090c" stroke="#a855f7" stroke-width="1.5"/>
+    <text x="0" y="-98" fill="#d8b4fe" font-family="system-ui" font-size="12" font-weight="900" text-anchor="middle">ASSASSINS ARC</text>
+    <text x="0" y="-80" fill="#ffffff" font-family="monospace" font-size="13" font-weight="800" text-anchor="middle">Ch. 53 – 70</text>
+    <rect x="-65" y="-68" width="130" height="20" rx="4" fill="#581c87"/>
+    <text x="0" y="-54" fill="#f3e8ff" font-family="system-ui" font-size="9" font-weight="700" text-anchor="middle">Announced Anime Sequel</text>
+  </g>
+
+  <!-- Milestone 4: Part 1 Climax (Gun & Control Devils) -->
+  <g transform="translate(685, 180)">
+    <circle cx="0" cy="0" r="15" fill="#180709" stroke="#64748b" stroke-width="4"/>
+    <circle cx="0" cy="0" r="6" fill="#64748b"/>
+    <line x1="0" y1="15" x2="0" y2="35" stroke="#64748b" stroke-width="2"/>
+    <rect x="-80" y="35" width="160" height="85" rx="10" fill="#1c090c" stroke="#64748b" stroke-width="1.5"/>
+    <text x="0" y="58" fill="#cbd5e1" font-family="system-ui" font-size="12" font-weight="900" text-anchor="middle">GUN &amp; CONTROL</text>
+    <text x="0" y="76" fill="#ffffff" font-family="monospace" font-size="13" font-weight="800" text-anchor="middle">Ch. 71 – 97</text>
+    <rect x="-65" y="88" width="130" height="20" rx="4" fill="#334155"/>
+    <text x="0" y="102" fill="#f1f5f9" font-family="system-ui" font-size="9" font-weight="700" text-anchor="middle">Manga-Exclusive Climax</text>
+  </g>
+
+  <!-- Milestone 5: Part 2 Academy Saga (COMPLETE) -->
+  <g transform="translate(855, 180)" filter="url(#csmNodeGlow)">
+    <circle cx="0" cy="0" r="17" fill="#10b981" stroke="#ffffff" stroke-width="3.5"/>
+    <line x1="0" y1="-17" x2="0" y2="-45" stroke="#10b981" stroke-width="3"/>
+    <rect x="-85" y="-130" width="170" height="85" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
+    <text x="0" y="-108" fill="#a7f3d0" font-family="system-ui" font-size="12" font-weight="900" text-anchor="middle">PART 2 ACADEMY</text>
+    <text x="0" y="-88" fill="#ffffff" font-family="monospace" font-size="14" font-weight="900" text-anchor="middle">Ch. 98 – 232</text>
+    <rect x="-65" y="-76" width="130" height="20" rx="4" fill="#047857"/>
+    <text x="0" y="-62" fill="#d1fae5" font-family="system-ui" font-size="9" font-weight="800" text-anchor="middle">COMPLETE (March 2026)</text>
+  </g>
+
+  <!-- Quick Action Box -->
+  <g transform="translate(500, 360)">
+    <rect x="-420" y="-18" width="840" height="36" rx="8" fill="#140608" stroke="#3d1417"/>
+    <text x="0" y="5" fill="#fca5a5" font-family="system-ui" font-size="12" text-anchor="middle">
+      Finished Season 1? Start at <tspan fill="#f97316" font-weight="800">Chapter 39</tspan> · Finished Reze Movie? Start at <tspan fill="#ef4444" font-weight="800">Chapter 53</tspan> · All 232 Chapters Available on MANGA Plus &amp; Viz
+    </text>
+  </g>
+</svg>
