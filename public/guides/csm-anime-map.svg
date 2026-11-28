@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400">
+  <defs>
+    <linearGradient id="mapBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090c14" />
+      <stop offset="100%" stop-color="#141926" />
+    </linearGradient>
+    <filter id="nodeShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="400" fill="url(#mapBg)"/>
+
+  <!-- Title & Scope -->
+  <rect x="320" y="20" width="360" height="30" rx="15" fill="#182238" stroke="#2c3b5d"/>
+  <text x="500" y="40" fill="#f97316" font-family="system-ui, sans-serif" font-size="12" font-weight="800" letter-spacing="1.5" text-anchor="middle">CHAINSAW MAN ADAPTATION ROADMAP</text>
+
+  <!-- Main Timeline Horizontal Track -->
+  <line x1="80" y1="180" x2="920" y2="180" stroke="#1f293d" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Segment 1: Season 1 Anime (Ch. 1-38) -->
+  <line x1="80" y1="180" x2="250" y2="180" stroke="#f97316" stroke-width="8" stroke-linecap="round"/>
+  <!-- Segment 2: Reze Movie (Ch. 39-52) -->
+  <line x1="250" y1="180" x2="420" y2="180" stroke="#ef4444" stroke-width="8"/>
+  <!-- Segment 3: Assassins Arc (Ch. 53-70) -->
+  <line x1="420" y1="180" x2="590" y2="180" stroke="#a855f7" stroke-width="8"/>
+  <!-- Segment 4: Part 1 Climax (Ch. 71-97) -->
+  <line x1="590" y1="180" x2="740" y2="180" stroke="#64748b" stroke-width="8"/>
+  <!-- Segment 5: Part 2 Academy (Ch. 98-232) -->
+  <line x1="740" y1="180" x2="920" y2="180" stroke="#10b981" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Milestone Node 1: Season 1 -->
+  <g transform="translate(165, 180)" filter="url(#nodeShadow)">
+    <circle cx="0" cy="0" r="14" fill="#111827" stroke="#f97316" stroke-width="3.5"/>
+    <circle cx="0" cy="0" r="6" fill="#f97316"/>
+    <!-- Top Card -->
+    <rect x="-75" y="-105" width="150" height="75" rx="10" fill="#151b2c" stroke="#f97316" stroke-width="1.5"/>
+    <text x="0" y="-83" fill="#fdba74" font-family="system-ui" font-size="12" font-weight="800" text-anchor="middle">ANIME SEASON 1</text>
+    <text x="0" y="-66" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">Chapters 1 – 38</text>
+    <rect x="-55" y="-53" width="110" height="18" rx="4" fill="#7c2d12"/>
+    <text x="0" y="-40" fill="#ffedd5" font-family="system-ui" font-size="9" font-weight="700" text-anchor="middle">12 Episodes (MAPPA)</text>
+    <!-- Pointer to Node -->
+    <line x1="0" y1="-30" x2="0" y2="-15" stroke="#f97316" stroke-width="2"/>
+  </g>
+
+  <!-- Milestone Node 2: Reze Arc Movie -->
+  <g transform="translate(335, 180)" filter="url(#nodeShadow)">
+    <circle cx="0" cy="0" r="14" fill="#111827" stroke="#ef4444" stroke-width="3.5"/>
+    <circle cx="0" cy="0" r="6" fill="#ef4444"/>
+    <!-- Bottom Card -->
+    <line x1="0" y1="15" x2="0" y2="30" stroke="#ef4444" stroke-width="2"/>
+    <rect x="-75" y="30" width="150" height="75" rx="10" fill="#151b2c" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="0" y="52" fill="#fca5a5" font-family="system-ui" font-size="12" font-weight="800" text-anchor="middle">REZE ARC MOVIE</text>
+    <text x="0" y="69" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">Chapters 39 – 52</text>
+    <rect x="-55" y="76" width="110" height="18" rx="4" fill="#7f1d1d"/>
+    <text x="0" y="89" fill="#fee2e2" font-family="system-ui" font-size="9" font-weight="700" text-anchor="middle">Theatrical Movie</text>
+  </g>
+
+  <!-- Milestone Node 3: Assassins Arc Sequel -->
+  <g transform="translate(505, 180)" filter="url(#nodeShadow)">
+    <circle cx="0" cy="0" r="14" fill="#111827" stroke="#a855f7" stroke-width="3.5"/>
+    <circle cx="0" cy="0" r="6" fill="#a855f7"/>
+    <!-- Top Card -->
+    <rect x="-75" y="-105" width="150" height="75" rx="10" fill="#151b2c" stroke="#a855f7" stroke-width="1.5"/>
+    <text x="0" y="-83" fill="#d8b4fe" font-family="system-ui" font-size="12" font-weight="800" text-anchor="middle">ASSASSINS ARC</text>
+    <text x="0" y="-66" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">Chapters 53 – 70</text>
+    <rect x="-55" y="-53" width="110" height="18" rx="4" fill="#581c87"/>
+    <text x="0" y="-40" fill="#f3e8ff" font-family="system-ui" font-size="9" font-weight="700" text-anchor="middle">Upcoming Anime</text>
+    <line x1="0" y1="-30" x2="0" y2="-15" stroke="#a855f7" stroke-width="2"/>
+  </g>
+
+  <!-- Milestone Node 4: Part 1 Climax -->
+  <g transform="translate(665, 180)" filter="url(#nodeShadow)">
+    <circle cx="0" cy="0" r="14" fill="#111827" stroke="#64748b" stroke-width="3.5"/>
+    <circle cx="0" cy="0" r="6" fill="#64748b"/>
+    <!-- Bottom Card -->
+    <line x1="0" y1="15" x2="0" y2="30" stroke="#64748b" stroke-width="2"/>
+    <rect x="-75" y="30" width="150" height="75" rx="10" fill="#151b2c" stroke="#64748b" stroke-width="1.5"/>
+    <text x="0" y="52" fill="#cbd5e1" font-family="system-ui" font-size="12" font-weight="800" text-anchor="middle">GUN &amp; CONTROL</text>
+    <text x="0" y="69" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">Chapters 71 – 97</text>
+    <rect x="-55" y="76" width="110" height="18" rx="4" fill="#334155"/>
+    <text x="0" y="89" fill="#f1f5f9" font-family="system-ui" font-size="9" font-weight="700" text-anchor="middle">Manga-Exclusive Climax</text>
+  </g>
+
+  <!-- Milestone Node 5: Part 2 Academy Saga -->
+  <g transform="translate(830, 180)" filter="url(#nodeShadow)">
+    <circle cx="0" cy="0" r="14" fill="#111827" stroke="#10b981" stroke-width="3.5"/>
+    <circle cx="0" cy="0" r="6" fill="#10b981"/>
+    <!-- Top Card -->
+    <rect x="-75" y="-105" width="150" height="75" rx="10" fill="#151b2c" stroke="#10b981" stroke-width="1.5"/>
+    <text x="0" y="-83" fill="#6ee7b7" font-family="system-ui" font-size="12" font-weight="800" text-anchor="middle">PART 2 ACADEMY</text>
+    <text x="0" y="-66" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">Chapters 98 – 232</text>
+    <rect x="-55" y="-53" width="110" height="18" rx="4" fill="#064e3b"/>
+    <text x="0" y="-40" fill="#d1fae5" font-family="system-ui" font-size="9" font-weight="700" text-anchor="middle">Complete Series</text>
+    <line x1="0" y1="-30" x2="0" y2="-15" stroke="#10b981" stroke-width="2"/>
+  </g>
+
+  <!-- Bottom Quick Jump Key -->
+  <g transform="translate(500, 345)">
+    <rect x="-340" y="-18" width="680" height="36" rx="8" fill="#0c111d" stroke="#1e273a"/>
+    <text x="0" y="5" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">
+      Finished Season 1? Start at <tspan fill="#f97316" font-weight="700">Chapter 39</tspan> · Finished Reze Movie? Start at <tspan fill="#ef4444" font-weight="700">Chapter 53</tspan> · Want Part 2? Start at <tspan fill="#10b981" font-weight="700">Chapter 98</tspan>
+    </text>
+  </g>
+</svg>

@@ -24,6 +24,45 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   });
 }
 
+// Helper to parse markdown links [text](url) and **bold** formatting safely in body and tables
+function renderFormattedText(text: string) {
+  if (!text) return "";
+  const parts: (string | React.ReactNode)[] = [];
+  const regex = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
+  let lastIndex = 0;
+  let match;
+
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.substring(lastIndex, match.index));
+    }
+    if (match[1] && match[2]) {
+      const label = match[1];
+      const url = match[2];
+      const isExternal = url.startsWith("http://") || url.startsWith("https://");
+      parts.push(
+        <a
+          key={match.index}
+          href={url}
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
+          className="text-blue-400 hover:text-blue-300 underline font-medium decoration-blue-500/40 hover:decoration-blue-400 transition-colors inline-flex items-center gap-0.5"
+        >
+          {label}
+          {isExternal && <ExternalLink className="w-3 h-3 inline ml-0.5 opacity-70" />}
+        </a>
+      );
+    } else if (match[3]) {
+      parts.push(<strong key={match.index} className="text-white font-semibold">{match[3]}</strong>);
+    }
+    lastIndex = regex.lastIndex;
+  }
+  if (lastIndex < text.length) {
+    parts.push(text.substring(lastIndex));
+  }
+  return parts.length > 0 ? parts : text;
+}
+
 export default async function GuideDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const guide = EDITORIAL_GUIDES.find((g) => g.slug === slug);
@@ -130,13 +169,32 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
       <div className="space-y-10 leading-relaxed text-sm sm:text-base text-[#c4cfde]">
         {guide.sections.map((section, idx) => (
           <section key={idx} className="space-y-4">
-            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight pt-2">
-              {section.heading}
-            </h2>
+            {section.heading && (
+              <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight pt-2">
+                {section.heading}
+              </h2>
+            )}
+
+            {/* Inline Section Image Graphic */}
+            {section.image && (
+              <figure className="my-6 rounded-2xl overflow-hidden border border-[#2a3344] bg-[#0c0e12] shadow-xl">
+                <img
+                  src={section.image.src}
+                  alt={section.image.alt}
+                  className="w-full h-auto object-cover max-h-[550px]"
+                  loading="lazy"
+                />
+                {section.image.caption && (
+                  <figcaption className="p-3 text-center text-xs font-mono text-[#5e6b82] border-t border-[#1e2430] bg-[#13171f]/60">
+                    {section.image.caption}
+                  </figcaption>
+                )}
+              </figure>
+            )}
 
             {section.body.map((p, pIdx) => (
               <p key={pIdx} className="leading-relaxed text-[#94a1b5]">
-                {p}
+                {renderFormattedText(p)}
               </p>
             ))}
 
@@ -148,7 +206,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
                   <span>{section.callout.title}</span>
                 </div>
                 <p className="text-[#94a1b5] leading-relaxed">
-                  {section.callout.text}
+                  {renderFormattedText(section.callout.text)}
                 </p>
               </div>
             )}
@@ -171,7 +229,11 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
                       <tr key={rIdx} className="hover:bg-[#1a1f2a]/40 transition-colors">
                         {row.map((cell, cIdx) => (
                           <td key={cIdx} className="p-3 text-[#94a1b5] align-top leading-relaxed">
-                            {cIdx === 0 ? <strong className="text-white block">{cell}</strong> : cell}
+                            {cIdx === 0 ? (
+                              <strong className="text-white block">{renderFormattedText(cell)}</strong>
+                            ) : (
+                              renderFormattedText(cell)
+                            )}
                           </td>
                         ))}
                       </tr>

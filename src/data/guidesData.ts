@@ -23,211 +23,435 @@ export interface GuideArticle {
       headers: string[];
       rows: string[][];
     };
+    image?: {
+      src: string;
+      alt: string;
+      caption?: string;
+    };
   }[];
 }
 
 export const EDITORIAL_GUIDES: GuideArticle[] = [
   {
     "slug": "official-manga-simulpub-guide-2026",
-    "title": "The Complete Guide to Legal Manga Simulpubs in 2026: MANGA Plus, Viz Media, and K Manga Compared",
-    "summary": "Everything you need to know about how official Japanese manga simulpubs work, free chapter access policies, simultaneous timezone drops, and why legal reading directly supports mangaka.",
+    "title": "Legal Manga Simulpubs in 2026: MANGA Plus, Viz, K Manga & Where to Read Free",
+    "summary": "Where to read new manga chapters legally the day they release in Japan. Compare MANGA Plus, Viz, K Manga, Comikey, Mangamo and library apps by price, free chapters and catalog.",
     "category": "Industry Guide",
     "author": "MangaPulse Editorial Staff",
-    "publishedAt": "November 24, 2026",
-    "readTime": "12 min read",
-    "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/30013-hbbRZqC5MjYh.jpg",
+    "publishedAt": "November 28, 2026",
+    "readTime": "8 min read",
+    "coverImage": "/guides/simulpub-hero.svg",
     "tags": [
       "Simulpub",
       "MANGA Plus",
       "Viz Media",
-      "Kodansha",
-      "Legal Reading"
+      "K Manga",
+      "Legal Manga",
+      "Libby",
+      "Comikey"
     ],
     "sections": [
       {
-        "heading": "1. The Evolution of Simultaneous Publishing (Simulpub)",
+        "heading": "Legal Manga Simulpubs: Where to Read New Chapters the Day They Release",
         "body": [
-          "For decades, international manga fans had to endure months—sometimes years—of latency between a chapter's debut in Japanese print magazines like Weekly Shonen Jump, Weekly Shonen Magazine, or Young Jump, and its licensed English release abroad. This delay was the primary driver of unauthorized scanlations and aggregator websites.",
-          "Starting in 2019 and maturing into the standard industry model by 2026, major Japanese publishing powerhouses (Shueisha, Kodansha, Kadokawa, and Shogakukan) launched direct-to-consumer global simulpub services. Today, new chapters of flagship series like One Piece, Chainsaw Man, Sakamoto Days, and Blue Lock are professionally translated and published worldwide at the exact same second the magazine hits shelves in Tokyo (00:00 JST / 15:00 UTC).",
-          "Simulpubs have permanently transformed the cultural consumption of manga. Social media discussions, reaction videos, and community theories now occur in real time globally, eliminating spoilers that previously plagued international fans who had to wait months for volume localizations."
-        ],
-        "callout": {
-          "title": "Global Simulpub Drop Times",
-          "text": "Weekly Shonen Jump releases every Sunday at 15:00 UTC (10:00 AM EST / 00:00 JST Monday). Shonen Jump+ digital series (Chainsaw Man, Dandadan) drop on Tuesdays at the same hour."
-        }
-      },
-      {
-        "heading": "2. The Big Three Platforms: MANGA Plus, Viz Media, and K Manga",
-        "body": [
-          "Understanding where to read legally requires familiarizing oneself with the primary licensing portals. Shueisha operates MANGA Plus, offering global access to Weekly Shonen Jump, Jump+, Young Jump, and Ultra Jump titles. Viz Media manages the North American Shonen Jump digital vault and localized graphic novels. Kodansha launched K Manga to bring Fairy Tail, Attack on Titan, Blue Lock, and Vinland Saga into an official simulpub ecosystem.",
-          "Each platform balances free promotional access against affordable subscription vaults designed for binge-reading older catalogue series."
+          "A simulpub (simultaneous publication) means an official English chapter goes live at about the same moment as the Japanese release. Ten years ago, English readers waited months for a volume. Now most major series are a tap away, and many are free.",
+          "This comprehensive guide covers what simulpubs are, which platform carries which series, what each really costs, and the free options people often miss."
         ],
         "table": {
           "headers": [
-            "Platform",
-            "Publisher",
-            "Flagship Titles",
-            "Free Chapter Policy",
-            "Subscription / Pricing"
+            "If you want...",
+            "Start with",
+            "Cost"
           ],
           "rows": [
             [
-              "MANGA Plus",
-              "Shueisha",
-              "One Piece, Chainsaw Man, Dandadan, Kagurabachi",
-              "First 3 & Last 3 chapters free on web; mobile app unlocks 1 free read of all chapters",
-              "Free (Web/App) or $1.99–$4.99/mo Max Tier"
+              "New Shonen Jump chapters, free",
+              "[MANGA Plus](https://mangaplus.shueisha.co.jp)",
+              "Free (first and latest chapters)"
             ],
             [
-              "Viz Shonen Jump",
-              "Viz Media",
-              "Jujutsu Kaisen, My Hero Academia, Bleach",
-              "Latest 3 chapters 100% free; 100 chapters/day backlog archive access",
-              "$2.99/month digital vault subscription"
+              "Shonen Jump's back catalog in one place",
+              "[Shonen Jump on Viz](https://www.viz.com/shonen-jump)",
+              "~$2.99/mo"
             ],
             [
-              "K Manga",
-              "Kodansha",
-              "Blue Lock, Vinland Saga, Tokyo Revengers, Rent-a-Girlfriend",
-              "Free daily point tickets for catalog titles; latest chapters ticket/point gated",
-              "Coin / Ticket point economy model"
+              "Shueisha and Shogakukan simulpubs in one subscription",
+              "[Viz Manga](https://www.viz.com/read)",
+              "~$1.99/mo"
+            ],
+            [
+              "Kodansha series",
+              "[K Manga](https://kmanga.kodansha.com)",
+              "Free daily chapters, paid beyond that"
+            ],
+            [
+              "A mix of licensed series with free starter chapters",
+              "[Mangamo](https://www.mangamo.com) or [Comikey](https://www.comikey.com)",
+              "Free and paid"
+            ],
+            [
+              "Complete volumes at no cost",
+              "[Libby](https://libbyapp.com) or [Hoopla](https://www.hoopladigital.com)",
+              "Free with a library card"
+            ],
+            [
+              "To own the books",
+              "[BookWalker](https://global.bookwalker.jp) or your local bookstore",
+              "Per volume"
             ]
           ]
+        },
+        "callout": {
+          "title": "Verified US Pricing Notice",
+          "text": "Prices are US figures, verified November 2026. Platforms change them periodically, so always check the official provider page before subscribing."
         }
       },
       {
-        "heading": "3. The Economic Impact on Original Creators",
+        "heading": "How Simulpubs Work & Worldwide Release Schedules",
+        "image": {
+          "src": "/guides/simulpub-flowchart.svg",
+          "alt": "Flowchart helping readers choose between free, subscription and borrowing options for legal manga",
+          "caption": "Decision flowchart: choosing between zero-cost simulpubs, subscription vaults, and digital library borrowing."
+        },
         "body": [
-          "Publishers treat current simulpubs as promotional loss-leaders: active readers stay engaged week-to-week for free on ad-supported platforms like MANGA Plus, which in turn drives massive merchandise, anime viewership, and physical tankobon volume sales. If a reader wishes to binge the archived backlog, affordable subscription vaults (like Viz's $2.99/month tier) or digital volume purchases (on BookWalker or Amazon Kindle) provide clean, high-resolution scans without invasive pop-up ads or malware.",
-          "Every read on an official platform directly counts toward verified readership metrics that publishers use to renew serializations, greenlight anime adaptations, and allocate production budgets for studio assistants."
+          "Japan's big publishers (Shueisha, Kodansha, Kadokawa, Shogakukan) run or partner with global apps. A new chapter is translated and released at roughly the same time as the Japanese magazine or app.",
+          "Release times vary by series: Weekly Shonen Jump chapters release on the Japanese Monday at 00:00 JST, which is Sunday 15:00 UTC. Shonen Jump+ and other digital-first series run on their own schedules. Always check the series page on MANGA Plus or Viz for the exact day and hour."
+        ],
+        "table": {
+          "headers": [
+            "Region",
+            "Sunday Release Time"
+          ],
+          "rows": [
+            [
+              "UTC",
+              "15:00"
+            ],
+            [
+              "US Eastern",
+              "10:00 AM (EST) / 11:00 AM (EDT)"
+            ],
+            [
+              "US Pacific",
+              "7:00 AM (PST) / 8:00 AM (PDT)"
+            ],
+            [
+              "UK",
+              "3:00 PM (GMT) / 4:00 PM (BST)"
+            ],
+            [
+              "Central Europe",
+              "4:00 PM (CET) / 5:00 PM (CEST)"
+            ],
+            [
+              "India",
+              "8:30 PM (IST)"
+            ],
+            [
+              "Japan",
+              "Monday 12:00 AM (JST)"
+            ]
+          ]
+        },
+        "callout": {
+          "title": "Daylight Saving Time & Holiday Breaks",
+          "text": "Daylight saving shifts the US and Europe by an hour. Japanese national holiday weeks (Golden Week in May, Obon in August, and New Year) cause scheduled magazine breaks where no simulpubs release."
+        }
+      },
+      {
+        "heading": "The Primary Platforms Compared",
+        "image": {
+          "src": "/guides/simulpub-lineup.svg",
+          "alt": "Three phones showing different manga reading app layouts",
+          "caption": "Comparison of official mobile reading layouts: catalog grid, infinite vertical scroll, and chapter vaults."
+        },
+        "body": [
+          "**[MANGA Plus (Shueisha)](https://mangaplus.shueisha.co.jp)**: Best for the newest Shonen Jump chapters, free, in many languages. Free reading covers the first and latest chapters of most series. MANGA Plus MAX is an optional subscription, mobile app only. In the US the Standard plan is $1.99/month and the Deluxe plan is $4.99/month, with regional pricing in other countries. Available worldwide except China, Japan and South Korea. [Open MANGA Plus →](https://mangaplus.shueisha.co.jp)",
+          "**[Shonen Jump (Viz Media)](https://www.viz.com/shonen-jump)**: Best for reading older Shonen Jump series from chapter 1. Subscription of about $2.99/month. Newest chapters on many series are free to read. Simulpub plus a large archive of completed and ongoing titles. [Open Shonen Jump →](https://www.viz.com/shonen-jump)",
+          "**[Viz Manga](https://www.viz.com/read)**: Best for a cheaper all-you-can-read option that also includes Shogakukan titles. Subscription of about $1.99/month. [Open Viz Manga →](https://www.viz.com/read)",
+          "**[K Manga (Kodansha)](https://kmanga.kodansha.com)**: Best for Kodansha series such as Blue Lock and Vinland Saga. Free chapters on rotating titles, with newer chapters on a ticket and coin model. [Open K Manga →](https://kmanga.kodansha.com)",
+          "**[Comikey](https://www.comikey.com) and [Mangamo](https://www.mangamo.com)**: Best for discovering licensed series outside the big three. Both offer free starter chapters and paid access beyond that. [Comikey →](https://www.comikey.com) · [Mangamo →](https://www.mangamo.com)"
         ]
       },
       {
-        "heading": "4. Global Timezone Conversion Guide",
+        "heading": "Free and Legal: The Options People Miss",
         "body": [
-          "Because Japanese magazines publish on Mondays at midnight JST, the worldwide simulpub occurs simultaneously during daytime or evening hours across the Western Hemisphere:",
-          "• UTC: Sunday at 15:00 UTC (Standard Reference)",
-          "• US Eastern Time (EDT/EST): Sunday at 11:00 AM (EDT) / 10:00 AM (EST)",
-          "• US Pacific Time (PDT/PST): Sunday at 08:00 AM (PDT) / 07:00 AM (PST)",
-          "• Central European Time (CET/CEST): Sunday at 17:00 (CEST) / 16:00 (CET)",
-          "• India Standard Time (IST): Sunday at 20:30 IST",
-          "• Japan Standard Time (JST): Monday at 00:00 JST (Midnight)"
+          "**Library apps**: [Libby](https://libbyapp.com) and [Hoopla](https://www.hoopladigital.com) let you borrow complete manga volumes with a local library card. Selection depends on your local library system and includes thousands of licensed Kodansha and Viz graphic novels with zero ads and zero cost.",
+          "**Free chapters on subscription apps**: MANGA Plus, Viz and K Manga all offer free access to part of their catalogs without requiring any credit card or upfront payment.",
+          "**Starter chapters**: Mangamo and Comikey let you sample dozens of series before deciding whether to unlock further chapters."
+        ]
+      },
+      {
+        "heading": "Why Legal Reading Matters to Mangaka",
+        "image": {
+          "src": "/guides/simulpub-creator.svg",
+          "alt": "Manga artist's desk with a tablet, pens and a phone showing reader numbers",
+          "caption": "Official chapter readership metrics directly influence magazine serialization renewals and anime adaptations."
+        },
+        "body": [
+          "Publishers use official readership counts on their apps to decide which series continue, which get anime adaptations, and which are cancelled. A chapter read on an authorized platform counts toward that metric directly.",
+          "Reading on pirate sites gives creators nothing and exposes readers to malware and intrusive ad trackers.",
+          "**Which one if you're just starting?** Install MANGA Plus and read current Shonen Jump series for free. If you want back catalogs, add Viz (Shonen Jump or Viz Manga), whichever has your series. Check Libby or Hoopla before buying volumes. Add K Manga if you follow Kodansha series."
+        ]
+      },
+      {
+        "heading": "Frequently Asked Questions",
+        "body": [
+          "**Is MANGA Plus really free?** Yes, for the first and latest chapters of most series. The subscription is optional and unlocks the full archive.",
+          "**Why are some chapters missing in my country?** Licensing varies by region. A series may be on Viz in the US but only on MANGA Plus elsewhere, or unavailable in specific territories due to regional publishing agreements.",
+          "**Does subscribing to multiple services make sense?** Often yes, since catalogs overlap only partially. Most readers pick one or two based on the series they follow.",
+          "**Do I need an account to read free chapters?** It depends on the platform. MANGA Plus lets you read free chapters without one, but accounts are needed for subscriptions and cross-device syncing.",
+          "**Are simulpub translations good?** They are professionally translated and edited, usually to the exact standard as later print volumes, though minor corrections sometimes appear in the compiled graphic novel release.",
+          "Related reading: [Where to read Korean manhwa legally →](/guides/where-to-legally-read-korean-manhwa-guide)"
         ]
       }
     ]
   },
   {
     "slug": "chainsaw-man-reading-order-and-release-guide",
-    "title": "Chainsaw Man Complete Reading Order: Public Safety Arc, Academy Saga & Release Cadence",
-    "summary": "A comprehensive roadmap for Tatsuki Fujimoto's dark urban fantasy: Part 1 vs Part 2 structure, biweekly Jump+ schedules, anime adaptation boundaries, and official reading sources.",
+    "title": "Chainsaw Man Reading Order: Every Arc, Chapter Range & Where to Start After the Anime",
+    "summary": "The complete Chainsaw Man reading guide: Part 1 and Part 2 arcs with chapter ranges, where to jump in after the anime or Reze movie, and where to read legally.",
     "category": "Reading Guide",
     "author": "MangaPulse Editorial Staff",
-    "publishedAt": "November 23, 2026",
-    "readTime": "11 min read",
-    "coverImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/105778-ppHaMwown6c9.jpg",
+    "publishedAt": "November 28, 2026",
+    "readTime": "8 min read",
+    "coverImage": "/guides/csm-hero.svg",
     "tags": [
       "Chainsaw Man",
-      "Tatsuki Fujimoto",
       "Reading Order",
-      "Shonen Jump+",
-      "Denji"
+      "Tatsuki Fujimoto",
+      "Denji",
+      "Part 2",
+      "Anime Guide"
     ],
     "sections": [
       {
-        "heading": "1. The Two Halves of Chainsaw Man",
+        "heading": "Chainsaw Man Reading Order: Every Arc, Chapter Range and Where to Start",
         "body": [
-          "Tatsuki Fujimoto's genre-deconstructing phenomenon is cleanly bifurcated into two distinct narrative halves that function as companion sagas with contrasting protagonists, narrative pacing, and thematic focal points.",
-          "Part 1: Public Safety Arc (Chapters 1–97 / Volumes 1–11): Serialized in Weekly Shonen Jump from December 2018 to December 2020. This arc follows Denji, a debt-ridden teen fused with the Chainsaw Devil Pochita, who is recruited into Makima's Experimental Public Safety Division 4 alongside Aki Hayakawa and the Blood Fiend Power.",
-          "Part 2: Academy Arc (Chapter 98 onward / Volume 12 onward): Transitioned to Shueisha's digital Shonen Jump+ platform in July 2022. Part 2 shifts perspective to Asa Mitaka, an introverted high school girl forced into a symbiotic pact with Yoru, the War Devil, seeking to defeat Chainsaw Man."
-        ],
-        "callout": {
-          "title": "Anime vs. Manga Starting Point",
-          "text": "Season 1 of MAPPA's anime adaptation covers Chapters 1 through 38 (ending after the Katana Man Arc). To continue directly into the manga narrative, begin reading at Chapter 39 (the Bomb Girl Arc starring Reze)."
-        }
-      },
-      {
-        "heading": "2. Complete Arc Breakdown & Progression Table",
-        "body": [
-          "To navigate Fujimoto's rapid-fire narrative shifts, refer to the verified arc breakdown below:"
+          "Tatsuki Fujimoto's Chainsaw Man is complete. The manga ran in two parts, 232 chapters in total, so you can read it start to finish with no waiting for new releases.",
+          "This guide shows how the story is divided, which chapters match the anime and the movie, and where to read it legally.",
+          "Part 2 started after a break of about a year and a half following the conclusion of Part 1 in Weekly Shonen Jump."
         ],
         "table": {
           "headers": [
-            "Part",
-            "Arc Name",
-            "Chapter Range",
-            "Key Conflict / Significance"
+            "Aspect",
+            "Part 1: Public Safety Saga",
+            "Part 2: Academy Saga"
           ],
           "rows": [
             [
-              "Part 1",
-              "Introduction / Bat Devil Arc",
-              "Chapters 1–12",
-              "Denji joins Public Safety; rescue of Power's cat Meowy"
+              "Chapters",
+              "1–97",
+              "98–232"
             ],
             [
-              "Part 1",
-              "Eternity Devil Arc",
-              "Chapters 13–21",
-              "Hotel time-dilation trap; introduction of Division 4 dynamic"
+              "Japanese volumes",
+              "1–11",
+              "12–24"
             ],
             [
-              "Part 1",
-              "Katana Man Arc",
-              "Chapters 22–38",
-              "Coordinated assassination of devil hunters; MAPPA S1 finale"
+              "Main protagonist",
+              "Denji",
+              "Asa Mitaka (alongside Denji)"
             ],
             [
-              "Part 1",
-              "Bomb Girl Arc (Reze)",
-              "Chapters 39–52",
-              "Denji's romance with Reze; high-speed urban demolition"
+              "Original serialization",
+              "Weekly Shonen Jump, Dec 2018 – Dec 2020",
+              "Shonen Jump+, from July 13, 2022"
             ],
             [
-              "Part 1",
-              "International Assassins Arc",
-              "Chapters 53–70",
-              "Global hitmen target Denji; descent into the Darkness Devil's Hell"
-            ],
-            [
-              "Part 1",
-              "Gun Devil & Control Devil Arcs",
-              "Chapters 71–97",
-              "Aki's tragic transformation; Makima's true nature exposed"
-            ],
-            [
-              "Part 2",
-              "Justice Devil & Dating Arcs",
-              "Chapters 98–122",
-              "Asa Mitaka's awakening; aquarium date with Denji"
-            ],
-            [
-              "Part 2",
-              "Falling Devil & Church Arcs",
-              "Chapters 123–155",
-              "Primal fear culinary raid; the Chainsaw Man worship cult"
-            ],
-            [
-              "Part 2",
-              "Tokyo Facility Raid & Aging Devil",
-              "Chapters 156+",
-              "Denji's dismemberment and rescue; devil conceptual erasure"
+              "Status",
+              "Complete",
+              "Complete (final chapter March 2026)"
             ]
           ]
         }
       },
       {
-        "heading": "3. Understanding Fujimoto's Biweekly Schedule",
+        "heading": "Where to Start: Pick Your Path After the Anime",
+        "image": {
+          "src": "/guides/csm-anime-map.svg",
+          "alt": "Timeline showing which Chainsaw Man chapters each anime release adapts",
+          "caption": "Direct visual mapping between animated anime releases and corresponding manga chapter milestones."
+        },
         "body": [
-          "Unlike Weekly Shonen Jump magazine titles that follow a strict weekly cadence, Chainsaw Man Part 2 publishes digitally on Shonen Jump+. Fujimoto alternates between weekly drops and biweekly pauses to preserve drafting quality and conduct cinematic storyboard experimentation.",
-          "MangaPulse tracks these release announcements directly from Shueisha's Jump+ editorial team, updating the live countdown clock immediately whenever a creative break week is scheduled."
-        ]
+          "Season 1 adapts chapters 1–38. The Reze Arc movie covers chapters 39–52, and the anime sequel announced for the Assassins Arc will adapt chapters 53–70."
+        ],
+        "table": {
+          "headers": [
+            "You've seen...",
+            "Start reading at..."
+          ],
+          "rows": [
+            [
+              "Nothing yet",
+              "Chapter 1 (best experience)"
+            ],
+            [
+              "Anime Season 1 only",
+              "Chapter 39 (the Reze arc)"
+            ],
+            [
+              "Season 1 and the Reze Arc movie",
+              "Chapter 53 (International Assassins arc)"
+            ],
+            [
+              "Everything animated so far",
+              "Chapter 98, if you want Part 2"
+            ]
+          ]
+        }
       },
       {
-        "heading": "4. Official Digital Simulpub Reading",
+        "heading": "Part 1: Public Safety Saga (Chapters 1–97)",
         "body": [
-          "Official chapters drop Tuesdays at 15:00 UTC / 08:00 AM PDT simultaneously on MANGA Plus and the Viz Media Shonen Jump portal.",
-          "• Active Simulpub: The three latest chapters (e.g. Chapters 190, 191, 192) are always available 100% free on MANGA Plus without registration.",
-          "• Complete Vault Archive: Viz Media's $2.99/month digital subscription unlocks the complete 97-chapter Public Safety Arc and all accumulated Part 2 chapters with high-resolution digital double-page spreads."
+          "Part 1 follows Denji, a teenager in heavy debt, merged with his devil companion Pochita and recruited into a government devil-hunting division under Makima. It is fast, violent and tonally unpredictable."
+        ],
+        "table": {
+          "headers": [
+            "Arc",
+            "Chapters",
+            "Anime Adaptation Status"
+          ],
+          "rows": [
+            [
+              "Introduction Arc",
+              "1–4",
+              "Season 1"
+            ],
+            [
+              "Bat Devil Arc",
+              "5–12",
+              "Season 1"
+            ],
+            [
+              "Eternity Devil Arc",
+              "13–21",
+              "Season 1"
+            ],
+            [
+              "Katana Man Arc",
+              "22–38",
+              "Season 1"
+            ],
+            [
+              "Bomb Girl (Reze) Arc",
+              "39–52",
+              "Reze Arc Theatrical Movie"
+            ],
+            [
+              "International Assassins Arc",
+              "53–70",
+              "Announced Anime Sequel"
+            ],
+            [
+              "Gun Devil Arc",
+              "71–79",
+              "Not yet adapted (Manga exclusive)"
+            ],
+            [
+              "Control Devil Arc",
+              "80–97",
+              "Not yet adapted (Part 1 Climax)"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Part 2: Academy Saga (Chapters 98–232)",
+        "image": {
+          "src": "/guides/csm-split.svg",
+          "alt": "Split illustration contrasting a rainy urban street with a quiet school hallway",
+          "caption": "Part 1's gritty Public Safety urban chaos vs Part 2's psychological high-school mystery."
+        },
+        "body": [
+          "Part 2 moves to a high-school setting and introduces Asa Mitaka, who is bound to the War Devil (Yoru). Its pace and tone differ from Part 1, emphasizing psychological tension, complex social dynamics, and surreal comedy alongside visceral battles.",
+          "With Part 2 concluding at Chapter 232 on Shonen Jump+, readers can binge the complete saga without waiting for release breaks."
+        ],
+        "table": {
+          "headers": [
+            "Arc",
+            "Chapters",
+            "Focus & Antagonists"
+          ],
+          "rows": [
+            [
+              "Justice Devil Arc",
+              "98–111",
+              "Asa Mitaka introduction, War Devil contract, high school devil hunters"
+            ],
+            [
+              "Dating Denji Arc",
+              "112–120",
+              "Aquarium date, Eternity Devil recurrence, Asa & Denji dynamic"
+            ],
+            [
+              "Falling Devil Arc",
+              "121–131",
+              "Primal Fear descent, gravity manipulation, culinary devil madness"
+            ],
+            [
+              "Chainsaw Man Church Arc",
+              "132–155",
+              "Cult worship, Weapon Humans alliance, societal split"
+            ],
+            [
+              "Final Stretch & Climax",
+              "156–232",
+              "Aging Devil, Devil Detention Facility, Pochita resurrection, Series Finale"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Where to Read Chainsaw Man Legally",
+        "body": [
+          "Availability varies by region and licensing. Check each platform's page for the current catalog and price. For how the platforms compare, see our [simulpub guide](/guides/official-manga-simulpub-guide-2026)."
+        ],
+        "table": {
+          "headers": [
+            "Option",
+            "Best for",
+            "Official Link"
+          ],
+          "rows": [
+            [
+              "MANGA Plus",
+              "Free chapters, plus MAX for full access",
+              "[mangaplus.shueisha.co.jp](https://mangaplus.shueisha.co.jp)"
+            ],
+            [
+              "Viz Media (Shonen Jump)",
+              "Official English edition and archive",
+              "[viz.com/chainsaw-man](https://www.viz.com/chainsaw-man)"
+            ],
+            [
+              "Shonen Jump+",
+              "Japanese original (Japan-based)",
+              "[shonenjumpplus.com](https://shonenjumpplus.com)"
+            ],
+            [
+              "Library apps",
+              "Borrow volumes free with library card",
+              "[Libby](https://libbyapp.com) · [Hoopla](https://www.hoopladigital.com)"
+            ],
+            [
+              "Print and digital volumes",
+              "Owning the physical or digital volumes",
+              "[Viz store](https://www.viz.com/chainsaw-man)"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Frequently Asked Questions",
+        "body": [
+          "**Is Chainsaw Man finished?** Yes. Part 2 ended with chapter 232, and no continuation has been announced.",
+          "**Should I read Part 1 before Part 2?** Yes. Part 2 builds directly on Part 1's events and characters.",
+          "**Do I need to read the manga if I watched the anime?** The anime has only covered chapters 1–52 so far. The manga is the only way to finish the story.",
+          "**Where does Season 1 end?** At the end of the Katana Man arc (chapter 38). The Reze Arc movie picks up directly from there.",
+          "**Is there a Part 3?** None has been announced, and the final chapter did not tease one.",
+          "Related reading: [Where to read Jujutsu Kaisen after the anime →](/guides/jujutsu-kaisen-manga-continuation-and-culling-game-guide)"
         ]
       }
     ]

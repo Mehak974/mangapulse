@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500">
+  <defs>
+    <linearGradient id="studioBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0c0e17" />
+      <stop offset="60%" stop-color="#15131d" />
+      <stop offset="100%" stop-color="#241817" />
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="280" cy="120" r="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffb86b" stop-opacity="0.3" />
+      <stop offset="40%" stop-color="#ff8c38" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+    <filter id="cozyShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- Ambient Studio Background -->
+  <rect width="1000" height="500" fill="url(#studioBg)"/>
+  <rect width="1000" height="500" fill="url(#lampGlow)"/>
+
+  <!-- Warm Wooden Desk Surface -->
+  <path d="M 0,330 L 1000,310 L 1000,500 L 0,500 Z" fill="#181318"/>
+  <line x1="0" y1="330" x2="1000" y2="310" stroke="#3d2a23" stroke-width="3"/>
+
+  <!-- Studio Lamp (Left corner) -->
+  <g transform="translate(180, 70)">
+    <!-- Lamp arm -->
+    <path d="M -120,260 L -60,110 L 30,70 L 60,110" stroke="#475569" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <circle cx="-60" cy="110" r="10" fill="#334155"/>
+    <circle cx="30" cy="70" r="10" fill="#334155"/>
+    <!-- Lamp shade -->
+    <path d="M 40,90 L 110,135 L 70,170 L 25,120 Z" fill="#f59e0b"/>
+    <ellipse cx="90" cy="152" rx="28" ry="12" fill="#fffbeb"/>
+  </g>
+
+  <!-- Digital Drawing Tablet (Cintiq style) -->
+  <g transform="translate(470, 360) rotate(-4)" filter="url(#cozyShadow)">
+    <rect x="-180" y="-120" width="360" height="240" rx="16" fill="#1e222d" stroke="#333b4f" stroke-width="4"/>
+    <!-- Screen -->
+    <rect x="-155" y="-100" width="310" height="200" rx="8" fill="#111622"/>
+    <!-- Manga panel sketch on screen -->
+    <rect x="-140" y="-85" width="280" height="170" fill="#182030" stroke="#384968"/>
+    <path d="M -100,20 Q -40,-60 20,10 T 80,-40" stroke="#60a5fa" stroke-width="2.5" fill="none" opacity="0.8"/>
+    <circle cx="-30" cy="-20" r="30" stroke="#f97316" stroke-width="2" fill="none" opacity="0.6"/>
+    <!-- Manga frame borders -->
+    <line x1="-140" y1="0" x2="140" y2="0" stroke="#384968" stroke-width="2"/>
+    <line x1="0" y1="0" x2="0" y2="85" stroke="#384968" stroke-width="2"/>
+
+    <!-- Stylus Pen resting beside -->
+    <rect x="175" y="-60" width="10" height="140" rx="5" fill="#475569" transform="rotate(15, 180, 10)"/>
+    <polygon points="175,70 185,70 180,95" fill="#f97316"/>
+  </g>
+
+  <!-- Manga G-Pen, Ink Jar, and Manuscript Paper -->
+  <g transform="translate(190, 380)">
+    <!-- Sheet of B4 manuscript paper -->
+    <rect x="-60" y="-50" width="130" height="170" rx="2" fill="#2d3342" stroke="#475569" transform="rotate(12)"/>
+    <rect x="-45" y="-35" width="100" height="140" fill="#202533" transform="rotate(12)"/>
+    <!-- Traditional ink bottle -->
+    <rect x="70" y="10" width="40" height="45" rx="6" fill="#090d16" stroke="#334155" stroke-width="2"/>
+    <rect x="77" y="0" width="26" height="10" rx="2" fill="#1e293b"/>
+    <text x="90" y="38" fill="#e2e8f0" font-family="serif" font-size="10" font-weight="700" text-anchor="middle">INK</text>
+  </g>
+
+  <!-- Reader Viewership Analytics Smartphone (Right) -->
+  <g transform="translate(810, 370) rotate(8)" filter="url(#cozyShadow)">
+    <rect x="-65" y="-120" width="130" height="240" rx="20" fill="#0c101c" stroke="#253047" stroke-width="3"/>
+    <rect x="-58" y="-112" width="116" height="224" rx="14" fill="#090e18"/>
+
+    <!-- Analytics Dashboard Screen -->
+    <text x="0" y="-85" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9" font-weight="700" text-anchor="middle">OFFICIAL READERS</text>
+    <text x="0" y="-60" fill="#34d399" font-family="monospace" font-size="18" font-weight="900" text-anchor="middle">1,482,900</text>
+    <text x="0" y="-45" fill="#10b981" font-family="system-ui, sans-serif" font-size="8" font-weight="700" text-anchor="middle">▲ 42% THIS WEEK</text>
+
+    <!-- Upward Growth Graph -->
+    <path d="M -45,-10 Q -20,-20 0,-25 T 45,-40" stroke="#10b981" stroke-width="2.5" fill="none"/>
+    <circle cx="45" cy="-40" r="4" fill="#34d399"/>
+    <path d="M -45,-10 Q -20,-20 0,-25 T 45,-40 L 45,20 L -45,20 Z" fill="#10b981" fill-opacity="0.15"/>
+
+    <!-- Support Mangaka Pill -->
+    <rect x="-48" y="45" width="96" height="28" rx="8" fill="#1e293b" stroke="#3b82f6"/>
+    <text x="0" y="63" fill="#60a5fa" font-family="system-ui, sans-serif" font-size="8" font-weight="800" text-anchor="middle">SIMULPUB IMPACT</text>
+  </g>
+</svg>

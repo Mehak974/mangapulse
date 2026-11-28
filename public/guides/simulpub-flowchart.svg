@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16" />
+      <stop offset="100%" stop-color="#111726" />
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background with Tech Grid -->
+  <rect width="1000" height="600" fill="url(#bg2)"/>
+  <g stroke="#1a233a" stroke-width="1" opacity="0.4">
+    <line x1="0" y1="100" x2="1000" y2="100"/>
+    <line x1="0" y1="200" x2="1000" y2="200"/>
+    <line x1="0" y1="300" x2="1000" y2="300"/>
+    <line x1="0" y1="400" x2="1000" y2="400"/>
+    <line x1="0" y1="500" x2="1000" y2="500"/>
+    <line x1="200" y1="0" x2="200" y2="600"/>
+    <line x1="500" y1="0" x2="500" y2="600"/>
+    <line x1="800" y1="0" x2="800" y2="600"/>
+  </g>
+
+  <!-- Title Pill -->
+  <rect x="360" y="25" width="280" height="32" rx="16" fill="#182238" stroke="#2e3e63"/>
+  <text x="500" y="46" fill="#60a5fa" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" text-anchor="middle">LEGAL SIMULPUB DECISION MATRIX</text>
+
+  <!-- Root Node (Start Question) -->
+  <g transform="translate(500, 95)" filter="url(#cardShadow)">
+    <rect x="-180" y="-30" width="360" height="60" rx="14" fill="#131b2e" stroke="#3b82f6" stroke-width="2"/>
+    <text x="0" y="-5" fill="#ffffff" font-family="system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="middle">What is your primary reading goal?</text>
+    <text x="0" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Choose your preferred access tier below</text>
+  </g>
+
+  <!-- Branch Connecting Lines -->
+  <path d="M 500,125 L 500,180 L 190,180 L 190,220" stroke="#10b981" stroke-width="2.5" fill="none"/>
+  <path d="M 500,125 L 500,220" stroke="#3b82f6" stroke-width="2.5" fill="none"/>
+  <path d="M 500,125 L 500,180 L 810,180 L 810,220" stroke="#f97316" stroke-width="2.5" fill="none"/>
+
+  <!-- Column 1: FREE ACCESS (Left) -->
+  <g transform="translate(190, 220)" filter="url(#cardShadow)">
+    <!-- Branch Header -->
+    <rect x="-140" y="0" width="280" height="48" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+    <text x="0" y="22" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="14" font-weight="800" text-anchor="middle">FREE SIMULPUBS</text>
+    <text x="0" y="38" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">$0 / month · 100% Authorized</text>
+
+    <!-- Flow Arrow -->
+    <line x1="0" y1="48" x2="0" y2="78" stroke="#10b981" stroke-width="2" stroke-dasharray="3 3"/>
+
+    <!-- Option Cards -->
+    <rect x="-140" y="78" width="280" height="110" rx="12" fill="#0f1929" stroke="#1b2a42"/>
+    <text x="-120" y="105" fill="#34d399" font-family="system-ui, sans-serif" font-size="14" font-weight="700">MANGA Plus by Shueisha</text>
+    <text x="-120" y="128" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• First 3 &amp; Latest 3 chapters free</text>
+    <text x="-120" y="148" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• Simultaneous Japanese drops</text>
+    <text x="-120" y="168" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Best for: One Piece, JJK, Sakamoto Days</text>
+
+    <rect x="-140" y="200" width="280" height="100" rx="12" fill="#0f1929" stroke="#1b2a42"/>
+    <text x="-120" y="227" fill="#34d399" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Viz Free &amp; K Manga Tickets</text>
+    <text x="-120" y="250" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• 3 newest Shonen Jump chapters</text>
+    <text x="-120" y="270" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• Free daily rotation point tickets</text>
+    <text x="-120" y="288" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Best for: Weekly casual catching up</text>
+  </g>
+
+  <!-- Column 2: SUBSCRIPTION VAULT (Center) -->
+  <g transform="translate(500, 220)" filter="url(#cardShadow)">
+    <!-- Branch Header -->
+    <rect x="-140" y="0" width="280" height="48" rx="10" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="0" y="22" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="14" font-weight="800" text-anchor="middle">SUBSCRIPTION ARCHIVE</text>
+    <text x="0" y="38" fill="#bfdbfe" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">~$1.99 - $4.99 / mo · Deep Vaults</text>
+
+    <!-- Flow Arrow -->
+    <line x1="0" y1="48" x2="0" y2="78" stroke="#3b82f6" stroke-width="2" stroke-dasharray="3 3"/>
+
+    <!-- Option Cards -->
+    <rect x="-140" y="78" width="280" height="110" rx="12" fill="#0f1929" stroke="#1b2a42"/>
+    <text x="-120" y="105" fill="#60a5fa" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Shonen Jump Vault (Viz)</text>
+    <text x="-120" y="128" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• ~$2.99/mo (100 chapters/day)</text>
+    <text x="-120" y="148" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• Complete archives from Chapter 1</text>
+    <text x="-120" y="168" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Best for: Binge-reading massive series</text>
+
+    <rect x="-140" y="200" width="280" height="100" rx="12" fill="#0f1929" stroke="#1b2a42"/>
+    <text x="-120" y="227" fill="#60a5fa" font-family="system-ui, sans-serif" font-size="14" font-weight="700">MANGA Plus MAX</text>
+    <text x="-120" y="250" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• $1.99 Standard / $4.99 Deluxe</text>
+    <text x="-120" y="270" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• Unlimited reads on ongoing series</text>
+    <text x="-120" y="288" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Best for: Mobile app readers worldwide</text>
+  </g>
+
+  <!-- Column 3: BORROW OR BUY (Right) -->
+  <g transform="translate(810, 220)" filter="url(#cardShadow)">
+    <!-- Branch Header -->
+    <rect x="-140" y="0" width="280" height="48" rx="10" fill="#7c2d12" stroke="#f97316" stroke-width="1.5"/>
+    <text x="0" y="22" fill="#fed7aa" font-family="system-ui, sans-serif" font-size="14" font-weight="800" text-anchor="middle">BORROW OR BUY</text>
+    <text x="0" y="38" fill="#ffedd5" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">Complete Volumes · Ownership</text>
+
+    <!-- Flow Arrow -->
+    <line x1="0" y1="48" x2="0" y2="78" stroke="#f97316" stroke-width="2" stroke-dasharray="3 3"/>
+
+    <!-- Option Cards -->
+    <rect x="-140" y="78" width="280" height="110" rx="12" fill="#0f1929" stroke="#1b2a42"/>
+    <text x="-120" y="105" fill="#fb923c" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Public Library Apps</text>
+    <text x="-120" y="128" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• Libby &amp; Hoopla Digital</text>
+    <text x="-120" y="148" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• 100% Free with your library card</text>
+    <text x="-120" y="168" fill="#fdba74" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Best for: Full curated volumes for $0</text>
+
+    <rect x="-140" y="200" width="280" height="100" rx="12" fill="#0f1929" stroke="#1b2a42"/>
+    <text x="-120" y="227" fill="#fb923c" font-family="system-ui, sans-serif" font-size="14" font-weight="700">BookWalker &amp; Retailers</text>
+    <text x="-120" y="250" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• Pay per volume ($6.99 - $12.99)</text>
+    <text x="-120" y="270" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">• DRM shelf ownership forever</text>
+    <text x="-120" y="288" fill="#fdba74" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Best for: Collectors &amp; exclusive art</text>
+  </g>
+
+  <!-- Bottom Tip Banner -->
+  <rect x="150" y="535" width="700" height="40" rx="8" fill="#131d2e" stroke="#243452"/>
+  <text x="500" y="560" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
+    <tspan fill="#38bdf8" font-weight="700">Pro Tip:</tspan> Most readers combine MANGA Plus (free weekly simulpub) with a Viz subscription for binge reading.
+  </text>
+</svg>
