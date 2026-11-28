@@ -12,6 +12,7 @@ import MangaReviews from "@/components/MangaReviews";
 import MangaCard from "@/components/MangaCard";
 import { MangaItem } from "@/types/manga";
 import { generateEditorialSeriesDescription } from "@/lib/seriesDescriptionGenerator";
+import { getGuideForManga } from "@/lib/guideMapping";
 
 interface MangaDetailTabsProps {
   manga: MangaItem;
@@ -26,6 +27,7 @@ export default function MangaDetailTabs({
 }: MangaDetailTabsProps) {
   const [activeTab, setActiveTab] = useState<"overview" | "stats" | "reviews">("overview");
   const editorial = generateEditorialSeriesDescription(manga);
+  const matchedGuide = getGuideForManga(manga.slug, manga.id);
 
   return (
     <div className="space-y-6">
@@ -119,6 +121,37 @@ export default function MangaDetailTabs({
               </div>
             </div>
           ) : null}
+
+          {/* Editorial Reading Guide Cross-Link */}
+          {matchedGuide && (
+            <Link
+              href={`/guides/${matchedGuide.slug}`}
+              className="p-4 rounded-xl bg-gradient-to-r from-blue-950/40 via-[#13171f] to-[#10141d] border border-blue-500/30 hover:border-blue-400 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 group shadow-md"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                  <Compass className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-blue-400 bg-blue-500/10 px-1.5 py-0.5 rounded border border-blue-500/20">
+                      Editorial Guide
+                    </span>
+                    <span className="text-[11px] text-[#5e6b82] font-mono">
+                      {matchedGuide.readTime}
+                    </span>
+                  </div>
+                  <h3 className="text-sm font-bold text-white group-hover:text-blue-300 transition-colors mt-0.5 line-clamp-1">
+                    {matchedGuide.title}
+                  </h3>
+                </div>
+              </div>
+              <div className="inline-flex items-center gap-1 text-xs font-bold text-blue-400 group-hover:text-blue-300 transition-colors shrink-0">
+                <span>Read Full Guide</span>
+                <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
+              </div>
+            </Link>
+          )}
 
           {/* Official Actions */}
           <OfficialActions links={manga.officialLinks} mangaTitle={manga.displayTitle} />

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { submitToIndexNow, INDEXNOW_KEY, INDEXNOW_HOST } from "@/lib/indexnow";
 import { fetchPopular, getFallbackMangaList, slugify } from "@/lib/anilist";
+import { EDITORIAL_GUIDES } from "@/data/guidesData";
 
 export async function GET() {
   const baseUrl = `https://${INDEXNOW_HOST}`;
@@ -44,6 +45,8 @@ export async function POST(req: NextRequest) {
         `${baseUrl}/dashboard`,
         `${baseUrl}/donate`,
         `${baseUrl}/forum`,
+        `${baseUrl}/guides`,
+        ...EDITORIAL_GUIDES.map((g) => `${baseUrl}/guides/${g.slug}`),
       ];
 
       let mangaList = [];
