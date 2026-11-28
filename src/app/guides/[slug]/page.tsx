@@ -278,6 +278,9 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
             <span>View Weekly Worldwide Release Schedule &rarr;</span>
           </Link>
         </div>
+        <p className="text-[11px] text-[#5e6b82] italic pt-2 border-t border-[#1e2430]">
+          *Affiliate Disclosure: MangaPulse participates in the Amazon Services LLC Associates Program. When purchasing physical manga volumes, box sets, or Kindle editions through our Amazon referral links, we may earn an affiliate commission at no extra cost to you.
+        </p>
       </section>
 
       {/* Related Guides Section */}

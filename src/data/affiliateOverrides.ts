@@ -76,6 +76,55 @@ export const SERIES_AFFILIATE_OVERRIDES: Record<string, SeriesAffiliateOverride>
       "https://www.amazon.com/s?k=Dandadan+manga+volume+1&i=stripbooks&tag=mangapulse-20",
     badge: "Paperback & Kindle Volumes",
   },
+
+  // ── 6. Berserk ──
+  "berserk": {
+    amazonUrl:
+      "https://www.amazon.com/s?k=Berserk+Deluxe+Edition+manga&i=stripbooks&tag=mangapulse-20",
+    badge: "Deluxe Edition Hardcovers",
+    note: "Official Dark Horse Deluxe Edition hardcovers",
+  },
+  "30002": {
+    amazonUrl:
+      "https://www.amazon.com/s?k=Berserk+Deluxe+Edition+manga&i=stripbooks&tag=mangapulse-20",
+    badge: "Deluxe Edition Hardcovers",
+  },
+
+  // ── 7. Jujutsu Kaisen ──
+  "jujutsu-kaisen": {
+    amazonUrl:
+      "https://www.amazon.com/s?k=Jujutsu+Kaisen+manga+volume&i=stripbooks&tag=mangapulse-20",
+    badge: "Official Paperback Volumes",
+  },
+  "101517": {
+    amazonUrl:
+      "https://www.amazon.com/s?k=Jujutsu+Kaisen+manga+volume&i=stripbooks&tag=mangapulse-20",
+    badge: "Official Paperback Volumes",
+  },
+
+  // ── 8. Vinland Saga ──
+  "vinland-saga": {
+    amazonUrl:
+      "https://www.amazon.com/s?k=Vinland+Saga+Deluxe+Edition&i=stripbooks&tag=mangapulse-20",
+    badge: "Deluxe 2-in-1 Hardcovers",
+  },
+  "30642": {
+    amazonUrl:
+      "https://www.amazon.com/s?k=Vinland+Saga+Deluxe+Edition&i=stripbooks&tag=mangapulse-20",
+    badge: "Deluxe 2-in-1 Hardcovers",
+  },
+
+  // ── 9. Tokyo Ghoul ──
+  "tokyo-ghoul": {
+    amazonUrl:
+      "https://www.amazon.com/s?k=Tokyo+Ghoul+manga+box+set&i=stripbooks&tag=mangapulse-20",
+    badge: "Complete Manga Box Set",
+  },
+  "63327": {
+    amazonUrl:
+      "https://www.amazon.com/s?k=Tokyo+Ghoul+manga+box+set&i=stripbooks&tag=mangapulse-20",
+    badge: "Complete Manga Box Set",
+  },
 };
 
 /**

@@ -95,8 +95,8 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
               "Free with a library card"
             ],
             [
-              "To own the books",
-              "[BookWalker](https://global.bookwalker.jp) or your local bookstore",
+              "To own physical or digital books",
+              "[Amazon Books & Kindle](https://www.amazon.com/s?k=manga+box+set&i=stripbooks&tag=mangapulse-20)",
               "Per volume"
             ]
           ]
@@ -426,9 +426,9 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
               "[Libby](https://libbyapp.com) · [Hoopla](https://www.hoopladigital.com)"
             ],
             [
-              "Print and digital volumes",
-              "Owning the physical or digital volumes",
-              "[Viz store](https://www.viz.com/chainsaw-man)"
+              "Print & Box Sets",
+              "Owning physical volumes or box sets",
+              "[Amazon (Chainsaw Man Box Set)](https://www.amazon.com/s?k=Chainsaw+Man+manga+box+set&i=stripbooks&tag=mangapulse-20)"
             ]
           ]
         }
@@ -560,8 +560,8 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
               "Keys, daily free passes and ads"
             ],
             [
-              "Print editions",
-              "[Yen Press](https://yenpress.com) and other publishers",
+              "Print editions & physical books",
+              "[Amazon (Solo Leveling & Manhwa)](https://www.amazon.com/s?k=Solo+Leveling+manhwa+paperback&i=stripbooks&tag=mangapulse-20)",
               "Per volume"
             ]
           ]
@@ -633,7 +633,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
           "rows": [
             [
               "Solo Leveling",
-              "Tappytoon (Tapas until it closes). Print from Yen Press."
+              "Tappytoon (Tapas until it closes). Print on [Amazon](https://www.amazon.com/s?k=Solo+Leveling+manhwa+paperback&i=stripbooks&tag=mangapulse-20)."
             ],
             [
               "Tower of God",
@@ -665,14 +665,14 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
           "• **Spend your Ink**: Ink cannot be refunded, and no new Ink could be purchased after October 1, 2026.",
           "• **Don't expect a library transfer**: Unlocked purchases cannot transfer to Kakao Page, Kakao Webtoon, or other corporate apps.",
           "• **Check where your series is migrating**: Look for licenses shifting to WEBTOON, Tappytoon, or Manta.",
-          "• **Consider print editions**: Physical graphic novels or licensed e-books from Yen Press / Ize Press are the only guaranteed way to keep a permanent archive."
+          "• **Consider print editions**: Physical graphic novels on [Amazon](https://www.amazon.com/s?k=Solo+Leveling+manhwa+paperback&i=stripbooks&tag=mangapulse-20) are the only guaranteed way to keep a permanent archive."
         ]
       },
       {
         "heading": "Frequently Asked Questions",
         "body": [
           "**What's the best free place to read manhwa legally?** WEBTOON, which has the largest free catalog. Add Comikey or the wait-until-free options on other platforms.",
-          "**Is Solo Leveling on WEBTOON?** No. Solo Leveling is licensed on Tappytoon (and Tapas until it closes). Physical editions are published by Yen Press.",
+          "**Is Solo Leveling on WEBTOON?** No. Solo Leveling is licensed on Tappytoon (and Tapas until it closes). Physical editions are available on [Amazon](https://www.amazon.com/s?k=Solo+Leveling+manhwa+paperback&i=stripbooks&tag=mangapulse-20).",
           "**Which is the cheapest way to binge?** Manta's subscription (from ~$4.99/mo), if the series you want is included in its unlimited catalog.",
           "**Can I keep what I bought on Tapas?** No. Access ends permanently on March 31, 2027, with no transfers or refunds provided.",
           "**Is Lezhin free?** Partly. It has timed free unlocks on select titles, but newer and mature chapters require coins.",
@@ -818,7 +818,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "Where to Read Dandadan Legally",
         "body": [
-          "MANGA Plus shows the three latest chapters for free. Older back-catalog chapters require a MANGA Plus MAX subscription, a Viz Shonen Jump subscription ($2.99/mo), or the printed graphic novel volumes."
+          "MANGA Plus shows the three latest chapters for free. Older back-catalog chapters require a MANGA Plus MAX subscription, a Viz Shonen Jump subscription ($2.99/mo), or the printed graphic novel volumes on [Amazon](https://www.amazon.com/s?k=Dandadan+manga+volume+1&i=stripbooks&tag=mangapulse-20)."
         ],
         "table": {
           "headers": [
@@ -838,9 +838,9 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
               "[viz.com/shonen-jump](https://www.viz.com/shonen-jump)"
             ],
             [
-              "Print and digital volumes",
+              "Print & Paperback Volumes",
               "Owning the physical books",
-              "[Viz Media](https://www.viz.com)"
+              "[Amazon (Dandadan Manga)](https://www.amazon.com/s?k=Dandadan+manga+volume+1&i=stripbooks&tag=mangapulse-20)"
             ],
             [
               "Anime (Seasons 1–2)",
@@ -971,7 +971,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
         "body": [
           "• **Start with free official options**: [MANGA Plus](https://mangaplus.shueisha.co.jp) and the free chapters on [Viz](https://www.viz.com/shonen-jump) cost nothing and count toward official readership metrics.",
           "• **Subscribe where your series lives**: See our [simulpub guide](/guides/official-manga-simulpub-guide-2026).",
-          "• **Buy physical volumes for series you love**: Graphic novels from [Viz](https://www.viz.com), [Yen Press](https://yenpress.com), [Kodansha](https://kodansha.us) or [Seven Seas](https://sevenseasentertainment.com) keep a series commercially viable.",
+          "• **Buy physical volumes for series you love**: Graphic novels and box sets on [Amazon Books](https://www.amazon.com/s?k=manga+box+set&i=stripbooks&tag=mangapulse-20) keep a series commercially viable.",
           "• **Borrow through library apps**: [Libby](https://libbyapp.com) and [Hoopla](https://www.hoopladigital.com) allow you to read complete graphic novels at no cost with a library card.",
           "**Frequently Asked Questions**:",
           "**Does buying an English volume pay the mangaka directly?** Revenue goes to the publisher under the license; creator royalties depend on contract terms.",
@@ -1183,8 +1183,8 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
         "heading": "Where to Read Berserk Officially & FAQ",
         "body": [
           "Berserk is not hosted on MANGA Plus or Viz's simulpub apps. It is published in English by Dark Horse Comics across standard paperbacks and oversized faux-leather Deluxe Editions collecting three volumes each.",
-          "• **Dark Horse Volumes & Deluxe Editions**: Print collectors' definitive format ([darkhorse.com](https://www.darkhorse.com)).",
-          "• **Digital Volumes**: [BookWalker](https://global.bookwalker.jp) and Kindle.",
+          "• **Dark Horse Volumes & Deluxe Editions**: Print collectors' definitive format on [Amazon (Berserk Deluxe)](https://www.amazon.com/s?k=Berserk+Deluxe+Edition+manga&i=stripbooks&tag=mangapulse-20).",
+          "• **Digital Volumes**: [Amazon Kindle](https://www.amazon.com/s?k=Berserk+manga+kindle&i=digital-text&tag=mangapulse-20) and BookWalker.",
           "• **Public Library Borrowing**: Free digital volumes via [Libby](https://libbyapp.com) and [Hoopla](https://www.hoopladigital.com).",
           "**Can I skip the Black Swordsman arc?** No. It introduces the psychological tone, the Brand of Sacrifice, and Guts's relentless mission.",
           "**Do I need to watch the anime first?** No. The manga is the definitive experience; adaptations cover only a fraction of the overarching narrative.",
@@ -1254,7 +1254,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
             [
               "English print",
               "Yen Press",
-              "Yen Press / Ize Press"
+              "[Amazon Books](https://www.amazon.com/s?k=Solo+Leveling+manhwa+paperback&i=stripbooks&tag=mangapulse-20)"
             ]
           ]
         }
@@ -1304,7 +1304,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
             [
               "Manhwa (English print)",
               "Releasing",
-              "Volume 1 released July 2026, Volume 2 October 2026 by Yen Press"
+              "Volume 1 & 2 on [Amazon](https://www.amazon.com/s?k=Solo+Leveling+Ragnarok+manhwa&i=stripbooks&tag=mangapulse-20)"
             ]
           ]
         }
@@ -1325,9 +1325,9 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
         "heading": "Where to Read Officially & FAQ",
         "body": [
           "⚠️ **Tapas Closure Notice**: Tapas will terminate service on March 31, 2027. Unlocked content will not transfer. Check our [Korean manhwa platform guide](/guides/where-to-legally-read-korean-manhwa-guide) for details.",
-          "• **Solo Leveling Manhwa**: [Tappytoon](https://www.tappytoon.com) (digital) and [Yen Press](https://yenpress.com) (print graphic novels).",
-          "• **Solo Leveling Novel**: [Webnovel](https://www.webnovel.com) and Yen Press physical hardcovers.",
-          "• **Ragnarok Manhwa**: Tappytoon (digital) and Ize Press (print).",
+          "• **Solo Leveling Manhwa**: [Tappytoon](https://www.tappytoon.com) (digital) and [Amazon Books](https://www.amazon.com/s?k=Solo+Leveling+manhwa+paperback&i=stripbooks&tag=mangapulse-20) (print graphic novels).",
+          "• **Solo Leveling Novel**: [Webnovel](https://www.webnovel.com) and hardcovers on [Amazon](https://www.amazon.com/s?k=Solo+Leveling+hardcover&i=stripbooks&tag=mangapulse-20).",
+          "• **Ragnarok Manhwa & Novel**: Tappytoon and physical editions on [Amazon](https://www.amazon.com/s?k=Solo+Leveling+Ragnarok+manhwa&i=stripbooks&tag=mangapulse-20).",
           "**Do I need to read the side stories before Ragnarok?** Yes. Chapters 180–200 are canon and set up the foundation for Suho's journey.",
           "**Is Solo Leveling finished?** Yes. The story is complete across 200 chapters.",
           "**Is the Ragnarok manhwa cancelled?** No, it is on a temporary production hiatus.",
@@ -1500,7 +1500,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "4. Where to Read Legally",
         "body": [
-          "The official English webtoon is serialized weekly on LINE Webtoon. The complete original webnovel is officially localized on Webnovel. Ize Press (Yen Press) publishes collector full-color physical webtoon volumes in English with special art inserts."
+          "The official English webtoon is serialized weekly on LINE Webtoon. The complete original webnovel is officially localized on Webnovel. Ize Press publishes collector full-color physical webtoon volumes in English, available on [Amazon](https://www.amazon.com/s?k=Omniscient+Reader+Viewpoint+novel+manhwa&i=stripbooks&tag=mangapulse-20)."
         ]
       }
     ]
@@ -1579,7 +1579,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "4. Official English Releases & Kodansha Licensing",
         "body": [
-          "In English, Kodansha USA publishes Vinland Saga in premium 2-in-1 hardcover editions as well as digital volume releases on BookWalker, Kindle, and Comixology. Active monthly chapters release via Kodansha's digital K Manga service."
+          "In English, Kodansha USA publishes Vinland Saga in premium 2-in-1 hardcover editions as well as digital volume releases on [Amazon (Vinland Saga Deluxe)](https://www.amazon.com/s?k=Vinland+Saga+Deluxe+Edition&i=stripbooks&tag=mangapulse-20), Kindle, and BookWalker. Active monthly chapters release via Kodansha's digital K Manga service."
         ]
       }
     ]
@@ -1652,7 +1652,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "4. Where to Read Legally",
         "body": [
-          "Official English translations are published weekly on LINE Webtoon, with official graphic novels localized by Ize Press (Yen Press)."
+          "Official English translations are published weekly on LINE Webtoon, with official graphic novels localized on [Amazon](https://www.amazon.com/s?k=Tower+of+God+graphic+novel&i=stripbooks&tag=mangapulse-20)."
         ]
       }
     ]
@@ -1737,7 +1737,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "4. Official English Releases & Weekly Shonen Jump Archiving",
         "body": [
-          "Hunter x Hunter is published in Weekly Shonen Jump. Whenever Togashi delivers new chapter batches, they release simultaneously on MANGA Plus and Viz Media. Physical collected volumes (Volume 37 and 38) are officially distributed worldwide by Viz Media."
+          "Hunter x Hunter is published in Weekly Shonen Jump. Whenever Togashi delivers new chapter batches, they release simultaneously on MANGA Plus and Viz Media. Physical collected volumes (Volume 37 and 38) are officially distributed worldwide on [Amazon](https://www.amazon.com/s?k=Hunter+x+Hunter+manga+volume&i=stripbooks&tag=mangapulse-20)."
         ]
       }
     ]
@@ -1827,7 +1827,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "4. Official Digital Simulpub & Kodansha Access",
         "body": [
-          "Blue Lock serializes in Kodansha's Weekly Shonen Magazine. Official English chapters drop weekly on Kodansha's K Manga app, while physical collected volumes are published by Kodansha USA."
+          "Blue Lock serializes in Kodansha's Weekly Shonen Magazine. Official English chapters drop weekly on Kodansha's K Manga app, while physical collected volumes are available on [Amazon](https://www.amazon.com/s?k=Blue+Lock+manga+volume&i=stripbooks&tag=mangapulse-20)."
         ]
       }
     ]
@@ -1906,7 +1906,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "4. Official English Releases on Viz Media",
         "body": [
-          "Both complete series are licensed and published in official English translation by Viz Media. Deluxe 14-volume and 16-volume box sets are available at major retailers, and all digital chapters are accessible through the Viz Manga subscription library."
+          "Both complete series are licensed and published in official English translation by Viz Media. Deluxe 14-volume and 16-volume box sets are available on [Amazon (Tokyo Ghoul Box Sets)](https://www.amazon.com/s?k=Tokyo+Ghoul+manga+box+set&i=stripbooks&tag=mangapulse-20), and all digital chapters are accessible through the Viz Manga subscription library."
         ]
       }
     ]
