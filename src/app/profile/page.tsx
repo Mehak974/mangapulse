@@ -48,7 +48,7 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import { UserLibraryEntry, ActivityItem } from "@/types/manga";
 import SupporterAvatar from "@/components/SupporterAvatar";
-import { computeReadingStatus, computeContentType, computeTopGenres } from "@/lib/profileStats";
+import { computeReadingStatus, computeContentType, computeTopGenres, getGenresForManga } from "@/lib/profileStats";
 import StaffBadge from "@/components/StaffBadge";
 import ActivityHeatmap from "@/components/ActivityHeatmap";
 import PerkLockModal, { SupporterTierLevel } from "@/components/PerkLockModal";
@@ -181,6 +181,7 @@ export default function ProfilePage() {
   // Library Tab Filter State
   const [librarySearch, setLibrarySearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [genreFilter, setGenreFilter] = useState("all");
   const [sortOrder, setSortOrder] = useState<"last_read" | "title" | "rating" | "progress">("last_read");
 
   // Localhost test tier state
@@ -346,6 +347,18 @@ export default function ProfilePage() {
     return library.filter((m) => (m.rating || 0) >= 8).slice(0, 4);
   }, [library, favoriteIds]);
 
+  // Available genres derived from user's library items
+  const availableGenres = useMemo(() => {
+    const set = new Set<string>();
+    library.forEach((item) => {
+      const genres = getGenresForManga(item);
+      genres.forEach((g) => {
+        if (g && typeof g === "string") set.add(g.trim());
+      });
+    });
+    return Array.from(set).sort();
+  }, [library]);
+
   // Filtered library
   const filteredLibrary = useMemo(() => {
     return library
@@ -354,7 +367,10 @@ export default function ProfilePage() {
           !librarySearch.trim() ||
           m.manga_title.toLowerCase().includes(librarySearch.toLowerCase());
         const matchStatus = statusFilter === "all" || m.status === statusFilter;
-        return matchSearch && matchStatus;
+        const matchGenre =
+          genreFilter === "all" ||
+          getGenresForManga(m).some((g) => g.toLowerCase() === genreFilter.toLowerCase());
+        return matchSearch && matchStatus && matchGenre;
       })
       .sort((a, b) => {
         if (sortOrder === "title") return a.manga_title.localeCompare(b.manga_title);
@@ -362,7 +378,7 @@ export default function ProfilePage() {
         if (sortOrder === "progress") return (b.progress_chapter || 0) - (a.progress_chapter || 0);
         return new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime();
       });
-  }, [library, librarySearch, statusFilter, sortOrder]);
+  }, [library, librarySearch, statusFilter, genreFilter, sortOrder]);
 
   // Functional Badges
   const badges = useMemo(() => {
@@ -1463,8 +1479,21 @@ export default function ProfilePage() {
                       <BookOpen className="w-10 h-10 text-[#5e6b82] mx-auto mb-2" />
                       <div className="text-sm font-bold text-white">No Manga Match Filters</div>
                       <p className="text-xs text-[#94a1b5] mt-1">
-                        Try clearing your search query or switching your status filter.
+                        Try clearing your search query or switching your status or genre filter.
                       </p>
+                      {(genreFilter !== "all" || statusFilter !== "all" || librarySearch.trim()) && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setGenreFilter("all");
+                            setStatusFilter("all");
+                            setLibrarySearch("");
+                          }}
+                          className="mt-3 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors cursor-pointer"
+                        >
+                          Clear Filters
+                        </button>
+                      )}
                     </div>
                   )}
                 </div>
@@ -1496,7 +1525,7 @@ export default function ProfilePage() {
                       <select
                         value={statusFilter}
                         onChange={(e) => setStatusFilter(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-white outline-none focus:border-blue-500"
+                        className="w-full px-3 py-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-white outline-none focus:border-blue-500 cursor-pointer"
                       >
                         <option value="all">All Statuses ({library.length})</option>
                         <option value="reading">Currently Reading ({readingCount})</option>
@@ -1507,11 +1536,32 @@ export default function ProfilePage() {
                     </div>
 
                     <div>
+                      <label className="block text-[#94a1b5] font-semibold mb-1">Genre</label>
+                      <select
+                        value={genreFilter}
+                        onChange={(e) => setGenreFilter(e.target.value)}
+                        className="w-full px-3 py-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-white outline-none focus:border-blue-500 cursor-pointer"
+                      >
+                        <option value="all">All Genres ({availableGenres.length})</option>
+                        {availableGenres.map((g) => {
+                          const count = library.filter((m) =>
+                            getGenresForManga(m).some((itemGenre) => itemGenre.toLowerCase() === g.toLowerCase())
+                          ).length;
+                          return (
+                            <option key={g} value={g}>
+                              {g} ({count})
+                            </option>
+                          );
+                        })}
+                      </select>
+                    </div>
+
+                    <div>
                       <label className="block text-[#94a1b5] font-semibold mb-1">Sort By</label>
                       <select
                         value={sortOrder}
                         onChange={(e: any) => setSortOrder(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-white outline-none focus:border-blue-500"
+                        className="w-full px-3 py-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-white outline-none focus:border-blue-500 cursor-pointer"
                       >
                         <option value="last_read">Last Updated</option>
                         <option value="title">Title (A-Z)</option>
@@ -1519,6 +1569,20 @@ export default function ProfilePage() {
                         <option value="progress">Most Chapters Read</option>
                       </select>
                     </div>
+
+                    {(genreFilter !== "all" || statusFilter !== "all" || librarySearch.trim()) && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setGenreFilter("all");
+                          setStatusFilter("all");
+                          setLibrarySearch("");
+                        }}
+                        className="w-full py-1.5 rounded-lg bg-[#1a1f2a] hover:bg-[#252f40] text-blue-400 hover:text-blue-300 border border-[#2a3344] text-xs font-semibold transition-colors cursor-pointer"
+                      >
+                        Reset All Filters
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>
@@ -2044,13 +2108,25 @@ export default function ProfilePage() {
                   <select
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
-                    className="px-2.5 py-1 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-white outline-none focus:border-blue-500"
+                    className="px-2.5 py-1 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-white outline-none focus:border-blue-500 cursor-pointer"
                   >
-                    <option value="all">All</option>
+                    <option value="all">All Statuses</option>
                     <option value="reading">Reading</option>
                     <option value="completed">Completed</option>
                     <option value="plan_to_read">Plan to Read</option>
                   </select>
+                  {availableGenres.length > 0 && (
+                    <select
+                      value={genreFilter}
+                      onChange={(e) => setGenreFilter(e.target.value)}
+                      className="px-2.5 py-1 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-white outline-none focus:border-blue-500 cursor-pointer"
+                    >
+                      <option value="all">All Genres</option>
+                      {availableGenres.map((g) => (
+                        <option key={g} value={g}>{g}</option>
+                      ))}
+                    </select>
+                  )}
                 </div>
               </div>
 
