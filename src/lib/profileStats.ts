@@ -108,8 +108,11 @@ export function getGenresForManga(item: UserLibraryEntry): string[] {
   if (/love|girlfriend|boyfriend|heart|marriage|crush|kiss|confession|romance/i.test(cleanTitle)) {
     return ["Romance", "Comedy", "Drama"];
   }
-  if (/dungeon|reincarnat|leveling|sword|magic|witch|mage|isekai|hero|villain/i.test(cleanTitle)) {
+  if (/dungeon|reincarnat|leveling|sword|magic|witch|mage|isekai|hero|villain|apocalypse|necromancer|beast|demon|emperor|knight/i.test(cleanTitle)) {
     return ["Fantasy", "Action", "Adventure"];
+  }
+  if (/cultivat|martial|heaven|disciple|dao|sect|peerless/i.test(cleanTitle)) {
+    return ["Action", "Martial Arts", "Fantasy"];
   }
   if (/game|detective|murder|death|dead|psychic|ghost|ghoul|curse/i.test(cleanTitle)) {
     return ["Mystery", "Supernatural", "Psychological"];

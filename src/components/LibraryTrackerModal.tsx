@@ -130,9 +130,12 @@ export default function LibraryTrackerModal({ manga, onClose }: ModalProps) {
         <div className="flex items-center gap-3 my-4 p-2.5 bg-[#0c0e12] rounded-lg border border-[#1e2430]">
           <div className="w-10 h-14 relative rounded overflow-hidden bg-black flex-shrink-0">
             <img
-              src={manga.coverImage.large || manga.coverImage.medium || ""}
+              src={manga.coverImage.large || manga.coverImage.medium || "/placeholder-cover.png"}
               alt={manga.displayTitle}
               className="w-full h-full object-cover"
+              onError={(e) => {
+                (e.target as HTMLImageElement).src = "/placeholder-cover.png";
+              }}
             />
           </div>
           <div className="overflow-hidden">

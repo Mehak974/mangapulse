@@ -84,7 +84,14 @@ export default function CollectionPickerModal() {
         <div className="flex items-center gap-3 my-3 p-2.5 bg-[#0c0e12] rounded-lg border border-[#1e2430]">
           <div className="w-9 h-12 relative rounded bg-black overflow-hidden flex-shrink-0">
             {coverUrl ? (
-              <img src={coverUrl} alt={manga.displayTitle} className="w-full h-full object-cover" />
+              <img
+                src={coverUrl}
+                alt={manga.displayTitle}
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = "/placeholder-cover.png";
+                }}
+              />
             ) : (
               <div className="w-full h-full bg-[#1a1f2a] flex items-center justify-center text-[10px] text-[#5e6b82]">
                 Cover

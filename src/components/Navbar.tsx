@@ -259,9 +259,12 @@ export default function Navbar() {
                       >
                         <div className="w-11 h-16 rounded-md bg-[#0c0e12] overflow-hidden flex-shrink-0 border border-[#2a3344]">
                           <img
-                            src={item.coverImage.medium || item.coverImage.large || ""}
+                            src={item.coverImage.medium || item.coverImage.large || "/placeholder-cover.png"}
                             alt={item.displayTitle}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                            onError={(e) => {
+                              (e.target as HTMLImageElement).src = "/placeholder-cover.png";
+                            }}
                           />
                         </div>
                         <div className="flex-1 min-w-0 space-y-1">
@@ -576,9 +579,12 @@ export default function Navbar() {
                       >
                         <div className="w-10 h-14 rounded bg-[#0c0e12] overflow-hidden flex-shrink-0 border border-[#2a3344]">
                           <img
-                            src={item.coverImage.medium || item.coverImage.large || ""}
+                            src={item.coverImage.medium || item.coverImage.large || "/placeholder-cover.png"}
                             alt={item.displayTitle}
                             className="w-full h-full object-cover"
+                            onError={(e) => {
+                              (e.target as HTMLImageElement).src = "/placeholder-cover.png";
+                            }}
                           />
                         </div>
                         <div className="flex-1 min-w-0">

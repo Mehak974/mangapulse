@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MangaItem } from "@/types/manga";
@@ -23,6 +23,12 @@ export default function MangaCard({ manga, showCountdown = true }: MangaCardProp
     manga.coverImage.medium ||
     "/placeholder-cover.png";
 
+  const [imgSrc, setImgSrc] = useState(coverUrl);
+
+  useEffect(() => {
+    setImgSrc(coverUrl);
+  }, [coverUrl]);
+
   const ratingFormatted = manga.averageScore
     ? (manga.averageScore / 20).toFixed(1)
     : null;
@@ -43,11 +49,16 @@ export default function MangaCard({ manga, showCountdown = true }: MangaCardProp
         <div className="relative aspect-[3/4.3] w-full overflow-hidden bg-[#0c0e12]">
           <Link href={`/manga/${manga.slug}`} className="block w-full h-full">
             <Image
-              src={coverUrl}
+              src={imgSrc}
               alt={manga.displayTitle}
               fill
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
               className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+              onError={() => {
+                if (imgSrc !== "/placeholder-cover.png") {
+                  setImgSrc("/placeholder-cover.png");
+                }
+              }}
             />
           </Link>
 

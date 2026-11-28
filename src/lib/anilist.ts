@@ -76,10 +76,10 @@ export function formatMangaItem(media: any): MangaItem {
   const status = isFinishedMedia
     ? "FINISHED"
     : verified.isHiatus
-    ? "HIATUS"
-    : isVerifiedOngoing
-    ? "RELEASING"
-    : media.status || "RELEASING";
+      ? "HIATUS"
+      : isVerifiedOngoing
+        ? "RELEASING"
+        : media.status || "RELEASING";
 
   const nextAiringChapter = status === "FINISHED" ? null : calculateMangaReleaseSchedule(media);
 
@@ -92,10 +92,10 @@ export function formatMangaItem(media: any): MangaItem {
   // Clean description of HTML tags and raw markdown artifacts (e.g. "Notes: - Nominated...")
   const cleanDescription = media.description
     ? media.description
-        .replace(/<[^>]*>/g, "")
-        .replace(/Notes:\s*-\s*/gi, "")
-        .replace(/\n\s*-\s*/g, "\n• ")
-        .trim()
+      .replace(/<[^>]*>/g, "")
+      .replace(/Notes:\s*-\s*/gi, "")
+      .replace(/\n\s*-\s*/g, "\n• ")
+      .trim()
     : "";
 
   const item: MangaItem = {
@@ -440,9 +440,9 @@ function synthesizeMangaFromVerified(
 ): MangaItem {
   const displayTitle = verified.titleMatch?.[0]
     ? verified.titleMatch[0]
-        .split(" ")
-        .map((w: string) => w.charAt(0).toUpperCase() + w.slice(1))
-        .join(" ")
+      .split(" ")
+      .map((w: string) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ")
     : "Verified Series";
   const finalId = verified.id || requestedId || 100000;
   const slug = requestedSlug || `${slugify(displayTitle)}-${finalId}`;
@@ -460,9 +460,9 @@ function synthesizeMangaFromVerified(
     title: { english: displayTitle, romaji: displayTitle },
     displayTitle,
     coverImage: {
-      extraLarge: verified.customCover || `https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx${finalId}.jpg`,
-      large: verified.customCover || `https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx${finalId}.jpg`,
-      medium: verified.customCover || `https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx${finalId}.jpg`,
+      extraLarge: verified.customCover || "/placeholder-cover.png",
+      large: verified.customCover || "/placeholder-cover.png",
+      medium: verified.customCover || "/placeholder-cover.png",
     },
     bannerImage: null,
     description: verified.customDescription || `Official serialization in ${verified.magazine}. Published legally by ${verified.publisher}. Track verified chapter release countdowns and official simulpub reading links on MangaPulse.`,
@@ -628,8 +628,8 @@ export function getFallbackMangaList(): MangaItem[] {
       id: 30013,
       title: { english: "One Piece", romaji: "One Piece" },
       coverImage: {
-        extraLarge: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx30013-ul4bxJukznrh.png",
-        large: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30013-ul4bxJukznrh.png",
+        extraLarge: "/images/guides/30013-hbbRZqC5MjYh.jpg",
+        large: "/images/guides/30013-hbbRZqC5MjYh.jpg",
         color: "#f15a24",
       },
       description: "Gol D. Roger was known as the 'Pirate King', the strongest and most infamous being to have sailed the Grand Line. Monkey D. Luffy sets out to find Roger's treasure and become the next Pirate King.",
@@ -643,8 +643,8 @@ export function getFallbackMangaList(): MangaItem[] {
       id: 105778,
       title: { english: "Chainsaw Man", romaji: "Chainsaw Man" },
       coverImage: {
-        extraLarge: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx105778-4D4S8M6o9i4z.jpg",
-        large: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx105778-4D4S8M6o9i4z.jpg",
+        extraLarge: "/images/guides/105778-ppHaMwown6c9.jpg",
+        large: "/images/guides/105778-ppHaMwown6c9.jpg",
         color: "#e84118",
       },
       description: "Denji has a simple dream—to live a happy and peaceful life. But the devil-hunting teen's debt catches up to him until he merges with his devil pet Pochita to become Chainsaw Man.",
@@ -658,8 +658,8 @@ export function getFallbackMangaList(): MangaItem[] {
       id: 105398,
       title: { english: "Solo Leveling", romaji: "Na Honjaman Level Up" },
       coverImage: {
-        extraLarge: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx105398-b673OcFD2bNu.png",
-        large: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx105398-b673OcFD2bNu.png",
+        extraLarge: "/images/guides/105398-4UrEhdqZukrg.jpg",
+        large: "/images/guides/105398-4UrEhdqZukrg.jpg",
         color: "#3498db",
       },
       description: "10 years ago, after 'the Gate' that connected the real world with the monster world opened, some ordinary people received the power to hunt monsters. Sung Jin-woo discovers a secret quest only he can see.",
@@ -673,8 +673,8 @@ export function getFallbackMangaList(): MangaItem[] {
       id: 101517,
       title: { english: "Jujutsu Kaisen", romaji: "Jujutsu Kaisen" },
       coverImage: {
-        extraLarge: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx101517-7eFmKjVvBvvd.jpg",
-        large: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx101517-7eFmKjVvBvvd.jpg",
+        extraLarge: "/images/guides/101517-FrJtb3Th3HtF.jpg",
+        large: "/images/guides/101517-FrJtb3Th3HtF.jpg",
         color: "#2c3e50",
       },
       description: "Yuji Itadori is a boy with tremendous physical strength, though he lives an ordinary high school life. To save a friend, he swallows the finger of Ryomen Sukuna and enters the world of curses.",
@@ -688,8 +688,8 @@ export function getFallbackMangaList(): MangaItem[] {
       id: 125828,
       title: { english: "Sakamoto Days", romaji: "Sakamoto Days" },
       coverImage: {
-        extraLarge: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx125828-2E5M1yB7j2GZ.jpg",
-        large: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx125828-2E5M1yB7j2GZ.jpg",
+        extraLarge: "/images/guides/125828-wnmpFCNg0WkK.jpg",
+        large: "/images/guides/125828-wnmpFCNg0WkK.jpg",
         color: "#f39c12",
       },
       description: "Taro Sakamoto was the ultimate assassin, feared by villains and admired by hitmen. But one day, he fell in love, retired, got married, had a child, and got fat! Now he runs a neighborhood store.",
@@ -703,8 +703,8 @@ export function getFallbackMangaList(): MangaItem[] {
       id: 132029,
       title: { english: "Dandadan", romaji: "Dandadan" },
       coverImage: {
-        extraLarge: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx132029-z3y5rA6C7wE1.jpg",
-        large: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx132029-z3y5rA6C7wE1.jpg",
+        extraLarge: "/images/guides/132029-V1x9JAh3G8QK.jpg",
+        large: "/images/guides/132029-V1x9JAh3G8QK.jpg",
         color: "#9b59b6",
       },
       description: "Momo Ayase strikes up an unusual friendship with the school's UFO fanatic, whom she nicknames 'Okarun' because he has a name that is not to be said aloud. Ghosts meet aliens!",
@@ -718,8 +718,8 @@ export function getFallbackMangaList(): MangaItem[] {
       id: 169355,
       title: { english: "Kagurabachi", romaji: "Kagurabachi" },
       coverImage: {
-        extraLarge: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx169355-p61wM3u4W3jZ.jpg",
-        large: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx169355-p61wM3u4W3jZ.jpg",
+        extraLarge: "/images/custom/169355.jpg",
+        large: "/images/custom/169355.jpg",
         color: "#c0392b",
       },
       description: "Young Chihiro spends his days training under his renowned swordsmith father. One day he hopes to become a great sword maker himself. The goofy father and serious son thought these days would go on forever.",
@@ -733,8 +733,8 @@ export function getFallbackMangaList(): MangaItem[] {
       id: 128896,
       title: { english: "Witch Watch", romaji: "Witch Watch" },
       coverImage: {
-        extraLarge: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx128896-jR4QxN3q2M7s.jpg",
-        large: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx128896-jR4QxN3q2M7s.jpg",
+        extraLarge: "/images/custom/128896.jpg",
+        large: "/images/custom/128896.jpg",
         color: "#8e44ad",
       },
       description: "Morihito, a boy with the strength of an ogre, is about to start living with his childhood friend Nico, who is training to be a witch. Nico's magic leads to all sorts of unpredictable troubles!",
@@ -748,8 +748,8 @@ export function getFallbackMangaList(): MangaItem[] {
       id: 87395,
       title: { english: "Grand Blue Dreaming", romaji: "Grand Blue" },
       coverImage: {
-        extraLarge: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx87395-5G2vB5o4R7sE.jpg",
-        large: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx87395-5G2vB5o4R7sE.jpg",
+        extraLarge: "/images/custom/87395.jpg",
+        large: "/images/custom/87395.jpg",
         color: "#2980b9",
       },
       description: "A new life begins for Iori Kitahara as he begins his college career near the ocean in Izu city. A fresh ocean breeze and diving fun await, mixed with hilarious college party antics.",
@@ -763,8 +763,8 @@ export function getFallbackMangaList(): MangaItem[] {
       id: 126693,
       title: { english: "Choujin X", romaji: "Choujin X" },
       coverImage: {
-        extraLarge: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx126693-wX7yU5t4V3rQ.jpg",
-        large: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx126693-wX7yU5t4V3rQ.jpg",
+        extraLarge: "/images/custom/126693.jpg",
+        large: "/images/custom/126693.jpg",
         color: "#34495e",
       },
       description: "Two high school friends get tangled with superhuman beings called Choujin in Yamato Prefecture. To survive, they must make an unimaginable choice.",
@@ -778,8 +778,8 @@ export function getFallbackMangaList(): MangaItem[] {
       id: 117195,
       title: { english: "[Oshi no Ko]", romaji: "[Oshi no Ko]" },
       coverImage: {
-        extraLarge: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx117195-2E5M1yB7j2GZ.jpg",
-        large: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx117195-2E5M1yB7j2GZ.jpg",
+        extraLarge: "/images/custom/117195.jpg",
+        large: "/images/custom/117195.jpg",
         color: "#e84393",
       },
       description: "In the entertainment world, lies are weapons. Gorou is an ob-gyn who happens to be a fan of the idol Ai Hoshino. When Ai appears at his hospital, a shocking twist of fate changes everything.",
@@ -793,8 +793,8 @@ export function getFallbackMangaList(): MangaItem[] {
       id: 108556,
       title: { english: "Spy x Family", romaji: "SPY×FAMILY" },
       coverImage: {
-        extraLarge: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx108556-9dfjN2LzYg0T.jpg",
-        large: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx108556-9dfjN2LzYg0T.jpg",
+        extraLarge: "/images/guides/108556-iCiPfU0GU4OM.jpg",
+        large: "/images/guides/108556-iCiPfU0GU4OM.jpg",
         color: "#e67e22",
       },
       description: "Master spy Twilight must disguise himself as a family man in order to infiltrate an elite private school. Unbeknownst to him, his wife is an assassin and his daughter is a telepath!",
@@ -809,8 +809,8 @@ export function getFallbackMangaList(): MangaItem[] {
       id: 106130,
       title: { english: "Blue Lock", romaji: "Blue Lock" },
       coverImage: {
-        extraLarge: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx106130-Vn0c6JdfCq2N.jpg",
-        large: "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx106130-Vn0c6JdfCq2N.jpg",
+        extraLarge: "/images/guides/106130-4UbnMTU80zur.jpg",
+        large: "/images/guides/106130-4UbnMTU80zur.jpg",
         color: "#2980b9",
       },
       description: "After a disastrous defeat at the 2018 World Cup, Japan's team struggles to regroup. The Union creates an unorthodox training facility called Blue Lock to create the world's greatest striker.",
