@@ -481,6 +481,41 @@ function synthesizeMangaFromVerified(
   return item;
 }
 
+// Smart recommendation generator for non-AniList or unindexed series
+async function getSmartRecommendations(manga: MangaItem): Promise<MangaItem[]> {
+  const genres = manga.genres || [];
+  const primaryGenre = genres[0] || "Action";
+
+  // 1. Try to fetch live genre-matched recommendations from AniList
+  try {
+    const genreData = await fetchAnilistGraphQL<any>(POPULAR_MANGA_QUERY, {
+      genre: primaryGenre,
+      perPage: 12,
+    });
+    if (genreData?.Page?.media && Array.isArray(genreData.Page.media)) {
+      const filtered = genreData.Page.media
+        .filter((m: any) => m.id !== manga.id)
+        .map(formatMangaItem)
+        .slice(0, 8);
+      if (filtered.length >= 4) {
+        return filtered;
+      }
+    }
+  } catch {
+    // Silently proceed to local catalog fallback
+  }
+
+  // 2. Fallback: match by overlapping genres from local catalog
+  return getFallbackMangaList()
+    .filter((m) => m.id !== manga.id)
+    .sort((a, b) => {
+      const aOverlap = a.genres.filter((g) => genres.includes(g)).length;
+      const bOverlap = b.genres.filter((g) => genres.includes(g)).length;
+      return bOverlap - aOverlap;
+    })
+    .slice(0, 8);
+}
+
 // Fetch single manga details by slug or ID
 export async function fetchMangaDetails(slugOrId: string | number): Promise<{
   manga: MangaItem | null;
@@ -515,9 +550,10 @@ export async function fetchMangaDetails(slugOrId: string | number): Promise<{
         m.synonyms?.some((s) => slugify(s) === slugOrId)
     );
     if (fallback) {
+      const recs = await getSmartRecommendations(fallback);
       return {
         manga: fallback,
-        recommendations: getFallbackMangaList().filter((m) => m.id !== fallback.id).slice(0, 8),
+        recommendations: recs,
       };
     }
 
@@ -533,9 +569,10 @@ export async function fetchMangaDetails(slugOrId: string | number): Promise<{
         id,
         typeof slugOrId === "string" ? slugOrId : null
       );
+      const recs = await getSmartRecommendations(synthesized);
       return {
         manga: synthesized,
-        recommendations: getFallbackMangaList().filter((m) => m.id !== synthesized.id).slice(0, 8),
+        recommendations: recs,
       };
     }
 
