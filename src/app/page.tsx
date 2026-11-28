@@ -295,7 +295,7 @@ export default async function HomePage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 relative aspect-[16/10] rounded-xl overflow-hidden border border-[#2a3344] bg-[#0c0e12]">
+              <div className="lg:col-span-5 relative aspect-[16/9] min-h-[220px] rounded-xl overflow-hidden border border-[#2a3344] bg-[#0c0e12]">
                 <img
                   src={featuredGuide.coverImage}
                   alt={featuredGuide.title}
