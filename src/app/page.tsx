@@ -252,33 +252,46 @@ export default async function HomePage() {
               <Link
                 key={guide.slug}
                 href={`/guides/${guide.slug}`}
-                className="group relative rounded-xl bg-[#13171f] hover:bg-[#181d27] border border-[#2a3344] hover:border-[#3d4960] p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 shadow-lg"
+                className="group relative rounded-xl bg-[#13171f] hover:bg-[#181d27] border border-[#2a3344] hover:border-[#3d4960] p-4 sm:p-5 flex flex-col sm:flex-row gap-4 justify-between transition-all duration-200 hover:-translate-y-0.5 shadow-lg overflow-hidden"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/10 text-amber-300 border border-amber-500/20">
-                      {guide.category.toUpperCase()}
-                    </span>
-                    <span className="text-[11px] font-mono text-[#94a1b5]">{guide.readTime}</span>
-                  </div>
-                  <div className="space-y-1.5">
-                    <h3 className="font-bold text-sm sm:text-base text-white group-hover:text-blue-400 transition-colors line-clamp-2">
-                      {guide.title}
-                    </h3>
-                    <p className="text-xs text-[#94a1b5] leading-relaxed line-clamp-2">
-                      {guide.summary}
-                    </p>
+                {/* Cover Thumbnail */}
+                <div className="relative w-full sm:w-32 md:w-36 aspect-[16/10] sm:aspect-[3/4] rounded-lg overflow-hidden bg-[#0c0e12] border border-[#1e2430] flex-shrink-0">
+                  <img
+                    src={guide.coverImage || "/placeholder-cover.png"}
+                    alt={guide.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-md border border-white/10 text-[9px] font-mono font-bold text-amber-300 uppercase">
+                    {guide.category}
                   </div>
                 </div>
 
-                <div className="pt-3 mt-4 border-t border-[#1e2430] flex items-center justify-between text-xs">
-                  <span className="text-[#94a1b5] text-[11px]">
-                    Verified {guide.publishedAt}
-                  </span>
-                  <span className="text-blue-400 font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                    <span>Read Guide</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
+                {/* Content Side */}
+                <div className="flex-1 flex flex-col justify-between min-w-0 space-y-2">
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-[#94a1b5]">
+                      <span>{guide.publishedAt}</span>
+                      <span className="flex items-center gap-1 text-[#cbd5e1]">
+                        <Clock className="w-3 h-3 text-blue-400" />
+                        {guide.readTime}
+                      </span>
+                    </div>
+
+                    <h3 className="font-bold text-sm sm:text-base text-white group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
+                      {guide.title}
+                    </h3>
+                    <p className="text-xs text-[#94a1b5] leading-relaxed line-clamp-2 sm:line-clamp-3">
+                      {guide.summary}
+                    </p>
+                  </div>
+
+                  <div className="pt-2 border-t border-[#1e2430] flex items-center justify-end text-xs">
+                    <span className="text-blue-400 font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      <span>Read Guide</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
                 </div>
               </Link>
             ))}
