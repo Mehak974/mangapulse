@@ -87,6 +87,56 @@ export const BESPOKE_EDITORIAL_REVIEWS: Record<string, Partial<GeneratedSeriesEd
     readingRecommendation:
       "A top recommendation for anyone who loves supernatural battle manga, eccentric comedy, and stunning action illustration.",
   },
+  "hero-eden": {
+    headline: "Hero Eden: Dystopian Rebellion and High-Voltage Superhero Awakenings",
+    hook: "Hero Eden (히어로 이든) is a gripping South Korean sci-fi action webtoon written and illustrated by Rokeem.",
+    editorialAnalysis:
+      "Set in the dystopian totalitarian state of Panthera following catastrophic nuclear fallout, government-sanctioned cyborg enforcers have branded superheroes as public enemies and executed resistance fighters. Eden, the son of a fallen hero, yearns for an unassuming life with his mother—until a rare Soma Awakening unlocks his dormant powers. Rokeem delivers razor-sharp fight panelling, gritty urban atmosphere, and a compelling moral study of heroism under totalitarian tyranny.",
+    simulpubGuide:
+      "Available for digital reading across authorized webtoon platforms with weekly episode drops. Track verified chapter updates and community reading milestones directly on MangaPulse.",
+    readingRecommendation:
+      "Recommended for fans of Villain to Kill, Hero Killer, UnOrdinary, and Eleceed who enjoy high-octane superhero worldbuilding and intense underdog awakenings.",
+  },
+  "deor": {
+    headline: "Deor: Tactical Genius Against Ancient Demonic Hordes",
+    hook: "Deor is a beloved dark fantasy Webtoon Original written and illustrated by J.oori.",
+    editorialAnalysis:
+      "In a world where every noble and soldier channels magius to combat demonic horrors, Prince Deor was born completely devoid of magical talent. Refusing to yield to court scorn and political sabotage, Deor leverages unmatched tactical intellect, chemical traps, and physical grit to protect his kingdom. J.oori crafts an intricate court intrigue narrative paired with desperate, high-stakes military battles where brains consistently outplay brute arcane force.",
+    simulpubGuide:
+      "The complete series (116 episodes) is available officially on LINE Webtoon. Readers can binge the entire finished dark fantasy saga legally from start to finish.",
+    readingRecommendation:
+      "Essential reading for fans of Ember Knight, Hand Jumper, Black Clover, and Tower of God who love brilliant, magicless protagonists outwitting supernatural monsters.",
+  },
+  "covenant": {
+    headline: "Covenant: Gunslinging Exorcists, Holy Tattoos, and Demonic Warfare",
+    hook: "Covenant is an acclaimed supernatural action webcomic created by LySandra Vuong (explodikid), published by WEBTOON and Oni Press.",
+    editorialAnalysis:
+      "Subverting traditional religious folklore with modern gothic flair and heavy firepower, Covenant follows Ezra, an exceptionally deadly exorcist chosen by the Archangel Gabriel who secretly harbors zero religious faith. When tasked with guarding Sunny, a haunted college student hunted by ancient demons, Ezra must confront church conspiracies, sacred tattoos, and the encroaching apocalypse. Vuong's kinetic combat flow, stylized character fashion, and emotional resonance make Covenant an undeniable standout.",
+    simulpubGuide:
+      "Official serialized chapters release on WEBTOON Originals. Premium graphic novel editions and collected trade paperbacks are published in print internationally by Oni Press.",
+    readingRecommendation:
+      "A must-read for fans of Blue Exorcist, D.Gray-man, Chainsaw Man, and Constantine who crave modern urban exorcism with stylish character aesthetics.",
+  },
+  "steel-covenant": {
+    headline: "Steel Covenant: Post-Apocalyptic Mecha Battles and Legendary Armor Syncs",
+    hook: "Steel Covenant (钢铁契约 / Gāngtiě Qìyuē) is an electrifying sci-fi action manhua produced by Lexiang Animation.",
+    editorialAnalysis:
+      "Three hundred years after the collapse of civilization, human remnants survive behind mechanized fortifications. Qiao An, burdened by crippling debt after being demoted from an elite Battle Armor academy, accidentally unlocks hidden neural syncs with not one, but multiple legendary combat armors. Rather than striving for grand savior glory, Qiao An's pragmatic quest to monetize his overpowered mecha rigs yields explosive armor-on-armor warfare and thrilling tactical progression.",
+    simulpubGuide:
+      "Serialized officially through authorized digital manhua distributors with regular weekly chapter releases.",
+    readingRecommendation:
+      "Highly recommended for enthusiasts of Knight's & Magic, Solo Bug Player, The Legendary Mechanic, and Gundam-style tactical armor combat.",
+  },
+  "ordeal": {
+    headline: "Ordeal: Brent Bristol's Electrifying Shonen Epic of Solar Talents and Kimyo Legends",
+    hook: "Ordeal is a smash-hit action fantasy WEBTOON Original created by Trinidadian artist and writer Brent Bristol.",
+    editorialAnalysis:
+      "In a world shared by ordinary humans and Kimyos—individuals possessing superhuman 'Talents' that exceed natural evolution—Che seeks vengeance after his beloved martial arts mentor is brutally executed. In his journey through the treacherous Kimyo underworld, Che awakens Illios: the legendary, god-tier solar Talent of the Sun. Brent Bristol's fluid, martial-arts-heavy panelling, vibrant tropical aesthetics, and hype-fueled power scaling establish Ordeal as one of the premier action webcomics of the modern era.",
+    simulpubGuide:
+      "Official new episodes release weekly on Fridays on WEBTOON Originals. Readers can follow official releases and chapter countdowns on MangaPulse.",
+    readingRecommendation:
+      "Unmissable for fans of Jujutsu Kaisen, Bleach, God of High School, Dragon Ball, and Eleceed who love martial arts choreographies and escalating shonen battle tournaments.",
+  },
 };
 
 /**

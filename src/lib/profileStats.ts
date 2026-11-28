@@ -76,6 +76,15 @@ export const KNOWN_MANGA_GENRES: Record<string, string[]> = {
   "oyasumi punpun": ["Drama", "Psychological", "Slice of Life"],
   "goodnight punpun": ["Drama", "Psychological", "Slice of Life"],
   "death note": ["Mystery", "Psychological", "Supernatural"],
+
+  // Webtoon & Manhwa Originals
+  "hero eden": ["Action", "Fantasy", "Superhero", "Drama"],
+  "deor": ["Fantasy", "Action", "Supernatural", "Drama"],
+  "covenant": ["Supernatural", "Action", "Fantasy", "Drama"],
+  "convenant": ["Supernatural", "Action", "Fantasy", "Drama"],
+  "steel covenant": ["Action", "Sci-Fi", "Mecha", "Post-Apocalyptic"],
+  "steel convenant": ["Action", "Sci-Fi", "Mecha", "Post-Apocalyptic"],
+  "ordeal": ["Action", "Supernatural", "Fantasy", "Shounen"],
 };
 
 export function getGenresForManga(item: UserLibraryEntry): string[] {

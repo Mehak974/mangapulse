@@ -460,19 +460,19 @@ function synthesizeMangaFromVerified(
     title: { english: displayTitle, romaji: displayTitle },
     displayTitle,
     coverImage: {
-      extraLarge: `https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx${finalId}.jpg`,
-      large: `https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx${finalId}.jpg`,
-      medium: `https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx${finalId}.jpg`,
+      extraLarge: verified.customCover || `https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx${finalId}.jpg`,
+      large: verified.customCover || `https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx${finalId}.jpg`,
+      medium: verified.customCover || `https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx${finalId}.jpg`,
     },
     bannerImage: null,
-    description: `Official serialization in ${verified.magazine}. Published legally by ${verified.publisher}. Track verified chapter release countdowns and official simulpub reading links on MangaPulse.`,
-    genres: ["Manga", "Action", "Supernatural"],
+    description: verified.customDescription || `Official serialization in ${verified.magazine}. Published legally by ${verified.publisher}. Track verified chapter release countdowns and official simulpub reading links on MangaPulse.`,
+    genres: verified.customGenres || ["Manga", "Action", "Supernatural"],
     status: verified.isFinished ? "FINISHED" : verified.isHiatus ? "HIATUS" : "RELEASING",
     averageScore: 85,
     popularity: 45000,
     chapters: verified.latestChapter,
     volumes: null,
-    countryOfOrigin: "JP",
+    countryOfOrigin: verified.countryOfOrigin || "JP",
     nextAiringChapter: schedule,
     synonyms: verified.titleMatch || [],
   };
@@ -508,7 +508,11 @@ export async function fetchMangaDetails(slugOrId: string | number): Promise<{
   if (!media) {
     // 1. Check fallback list
     const fallback = getFallbackMangaList().find(
-      (m) => m.id === id || slugify(m.displayTitle) === slugOrId
+      (m) =>
+        m.id === id ||
+        slugify(m.displayTitle) === slugOrId ||
+        m.slug === slugOrId ||
+        m.synonyms?.some((s) => slugify(s) === slugOrId)
     );
     if (fallback) {
       return {
@@ -573,6 +577,17 @@ export async function fetchRecommendationsByGenres(
 export async function searchManga(query: string, perPage = 6): Promise<MangaItem[]> {
   if (!query || query.trim().length === 0) return [];
   const clean = query.trim();
+  const cleanLower = clean.toLowerCase();
+
+  // Match local non-AniList / verified catalog
+  const localMatches = getFallbackMangaList().filter((m) => {
+    const eng = (m.title.english || "").toLowerCase();
+    const rom = (m.title.romaji || "").toLowerCase();
+    const disp = (m.displayTitle || "").toLowerCase();
+    const syn = (m.synonyms || []).some((s) => s.toLowerCase().includes(cleanLower) || cleanLower.includes(s.toLowerCase()));
+    return eng.includes(cleanLower) || rom.includes(cleanLower) || disp.includes(cleanLower) || syn;
+  });
+
   let data = await fetchAnilistGraphQL<any>(SEARCH_MANGA_QUERY, {
     search: clean,
     perPage,
@@ -581,7 +596,7 @@ export async function searchManga(query: string, perPage = 6): Promise<MangaItem
   let list = data?.Page?.media || [];
 
   // If search produced 0 results, resolve prefix expansions (e.g. "duk" -> "duke")
-  if (list.length === 0) {
+  if (list.length === 0 && localMatches.length === 0) {
     const expansions = getExpandedSearchTerms(clean);
     if (expansions.length > 0) {
       for (const exp of expansions.slice(0, 2)) {
@@ -598,8 +613,12 @@ export async function searchManga(query: string, perPage = 6): Promise<MangaItem
     }
   }
 
-  const formatted = list.map(formatMangaItem);
-  return rankMangaSearchResults(formatted, clean).slice(0, perPage);
+  const formatted: MangaItem[] = list.map(formatMangaItem);
+  const localIds = new Set(localMatches.map((m) => m.id));
+  const uniqueFormatted = formatted.filter((m: MangaItem) => !localIds.has(m.id));
+  const combined = [...localMatches, ...uniqueFormatted];
+
+  return rankMangaSearchResults(combined, clean).slice(0, perPage);
 }
 
 // Curated fallback series so development and cold-starts are instantaneous
@@ -801,6 +820,92 @@ export function getFallbackMangaList(): MangaItem[] {
       chapters: 285,
       countryOfOrigin: "JP",
       synonyms: ["BLUELOCK"],
+    },
+    // Non-AniList Verified Webtoons & Webcomics
+    {
+      id: 900001,
+      title: { english: "Hero Eden", romaji: "Hero Eden" },
+      coverImage: {
+        extraLarge: "/images/custom/hero-eden.jpg",
+        large: "/images/custom/hero-eden.jpg",
+        medium: "/images/custom/hero-eden.jpg",
+        color: "#3b82f6",
+      },
+      description: "In Panthera, a totalitarian state where resistance heroes were executed as traitors, Eden—the son of a fallen hero—experiences a sudden Soma Awakening and is thrust into a lethal struggle against a corrupt regime.",
+      genres: ["Action", "Superhero", "Fantasy", "Drama"],
+      status: "RELEASING",
+      averageScore: 86,
+      chapters: 35,
+      countryOfOrigin: "KR",
+      synonyms: ["hero: eden", "히어로 이든", "hero's eden"],
+    },
+    {
+      id: 900002,
+      title: { english: "Deor", romaji: "Deor" },
+      coverImage: {
+        extraLarge: "/images/custom/deor.jpg",
+        large: "/images/custom/deor.jpg",
+        medium: "/images/custom/deor.jpg",
+        color: "#8b5cf6",
+      },
+      description: "In a kingdom besieged by deadly demons, young prince Deor was born without the ability to wield magius (magic). Armed only with his tactical intellect and unbreakable willpower, he must defend his realm and prove his legitimacy to the throne.",
+      genres: ["Fantasy", "Action", "Supernatural", "Drama"],
+      status: "FINISHED",
+      averageScore: 88,
+      chapters: 116,
+      countryOfOrigin: "KR",
+      synonyms: ["prince deor", "deor webtoon"],
+    },
+    {
+      id: 900003,
+      title: { english: "Covenant", romaji: "Covenant" },
+      coverImage: {
+        extraLarge: "/images/custom/covenant.jpg",
+        large: "/images/custom/covenant.jpg",
+        medium: "/images/custom/covenant.jpg",
+        color: "#ef4444",
+      },
+      description: "Exorcists armed with heavy firearms and holy tattoos wage secret war against encroaching demons. Ezra, an exceptionally gifted exorcist who harbors a secret lack of religious faith, is assigned to protect Sunny—an ordinary college student mysteriously targeted by the demonic underworld.",
+      genres: ["Supernatural", "Action", "Fantasy", "Drama"],
+      status: "RELEASING",
+      averageScore: 89,
+      chapters: 90,
+      countryOfOrigin: "KR",
+      synonyms: ["convenant", "covenant webtoon"],
+    },
+    {
+      id: 900004,
+      title: { english: "Steel Covenant", romaji: "Steel Covenant" },
+      coverImage: {
+        extraLarge: "/images/custom/steel-covenant.jpg",
+        large: "/images/custom/steel-covenant.jpg",
+        medium: "/images/custom/steel-covenant.jpg",
+        color: "#64748b",
+      },
+      description: "Three centuries after the fall of human civilization, Qiao An fails his combat armor qualification and is demoted to logistics. Deep in debt, he accidentally discovers he has formed secret sync contracts with multiple legendary, top-tier battle armors.",
+      genres: ["Action", "Sci-Fi", "Mecha", "Post-Apocalyptic"],
+      status: "RELEASING",
+      averageScore: 84,
+      chapters: 85,
+      countryOfOrigin: "CN",
+      synonyms: ["steel convenant", "gangtie qiyue", "钢铁契约"],
+    },
+    {
+      id: 900005,
+      title: { english: "Ordeal", romaji: "Ordeal" },
+      coverImage: {
+        extraLarge: "/images/custom/ordeal.jpg",
+        large: "/images/custom/ordeal.jpg",
+        medium: "/images/custom/ordeal.jpg",
+        color: "#f59e0b",
+      },
+      description: "Humans and Kimyos—superpowered beings born with extraordinary talents that defy natural evolution—coexist in an uneasy peace. When his martial arts mentor is assassinated, Che embarks on a relentless path of vengeance, awakening Illios: the legendary solar talent of the sun.",
+      genres: ["Action", "Supernatural", "Fantasy", "Shounen"],
+      status: "RELEASING",
+      averageScore: 91,
+      chapters: 135,
+      countryOfOrigin: "KR",
+      synonyms: ["che ordeal", "ordeal webtoon"],
     },
   ];
 

@@ -19,6 +19,10 @@ export interface VerifiedSchedule {
   isFinished?: boolean;
   isHiatus?: boolean;
   totalChapters?: number;
+  customCover?: string;
+  customDescription?: string;
+  customGenres?: string[];
+  countryOfOrigin?: string;
 }
 
 export const VERIFIED_SCHEDULES: VerifiedSchedule[] = [
@@ -1024,6 +1028,89 @@ export const VERIFIED_SCHEDULES: VerifiedSchedule[] = [
     publisher: "Viz Media",
     isFinished: true,
     totalChapters: 179,
+  },
+  // --- Non-AniList Verified Webtoons & Webcomics ---
+  {
+    id: 900001,
+    slugMatch: ["hero-eden", "hero-eden-900001"],
+    titleMatch: ["hero eden", "hero: eden", "히어로 이든", "hero's eden"],
+    latestChapter: 35,
+    nextChapter: 36,
+    cadence: "weekly",
+    magazine: "Webtoon Manhwa",
+    dropDayOfWeek: 5, // Friday
+    dropHourUTC: 15,
+    publisher: "Comico / Webtoon",
+    customCover: "/images/custom/hero-eden.jpg",
+    customDescription: "In Panthera, a totalitarian state where resistance heroes were executed as traitors, Eden—the son of a fallen hero—experiences a sudden Soma Awakening and is thrust into a lethal struggle against a corrupt regime.",
+    customGenres: ["Action", "Superhero", "Fantasy", "Drama"],
+    countryOfOrigin: "KR",
+  },
+  {
+    id: 900002,
+    slugMatch: ["deor", "deor-900002"],
+    titleMatch: ["deor", "prince deor"],
+    latestChapter: 116,
+    nextChapter: 116,
+    cadence: "finished",
+    magazine: "NAVER WEBTOON",
+    dropDayOfWeek: 1,
+    dropHourUTC: 15,
+    publisher: "LINE Webtoon",
+    isFinished: true,
+    totalChapters: 116,
+    customCover: "/images/custom/deor.jpg",
+    customDescription: "In a kingdom besieged by deadly demons, young prince Deor was born without the ability to wield magius (magic). Armed only with his tactical intellect and unbreakable willpower, he must defend his realm and prove his legitimacy to the throne.",
+    customGenres: ["Fantasy", "Action", "Supernatural", "Drama"],
+    countryOfOrigin: "KR",
+  },
+  {
+    id: 900003,
+    slugMatch: ["covenant", "covenant-900003", "convenant"],
+    titleMatch: ["covenant", "convenant", "covenant webtoon"],
+    latestChapter: 90,
+    nextChapter: 91,
+    cadence: "weekly",
+    magazine: "WEBTOON Originals",
+    dropDayOfWeek: 0, // Sunday
+    dropHourUTC: 1,
+    publisher: "WEBTOON / Oni Press",
+    customCover: "/images/custom/covenant.jpg",
+    customDescription: "Exorcists armed with heavy firearms and holy tattoos wage secret war against encroaching demons. Ezra, an exceptionally gifted exorcist who harbors a secret lack of religious faith, is assigned to protect Sunny—an ordinary college student mysteriously targeted by the demonic underworld.",
+    customGenres: ["Supernatural", "Action", "Fantasy", "Drama"],
+    countryOfOrigin: "KR",
+  },
+  {
+    id: 900004,
+    slugMatch: ["steel-covenant", "steel-covenant-900004", "steel-convenant"],
+    titleMatch: ["steel covenant", "steel convenant", "gangtie qiyue", "钢铁契约"],
+    latestChapter: 85,
+    nextChapter: 86,
+    cadence: "weekly",
+    magazine: "Sci-Fi Manhua",
+    dropDayOfWeek: 3, // Wednesday
+    dropHourUTC: 15,
+    publisher: "Kuaikan Manhua / AC.QQ",
+    customCover: "/images/custom/steel-covenant.jpg",
+    customDescription: "Three centuries after the fall of human civilization, Qiao An fails his combat armor qualification and is demoted to logistics. Deep in debt, he accidentally discovers he has formed secret sync contracts with multiple legendary, top-tier battle armors.",
+    customGenres: ["Action", "Sci-Fi", "Mecha", "Post-Apocalyptic"],
+    countryOfOrigin: "CN",
+  },
+  {
+    id: 900005,
+    slugMatch: ["ordeal", "ordeal-900005"],
+    titleMatch: ["ordeal", "ordeal webtoon", "che ordeal"],
+    latestChapter: 135,
+    nextChapter: 136,
+    cadence: "weekly",
+    magazine: "WEBTOON Originals",
+    dropDayOfWeek: 5, // Friday
+    dropHourUTC: 1,
+    publisher: "WEBTOON",
+    customCover: "/images/custom/ordeal.jpg",
+    customDescription: "Humans and Kimyos—superpowered beings born with extraordinary talents that defy natural evolution—coexist in an uneasy peace. When his martial arts mentor is assassinated, Che embarks on a relentless path of vengeance, awakening Illios: the legendary solar talent of the sun.",
+    customGenres: ["Action", "Supernatural", "Fantasy", "Shounen"],
+    countryOfOrigin: "KR",
   },
 ];
 
