@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback, Suspense } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import {
   Search,
   Filter,
@@ -69,25 +69,95 @@ const SORTS = [
   { label: "Title (A-Z)", value: "TITLE_ROMAJI" },
 ];
 
+function parsePageParam(raw: string | null): number {
+  const n = Number.parseInt(raw || "1", 10);
+  return Number.isFinite(n) && n >= 1 ? n : 1;
+}
+
 function TrendingContent() {
+  const router = useRouter();
+  const pathname = usePathname();
   const searchParams = useSearchParams();
+
   const urlSearch = searchParams.get("search") || searchParams.get("q") || "";
+  const urlGenre = searchParams.get("genre") || "All";
+  const urlFormat = searchParams.get("format") || "All";
+  const urlStatus = searchParams.get("status") || "All";
+  const urlCountry = searchParams.get("country") || "All";
+  const urlSort = searchParams.get("sort") || "TRENDING_DESC";
+  const urlPage = parsePageParam(searchParams.get("page"));
+
   const [search, setSearch] = useState(urlSearch);
-  const [selectedGenre, setSelectedGenre] = useState("All");
-  const [selectedFormat, setSelectedFormat] = useState("All");
-  const [selectedStatus, setSelectedStatus] = useState("All");
-  const [selectedCountry, setSelectedCountry] = useState("All");
-  const [selectedSort, setSelectedSort] = useState("TRENDING_DESC");
-  const [page, setPage] = useState(1);
+  const [selectedGenre, setSelectedGenre] = useState(urlGenre);
+  const [selectedFormat, setSelectedFormat] = useState(urlFormat);
+  const [selectedStatus, setSelectedStatus] = useState(urlStatus);
+  const [selectedCountry, setSelectedCountry] = useState(urlCountry);
+  const [selectedSort, setSelectedSort] = useState(urlSort);
+  const [page, setPage] = useState(urlPage);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [showMobileFilters, setShowMobileFilters] = useState(false);
 
+  // Sync local state when URL changes (Back/Forward navigation or header search/link clicks)
   useEffect(() => {
-    if (urlSearch && urlSearch !== search) {
-      setSearch(urlSearch);
-      setPage(1);
+    setSearch(urlSearch);
+    setSelectedGenre(urlGenre);
+    setSelectedFormat(urlFormat);
+    setSelectedStatus(urlStatus);
+    setSelectedCountry(urlCountry);
+    setSelectedSort(urlSort);
+    setPage(urlPage);
+  }, [urlSearch, urlGenre, urlFormat, urlStatus, urlCountry, urlSort, urlPage]);
+
+  const syncUrl = useCallback(
+    (
+      next: Partial<{
+        search: string;
+        genre: string;
+        format: string;
+        status: string;
+        country: string;
+        sort: string;
+        page: number;
+      }>,
+      pushHistory = false
+    ) => {
+      const merged = {
+        search: next.search !== undefined ? next.search : search,
+        genre: next.genre !== undefined ? next.genre : selectedGenre,
+        format: next.format !== undefined ? next.format : selectedFormat,
+        status: next.status !== undefined ? next.status : selectedStatus,
+        country: next.country !== undefined ? next.country : selectedCountry,
+        sort: next.sort !== undefined ? next.sort : selectedSort,
+        page: next.page !== undefined ? next.page : page,
+      };
+
+      const params = new URLSearchParams();
+      if (merged.search.trim()) params.set("search", merged.search.trim());
+      if (merged.genre !== "All") params.set("genre", merged.genre);
+      if (merged.format !== "All") params.set("format", merged.format);
+      if (merged.status !== "All") params.set("status", merged.status);
+      if (merged.country !== "All") params.set("country", merged.country);
+      if (merged.sort !== "TRENDING_DESC") params.set("sort", merged.sort);
+      params.set("page", String(Math.max(1, merged.page)));
+
+      const targetUrl = `${pathname}?${params.toString()}`;
+      if (pushHistory) {
+        router.push(targetUrl, { scroll: true });
+      } else {
+        router.replace(targetUrl, { scroll: false });
+      }
+    },
+    [pathname, router, search, selectedGenre, selectedFormat, selectedStatus, selectedCountry, selectedSort, page]
+  );
+
+  const handlePageChange = (nextPage: number) => {
+    const safePage = Math.max(1, nextPage);
+    setPage(safePage);
+    syncUrl({ page: safePage }, true);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-  }, [urlSearch]);
+  };
 
   const activeFilterCount =
     (search ? 1 : 0) +
@@ -145,6 +215,7 @@ function TrendingContent() {
     setSelectedCountry("All");
     setSelectedSort("TRENDING_DESC");
     setPage(1);
+    router.replace(`${pathname}?page=1`, { scroll: false });
   };
 
   const hasActiveFilters =
@@ -226,8 +297,10 @@ function TrendingContent() {
                 type="text"
                 value={search}
                 onChange={(e) => {
-                  setSearch(e.target.value);
+                  const val = e.target.value;
+                  setSearch(val);
                   setPage(1);
+                  syncUrl({ search: val, page: 1 });
                 }}
                 placeholder="Search titles..."
                 className="w-full bg-[#13171f] border border-[#2a3344] focus:border-blue-500 rounded-lg pl-9 pr-3 py-2 text-xs text-white placeholder-[#94a1b5] focus:outline-none transition-all"
@@ -239,8 +312,10 @@ function TrendingContent() {
               <select
                 value={selectedGenre}
                 onChange={(e) => {
-                  setSelectedGenre(e.target.value);
+                  const val = e.target.value;
+                  setSelectedGenre(val);
                   setPage(1);
+                  syncUrl({ genre: val, page: 1 });
                 }}
                 className="w-full bg-[#13171f] border border-[#2a3344] focus:border-blue-500 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none"
               >
@@ -257,8 +332,10 @@ function TrendingContent() {
               <select
                 value={selectedFormat}
                 onChange={(e) => {
-                  setSelectedFormat(e.target.value);
+                  const val = e.target.value;
+                  setSelectedFormat(val);
                   setPage(1);
+                  syncUrl({ format: val, page: 1 });
                 }}
                 className="w-full bg-[#13171f] border border-[#2a3344] focus:border-blue-500 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none"
               >
@@ -275,8 +352,10 @@ function TrendingContent() {
               <select
                 value={selectedStatus}
                 onChange={(e) => {
-                  setSelectedStatus(e.target.value);
+                  const val = e.target.value;
+                  setSelectedStatus(val);
                   setPage(1);
+                  syncUrl({ status: val, page: 1 });
                 }}
                 className="w-full bg-[#13171f] border border-[#2a3344] focus:border-blue-500 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none"
               >
@@ -293,8 +372,10 @@ function TrendingContent() {
               <select
                 value={selectedCountry}
                 onChange={(e) => {
-                  setSelectedCountry(e.target.value);
+                  const val = e.target.value;
+                  setSelectedCountry(val);
                   setPage(1);
+                  syncUrl({ country: val, page: 1 });
                 }}
                 className="w-full bg-[#13171f] border border-[#2a3344] focus:border-blue-500 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none"
               >
@@ -311,8 +392,10 @@ function TrendingContent() {
               <select
                 value={selectedSort}
                 onChange={(e) => {
-                  setSelectedSort(e.target.value);
+                  const val = e.target.value;
+                  setSelectedSort(val);
                   setPage(1);
+                  syncUrl({ sort: val, page: 1 });
                 }}
                 className="w-full bg-[#13171f] border border-[#2a3344] focus:border-blue-500 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none"
               >
@@ -438,9 +521,9 @@ function TrendingContent() {
         {/* Pagination Controls */}
         <div className="flex items-center justify-center gap-3 mt-12">
           <button
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
+            onClick={() => handlePageChange(page - 1)}
             disabled={page === 1 || loading}
-            className="px-4 py-2 rounded-lg bg-[#13171f] hover:bg-[#1a1f2a] disabled:opacity-40 text-white text-xs font-semibold border border-[#1e2430] flex items-center gap-1.5 transition-colors"
+            className="px-4 py-2 rounded-lg bg-[#13171f] hover:bg-[#1a1f2a] disabled:opacity-40 text-white text-xs font-semibold border border-[#1e2430] flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
             <span>Previous</span>
@@ -449,9 +532,9 @@ function TrendingContent() {
             Page {page}
           </span>
           <button
-            onClick={() => setPage((p) => p + 1)}
+            onClick={() => handlePageChange(page + 1)}
             disabled={!pageInfo.hasNextPage || loading}
-            className="px-4 py-2 rounded-lg bg-[#13171f] hover:bg-[#1a1f2a] disabled:opacity-40 text-white text-xs font-semibold border border-[#1e2430] flex items-center gap-1.5 transition-colors"
+            className="px-4 py-2 rounded-lg bg-[#13171f] hover:bg-[#1a1f2a] disabled:opacity-40 text-white text-xs font-semibold border border-[#1e2430] flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <span>Next</span>
             <ChevronRight className="w-4 h-4" />
