@@ -30,8 +30,12 @@ import {
   Loader2,
   ChevronRight,
   Info,
+  Mail,
+  MailOpen,
+  X,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { ContactMessageItem, ContactStatus } from "@/lib/contactDb";
 import {
   AdminTelemetryUser,
   AuditLogItem,
@@ -40,7 +44,7 @@ import {
   UserRole,
 } from "@/types/manga";
 
-type AdminTab = "users" | "forum" | "countdowns" | "dmca" | "broadcast" | "audit";
+type AdminTab = "users" | "forum" | "contact" | "countdowns" | "dmca" | "broadcast" | "audit";
 
 interface MetricsState {
   totalUsers: number;
@@ -99,6 +103,13 @@ export default function AdminDashboardPage() {
 
   // Audit Logs Tab State
   const [auditLogs, setAuditLogs] = useState<AuditLogItem[]>([]);
+
+  // Contact Inbox Tab State
+  const [contactMessages, setContactMessages] = useState<ContactMessageItem[]>([]);
+  const [unreadContactCount, setUnreadContactCount] = useState<number>(0);
+  const [contactStatusFilter, setContactStatusFilter] = useState<"all" | ContactStatus>("all");
+  const [contactSearch, setContactSearch] = useState("");
+  const [selectedMessage, setSelectedMessage] = useState<ContactMessageItem | null>(null);
 
   const showToast = (message: string, type: "success" | "error" = "success") => {
     setToastMessage(message);
@@ -244,13 +255,34 @@ export default function AdminDashboardPage() {
     }
   }, []);
 
+  // ── Fetch Contact Messages ──
+  const fetchContactMessages = useCallback(async () => {
+    try {
+      const token = await getAuthToken();
+      const params = new URLSearchParams();
+      if (contactStatusFilter !== "all") params.set("status", contactStatusFilter);
+      if (contactSearch.trim()) params.set("q", contactSearch.trim());
+
+      const res = await fetch(`/api/admin/contact?${params.toString()}`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setContactMessages(data.messages || []);
+        setUnreadContactCount(data.unreadCount || 0);
+      }
+    } catch (err) {
+      console.error("Failed to load contact messages:", err);
+    }
+  }, [contactStatusFilter, contactSearch]);
+
   // Initial Load & Session Sync
   useEffect(() => {
     let active = true;
 
     async function init() {
       setLoading(true);
-      await Promise.all([fetchMetrics(), fetchUsers()]);
+      await Promise.all([fetchMetrics(), fetchUsers(), fetchContactMessages()]);
       if (active) setLoading(false);
     }
 
@@ -261,6 +293,7 @@ export default function AdminDashboardPage() {
         if (session?.access_token && active) {
           fetchMetrics();
           fetchUsers();
+          fetchContactMessages();
         }
       });
       return () => {
@@ -272,13 +305,14 @@ export default function AdminDashboardPage() {
     return () => {
       active = false;
     };
-  }, [fetchMetrics, fetchUsers]);
+  }, [fetchMetrics, fetchUsers, fetchContactMessages]);
 
   // Tab change handler
   const handleTabChange = (tab: AdminTab) => {
     setActiveTab(tab);
     if (tab === "users") fetchUsers();
     else if (tab === "forum") fetchForum();
+    else if (tab === "contact") fetchContactMessages();
     else if (tab === "countdowns" || tab === "dmca") fetchOverridesAndDmca();
     else if (tab === "audit") fetchAuditLogs();
   };
@@ -289,11 +323,64 @@ export default function AdminDashboardPage() {
       fetchMetrics(),
       activeTab === "users" && fetchUsers(),
       activeTab === "forum" && fetchForum(),
+      activeTab === "contact" && fetchContactMessages(),
       (activeTab === "countdowns" || activeTab === "dmca") && fetchOverridesAndDmca(),
       activeTab === "audit" && fetchAuditLogs(),
     ]);
     setRefreshing(false);
     showToast("Dashboard data refreshed.");
+  };
+
+  // ── Actions: Contact Inbox ──
+  const handleUpdateContactStatus = async (id: string, status: ContactStatus, silent = false) => {
+    try {
+      const token = await getAuthToken();
+      const res = await fetch("/api/admin/contact", {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ id, status }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+
+      setContactMessages((prev) =>
+        prev.map((m) => (m.id === id ? data.message : m))
+      );
+      setSelectedMessage((prev) => (prev && prev.id === id ? data.message : prev));
+      fetchContactMessages();
+      if (!silent) showToast(`Message marked as ${status}.`);
+    } catch (err: any) {
+      if (!silent) showToast(err.message || "Failed to update message status", "error");
+    }
+  };
+
+  const handleOpenMessage = async (msg: ContactMessageItem) => {
+    setSelectedMessage(msg);
+    if (msg.status === "unread") {
+      await handleUpdateContactStatus(msg.id, "read", true);
+    }
+  };
+
+  const handleDeleteContactMessage = async (id: string) => {
+    try {
+      const token = await getAuthToken();
+      const res = await fetch(`/api/admin/contact?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+
+      setContactMessages((prev) => prev.filter((m) => m.id !== id));
+      setSelectedMessage((prev) => (prev?.id === id ? null : prev));
+      fetchContactMessages();
+      showToast("Contact message deleted.");
+    } catch (err: any) {
+      showToast(err.message || "Failed to delete message", "error");
+    }
   };
 
   // ── Actions: User Management ──
@@ -668,6 +755,11 @@ export default function AdminDashboardPage() {
           {[
             { id: "users", label: "Users & Telemetry", icon: Users },
             { id: "forum", label: "Forum Moderation", icon: MessageSquare },
+            {
+              id: "contact",
+              label: unreadContactCount > 0 ? `Contact Inbox (${unreadContactCount})` : "Contact Inbox",
+              icon: Mail,
+            },
             { id: "countdowns", label: "Countdown Bot", icon: Clock },
             { id: "dmca", label: "DMCA Killswitch", icon: ShieldAlert },
             { id: "broadcast", label: "Broadcast Alert", icon: Radio },
@@ -1535,6 +1627,220 @@ export default function AdminDashboardPage() {
               </button>
             </div>
           </form>
+        </section>
+      )}
+
+      {/* ──────────────────────────────────────────────────────────────────────────── */}
+      {/* ── TAB: CONTACT INBOX & MESSAGE VIEWER ── */}
+      {/* ──────────────────────────────────────────────────────────────────────────── */}
+      {activeTab === "contact" && (
+        <section className="space-y-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#13171f] p-3 rounded-xl border border-[#2a3344]">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#5e6b82]" />
+              <input
+                type="text"
+                placeholder="Search contact messages by sender name, email, or subject..."
+                value={contactSearch}
+                onChange={(e) => setContactSearch(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && fetchContactMessages()}
+                className="w-full pl-9 pr-4 py-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-white placeholder-[#5e6b82] focus:outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div className="flex items-center gap-2 flex-wrap">
+              {(["all", "unread", "read", "resolved"] as const).map((st) => (
+                <button
+                  key={st}
+                  onClick={() => setContactStatusFilter(st)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize transition-colors cursor-pointer ${
+                    contactStatusFilter === st
+                      ? "bg-blue-600 text-white"
+                      : "bg-[#0c0e12] text-[#94a1b5] hover:text-white border border-[#2a3344]"
+                  }`}
+                >
+                  {st}
+                </button>
+              ))}
+              <button
+                onClick={fetchContactMessages}
+                className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors cursor-pointer"
+              >
+                Filter
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            {/* Messages List */}
+            <div className="lg:col-span-5 rounded-xl bg-[#13171f] border border-[#2a3344] overflow-hidden divide-y divide-[#2a3344] max-h-[600px] overflow-y-auto">
+              {contactMessages.length === 0 ? (
+                <div className="p-8 text-center text-xs text-[#5e6b82]">
+                  No contact submissions match your filter yet.
+                </div>
+              ) : (
+                contactMessages.map((msg) => {
+                  const isSelected = selectedMessage?.id === msg.id;
+                  const isUnread = msg.status === "unread";
+                  return (
+                    <button
+                      key={msg.id}
+                      type="button"
+                      onClick={() => handleOpenMessage(msg)}
+                      className={`w-full text-left p-4 transition-colors cursor-pointer flex flex-col gap-1.5 ${
+                        isSelected ? "bg-blue-600/15 border-l-2 border-l-blue-500" : "hover:bg-[#1a1f2a]"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          {isUnread ? (
+                            <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" title="Unread" />
+                          ) : (
+                            <MailOpen className="w-3.5 h-3.5 text-[#5e6b82] shrink-0" />
+                          )}
+                          <span className={`text-xs truncate ${isUnread ? "font-bold text-white" : "font-semibold text-[#cbd5e1]"}`}>
+                            {msg.name}
+                          </span>
+                          <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-[#0c0e12] text-[#94a1b5] border border-[#2a3344]">
+                            {msg.category}
+                          </span>
+                        </div>
+                        <span
+                          className={`px-1.5 py-0.5 rounded text-[10px] font-mono uppercase font-bold shrink-0 ${
+                            msg.status === "unread"
+                              ? "bg-blue-500/20 text-blue-400"
+                              : msg.status === "resolved"
+                              ? "bg-emerald-500/20 text-emerald-400"
+                              : "bg-slate-500/20 text-[#94a1b5]"
+                          }`}
+                        >
+                          {msg.status}
+                        </span>
+                      </div>
+
+                      <div className={`text-xs truncate ${isUnread ? "font-bold text-white" : "font-medium text-white"}`}>
+                        {msg.subject}
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2 text-[11px] text-[#5e6b82]">
+                        <span className="truncate">{msg.message}</span>
+                        <span className="font-mono shrink-0">
+                          {new Date(msg.created_at).toLocaleDateString()}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })
+              )}
+            </div>
+
+            {/* Open Message Viewer */}
+            <div className="lg:col-span-7 rounded-xl bg-[#13171f] border border-[#2a3344] p-5 flex flex-col justify-between min-h-[360px]">
+              {selectedMessage ? (
+                <div className="space-y-5">
+                  <div className="flex items-start justify-between gap-3 border-b border-[#2a3344] pb-4">
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30">
+                          {selectedMessage.category}
+                        </span>
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase font-bold ${
+                            selectedMessage.status === "resolved"
+                              ? "bg-emerald-500/20 text-emerald-400"
+                              : selectedMessage.status === "unread"
+                              ? "bg-blue-500/20 text-blue-400"
+                              : "bg-slate-500/20 text-[#94a1b5]"
+                          }`}
+                        >
+                          {selectedMessage.status}
+                        </span>
+                        <span className="text-[11px] font-mono text-[#5e6b82]">
+                          {new Date(selectedMessage.created_at).toLocaleString()}
+                        </span>
+                      </div>
+                      <h3 className="text-base sm:text-lg font-bold text-white leading-snug pt-1">
+                        {selectedMessage.subject}
+                      </h3>
+                      <p className="text-xs text-[#94a1b5]">
+                        From <strong className="text-white">{selectedMessage.name}</strong> &lt;
+                        <a href={`mailto:${selectedMessage.email}`} className="text-blue-400 hover:underline font-mono">
+                          {selectedMessage.email}
+                        </a>
+                        &gt;
+                        {selectedMessage.ip_address ? (
+                          <span className="ml-2 font-mono text-[10px] text-[#5e6b82]">
+                            • IP: {selectedMessage.ip_address}
+                          </span>
+                        ) : null}
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedMessage(null)}
+                      title="Close message"
+                      className="p-1.5 rounded-lg bg-[#0c0e12] text-[#94a1b5] hover:text-white border border-[#2a3344] cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-[#0c0e12] border border-[#2a3344] text-xs sm:text-sm text-[#e2e8f0] leading-relaxed whitespace-pre-wrap min-h-[160px]">
+                    {selectedMessage.message}
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#2a3344]">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <a
+                        href={`mailto:${encodeURIComponent(selectedMessage.email)}?subject=${encodeURIComponent(`Re: ${selectedMessage.subject}`)}`}
+                        className="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Reply via Email</span>
+                      </a>
+
+                      {selectedMessage.status !== "resolved" ? (
+                        <button
+                          type="button"
+                          onClick={() => handleUpdateContactStatus(selectedMessage.id, "resolved")}
+                          className="px-3.5 py-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <span>Mark Resolved</span>
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => handleUpdateContactStatus(selectedMessage.id, "unread")}
+                          className="px-3.5 py-2 rounded-lg bg-[#0c0e12] hover:bg-[#1a1f2a] text-[#94a1b5] hover:text-white border border-[#2a3344] text-xs font-semibold cursor-pointer"
+                        >
+                          Reopen as Unread
+                        </button>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteContactMessage(selectedMessage.id)}
+                      className="px-3 py-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Delete</span>
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex-1 flex flex-col items-center justify-center text-center p-6 space-y-2 text-[#5e6b82]">
+                  <Mail className="w-9 h-9 text-[#3d4960]" />
+                  <p className="text-sm font-semibold text-[#94a1b5]">Select a message to open it</p>
+                  <p className="text-xs max-w-xs">
+                    Click any contact submission on the left to read the full inquiry, reply by email, or mark it resolved.
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
         </section>
       )}
 

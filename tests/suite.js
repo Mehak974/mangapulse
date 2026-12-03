@@ -100,4 +100,28 @@ assert.strictEqual(hasModAccess("MODERATOR"), true, "MODERATOR must have forum m
 assert.strictEqual(hasModAccess("ADMIN"), true, "ADMIN must have forum moderation access");
 console.log("✔ RBAC role gate hierarchy invariants passed.");
 
-console.log("\n All 6 test invariant suites passed successfully (0 errors).");
+// 7. Test Contact Form Validation Boundaries
+function isValidContactSubmission({ name, email, subject, message }) {
+  if (!name?.trim() || !email?.trim() || !subject?.trim() || !message?.trim()) return false;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return false;
+  if (name.trim().length > 100 || email.trim().length > 150 || subject.trim().length > 200 || message.trim().length > 5000) return false;
+  return true;
+}
+
+assert.strictEqual(
+  isValidContactSubmission({ name: "Alex", email: "alex@example.com", subject: "Schedule fix", message: "Hello" }),
+  true
+);
+assert.strictEqual(
+  isValidContactSubmission({ name: "Alex", email: "not-an-email", subject: "Hi", message: "Hello" }),
+  false,
+  "Malformed contact email must fail"
+);
+assert.strictEqual(
+  isValidContactSubmission({ name: "", email: "alex@example.com", subject: "Hi", message: "Hello" }),
+  false,
+  "Blank contact name must fail"
+);
+console.log("✔ Contact submission validation invariants passed.");
+
+console.log("\n All 7 test invariant suites passed successfully (0 errors).");
