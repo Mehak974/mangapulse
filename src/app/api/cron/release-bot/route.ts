@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getScheduledDropsForDate, ScheduledDropItem } from "@/lib/mangaScheduleDb";
+import { getVisitedPages } from "@/lib/visitedPages";
 import { createClient } from "@supabase/supabase-js";
 import { submitToIndexNow } from "@/lib/indexnow";
 import crypto from "crypto";
@@ -154,13 +155,27 @@ async function handleReleaseBot(req: NextRequest) {
     embeds,
   };
 
-  // 6. Automatically submit released manga URLs to IndexNow for instant search indexing
-  if (drops.length > 0) {
-    const dropUrls = drops.flatMap((d) => [
-      `${siteUrl}/manga/${d.slug}`,
-      `${siteUrl}/release-date/${d.slug}`,
-    ]);
-    submitToIndexNow(dropUrls).catch((err) =>
+  // 6. Batch-submit today's active drops + newly discovered canonical URLs (last 24h) once daily to IndexNow
+  const batchUrls = new Set<string>();
+  for (const d of drops) {
+    batchUrls.add(`${siteUrl}/manga/${d.slug}`);
+    batchUrls.add(`${siteUrl}/release-date/${d.slug}`);
+  }
+  try {
+    const cutoffMs = Date.now() - 24 * 60 * 60 * 1000;
+    const discovered = await getVisitedPages();
+    for (const vp of discovered) {
+      const visitedMs = vp.last_visited_at ? Date.parse(vp.last_visited_at) : 0;
+      const p = vp.path.toLowerCase();
+      if (visitedMs >= cutoffMs && (!(p.startsWith("/manga/") || p.startsWith("/release-date/")) || /-\d+$/.test(p))) {
+        batchUrls.add(vp.url);
+      }
+    }
+  } catch {
+    // Non-fatal discovered pages read error
+  }
+  if (batchUrls.size > 0) {
+    submitToIndexNow(Array.from(batchUrls)).catch((err) =>
       console.warn("IndexNow background notification skipped:", err)
     );
   }
