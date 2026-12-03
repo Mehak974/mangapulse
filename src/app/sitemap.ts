@@ -7,6 +7,8 @@ import { getVisitedPages } from "@/lib/visitedPages";
 import { EDITORIAL_GUIDES } from "@/data/guidesData";
 import { VERIFIED_SCHEDULES } from "@/lib/mangaScheduleDb";
 
+export const revalidate = 3600; // Cache generated sitemap for 1 hour to keep Googlebot TTFB fast
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_URL;
   const now = new Date();
@@ -132,107 +134,72 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  // 3. Generate both pure title URLs (/manga/[title]) and ID-based URLs (/manga/[title]-[id])
+  // 3. Generate a single canonical URL per series (/manga/[slug-id] and /release-date/[slug-id])
   const delistedList = await getAllDelistedSlugs();
   const delistedSet = new Set(delistedList.map((s) => s.toLowerCase()));
 
   for (const manga of uniqueManga) {
     const titleSlug = slugify(manga.displayTitle);
-    const fullSlug = manga.slug;
+    const canonicalSlug = manga.slug || titleSlug;
 
     // Exclude delisted DMCA titles from sitemap
-    if (delistedSet.has(titleSlug) || delistedSet.has(fullSlug.toLowerCase())) {
+    if (!canonicalSlug || delistedSet.has(titleSlug) || delistedSet.has(canonicalSlug.toLowerCase())) {
       continue;
     }
 
-    // Pure title manga page (e.g. https://www.mangapulse.co/manga/one-piece)
-    if (titleSlug) {
-      addRoute({
-        url: `${baseUrl}/manga/${titleSlug}`,
-        lastModified: now,
-        changeFrequency: "daily",
-        priority: 0.85,
-      });
+    addRoute({
+      url: `${baseUrl}/manga/${canonicalSlug}`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.85,
+    });
 
-      // Pure title release countdown page (e.g. https://www.mangapulse.co/release-date/one-piece)
-      addRoute({
-        url: `${baseUrl}/release-date/${titleSlug}`,
-        lastModified: now,
-        changeFrequency: "hourly",
-        priority: 0.85,
-      });
-    }
-
-    // ID-based manga page (e.g. https://www.mangapulse.co/manga/one-piece-30013)
-    if (fullSlug && fullSlug !== titleSlug) {
-      addRoute({
-        url: `${baseUrl}/manga/${fullSlug}`,
-        lastModified: now,
-        changeFrequency: "daily",
-        priority: 0.8,
-      });
-
-      // ID-based countdown page (e.g. https://www.mangapulse.co/release-date/one-piece-30013)
-      addRoute({
-        url: `${baseUrl}/release-date/${fullSlug}`,
-        lastModified: now,
-        changeFrequency: "hourly",
-        priority: 0.8,
-      });
-    }
+    addRoute({
+      url: `${baseUrl}/release-date/${canonicalSlug}`,
+      lastModified: now,
+      changeFrequency: "hourly",
+      priority: 0.85,
+    });
   }
 
   // 3.5 Ensure all verified publication schedules are indexed at highest priority (0.95)
   for (const vs of VERIFIED_SCHEDULES) {
-    const slugCandidates: string[] = [];
-    if (vs.slugMatch) slugCandidates.push(...vs.slugMatch);
-    if (vs.titleMatch) {
-      vs.titleMatch.forEach((t) => {
-        const s = slugify(t);
-        if (s && !slugCandidates.includes(s)) slugCandidates.push(s);
-      });
+    const baseSlug =
+      vs.slugMatch?.[0] ||
+      (vs.titleMatch?.[0] ? slugify(vs.titleMatch[0]) : "");
+    if (!baseSlug) continue;
+
+    const canonicalSlug = vs.id ? `${baseSlug}-${vs.id}` : baseSlug;
+    if (delistedSet.has(baseSlug.toLowerCase()) || delistedSet.has(canonicalSlug.toLowerCase())) {
+      continue;
     }
 
-    for (const slug of slugCandidates) {
-      if (delistedSet.has(slug.toLowerCase())) continue;
-
-      // Pure slug
-      addRoute({
-        url: `${baseUrl}/manga/${slug}`,
-        lastModified: now,
-        changeFrequency: "daily",
-        priority: 0.95,
-      });
-      addRoute({
-        url: `${baseUrl}/release-date/${slug}`,
-        lastModified: now,
-        changeFrequency: "hourly",
-        priority: 0.95,
-      });
-
-      // ID-based slug if ID is known
-      if (vs.id) {
-        addRoute({
-          url: `${baseUrl}/manga/${slug}-${vs.id}`,
-          lastModified: now,
-          changeFrequency: "daily",
-          priority: 0.9,
-        });
-        addRoute({
-          url: `${baseUrl}/release-date/${slug}-${vs.id}`,
-          lastModified: now,
-          changeFrequency: "hourly",
-          priority: 0.9,
-        });
-      }
-    }
+    addRoute({
+      url: `${baseUrl}/manga/${canonicalSlug}`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.95,
+    });
+    addRoute({
+      url: `${baseUrl}/release-date/${canonicalSlug}`,
+      lastModified: now,
+      changeFrequency: "hourly",
+      priority: 0.95,
+    });
   }
 
-  // 4. Incorporate all user-visited and dynamically discovered pages
+  // 4. Incorporate user-visited canonical pages (skipping non-canonical duplicate pure slugs and auth/search walls)
   try {
     const visitedPages = await getVisitedPages();
     for (const vp of visitedPages) {
       const pathLower = vp.path.toLowerCase();
+      if (pathLower === "/dashboard" || pathLower === "/library" || pathLower === "/profile" || pathLower === "/settings") {
+        continue;
+      }
+      // Only include canonical ID-suffixed detail/countdown URLs to avoid duplicate slug cannibalization
+      if ((pathLower.startsWith("/manga/") || pathLower.startsWith("/release-date/")) && !/-\d+$/.test(pathLower)) {
+        continue;
+      }
       const isDelisted = Array.from(delistedSet).some((slug) =>
         pathLower.includes(`/manga/${slug}`) || pathLower.includes(`/release-date/${slug}`)
       );

@@ -173,8 +173,8 @@ export function generateEditorialSeriesDescription(manga: Partial<MangaItem>): G
   const totalChapters = (verified.isVerifiedInDb && (verified.totalChapters || verified.latestChapter))
     ? (verified.totalChapters || verified.latestChapter)
     : manga.chapters;
-  const isFinished = verified.isFinished || manga.status === "FINISHED";
-  const isHiatus = verified.isHiatus || manga.status === "HIATUS";
+  const isFinished = verified.isVerifiedInDb ? verified.isFinished : manga.status === "FINISHED";
+  const isHiatus = verified.isVerifiedInDb ? verified.isHiatus : manga.status === "HIATUS";
   const effectiveStatus = isFinished ? "FINISHED" : isHiatus ? "HIATUS" : (manga.status || "RELEASING");
 
   const year = manga.startDate?.year || "recent years";

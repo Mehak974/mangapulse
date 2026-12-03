@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { fetchMangaDetails, slugify } from "@/lib/anilist";
+import { fetchMangaDetails } from "@/lib/anilist";
 import { isMangaDelisted } from "@/lib/mangaOverrides";
 import { buildMetadata, generateCountdownSchema, SITE_URL } from "@/lib/seo";
 import { indexDiscoveredPages } from "@/lib/indexnow";
@@ -14,6 +14,8 @@ import MangaDetailActions from "@/components/MangaDetailActions";
 import { getVerifiedSchedule } from "@/lib/mangaScheduleDb";
 import { getGuideForManga } from "@/lib/guideMapping";
 import { Clock, Globe, ArrowLeft, Calendar, HelpCircle, CheckCircle, Bookmark, BookOpen, ChevronRight, Sparkles } from "lucide-react";
+
+export const revalidate = 1800; // 30 minutes ISR cache; CountdownTimer ticks live client-side
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -41,8 +43,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters);
   const matchingGuide = getGuideForManga(manga.slug, manga.id) || getGuideForManga(slug);
-  const isFinished = verified.isFinished || manga.status === "FINISHED";
-  const isHiatus = verified.isHiatus || manga.status === "HIATUS";
+  const isFinished = verified.isVerifiedInDb ? verified.isFinished : manga.status === "FINISHED";
+  const isHiatus = verified.isVerifiedInDb ? verified.isHiatus : manga.status === "HIATUS";
 
   const chapterNum = verified.nextChapter || manga.nextAiringChapter?.episodeOrChapter || (manga.chapters ? manga.chapters + 1 : "Upcoming");
 
@@ -64,7 +66,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return buildMetadata({
     title,
     description,
-    path: `/release-date/${slug}`,
+    path: `/release-date/${manga.slug}`,
     image: manga.coverImage.extraLarge || manga.coverImage.large || undefined,
   });
 }
@@ -78,17 +80,13 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
   if (!manga) notFound();
   if (await isMangaDelisted(manga.slug) || await isMangaDelisted(manga.displayTitle)) notFound();
 
-  // Auto-index newly discovered countdown and manga paths to IndexNow & Sitemap
-  const titleSlug = slugify(manga.displayTitle);
-  recordVisitedPage(`/release-date/${slug}`, { title: `${manga.displayTitle} Release Countdown` });
-  if (titleSlug && titleSlug !== slug) {
-    recordVisitedPage(`/release-date/${titleSlug}`, { title: `${manga.displayTitle} Release Countdown` });
-  }
+  // Auto-index canonical countdown path to IndexNow & Sitemap
+  recordVisitedPage(`/release-date/${manga.slug}`, { title: `${manga.displayTitle} Release Countdown` });
 
   const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters);
   const matchingGuide = getGuideForManga(manga.slug, manga.id) || getGuideForManga(slug);
-  const isFinished = verified.isFinished || manga.status === "FINISHED";
-  const isHiatus = verified.isHiatus || manga.status === "HIATUS";
+  const isFinished = verified.isVerifiedInDb ? verified.isFinished : manga.status === "FINISHED";
+  const isHiatus = verified.isVerifiedInDb ? verified.isHiatus : manga.status === "HIATUS";
 
   const chapterNum =
     verified.nextChapter ||
@@ -127,6 +125,8 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
     targetTimestamp: airingTimestamp,
     nextChapter: chapterNum,
     publisher: verified.publisher,
+    cadenceText: verified.cadenceText,
+    totalChapters: verified.totalChapters,
     isFinished,
     isHiatus,
   });
@@ -155,28 +155,28 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
       {/* Page Header */}
       <div className="space-y-2 border-b border-[#1e2430] pb-6">
         <div className="flex items-center gap-2">
-          <span className={`w-2 h-2 rounded-full ${manga.status === "FINISHED" ? "bg-emerald-500" : manga.status === "HIATUS" ? "bg-amber-500" : "bg-blue-500"}`}></span>
+          <span className={`w-2 h-2 rounded-full ${isFinished ? "bg-emerald-500" : isHiatus ? "bg-amber-500" : "bg-blue-500"}`}></span>
           <span className="font-mono text-[11px] uppercase tracking-wider text-[#94a1b5]">
-            {manga.status === "FINISHED"
+            {isFinished
               ? "Series Completed & Concluded"
-              : manga.status === "HIATUS"
+              : isHiatus
               ? "Official Publication Hiatus"
               : "Confirmed Worldwide Simulpub Schedule"}
           </span>
         </div>
 
         <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-          {manga.status === "FINISHED"
+          {isFinished
             ? `${manga.displayTitle} — All Chapters Released`
-            : manga.status === "HIATUS"
+            : isHiatus
             ? `${manga.displayTitle} — Publication Hiatus & Status`
             : `${manga.displayTitle} Chapter ${chapterNum} Release Date & Countdown`}
         </h1>
 
         <p className="text-xs sm:text-sm text-[#94a1b5] leading-relaxed">
-          {manga.status === "FINISHED"
+          {isFinished
             ? `Official serialization for ${manga.displayTitle} has completed. Read all released chapters legally on authorized publisher platforms.`
-            : manga.status === "HIATUS"
+            : isHiatus
             ? `Official serialization for ${manga.displayTitle} is currently on hiatus. Read verified chapters and track status updates on official platforms.`
             : manga.countryOfOrigin === "KR"
             ? `The upcoming chapter of ${manga.displayTitle} is scheduled for official digital release on authorized webtoon platforms including ${verified.publisher || "LINE Webtoon, Tapas, and KakaoPage"}.`
@@ -285,7 +285,7 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
       </div>
 
       {/* Prominent High-Visibility Countdown Timer or Status Box */}
-      {manga.status === "FINISHED" ? (
+      {isFinished ? (
         <div className="surface-card rounded-xl p-6 border border-emerald-500/30 bg-emerald-500/5 text-center space-y-2">
           <div className="inline-block px-3 py-1 rounded bg-emerald-500/10 text-emerald-400 font-bold text-sm">
             Series Officially Completed
@@ -294,7 +294,7 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
             {manga.displayTitle} has concluded its official serialization with {manga.chapters ? `${manga.chapters} chapters` : "all chapters released"}. There are no active upcoming chapter countdowns.
           </p>
         </div>
-      ) : manga.status === "HIATUS" ? (
+      ) : isHiatus ? (
         <div className="surface-card rounded-xl p-6 border border-amber-500/30 bg-amber-500/5 text-center space-y-2">
           <div className="inline-block px-3 py-1 rounded bg-amber-500/10 text-amber-400 font-bold text-sm">
             Official Publication Hiatus
@@ -361,12 +361,12 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
         <div className="space-y-3 text-xs leading-relaxed text-[#94a1b5]">
           <div className="p-3.5 rounded-lg bg-[#0c0e12] border border-[#1e2430]">
             <div className="font-bold text-white mb-1">
-              {manga.status === "FINISHED"
+              {isFinished
                 ? `Is ${manga.displayTitle} officially completed?`
                 : `Where can I read ${manga.displayTitle} Chapter ${chapterNum} legally for free?`}
             </div>
             <div>
-              {manga.status === "FINISHED"
+              {isFinished
                 ? `Yes, official serialization for ${manga.displayTitle} has concluded with all ${manga.chapters ? `${manga.chapters} ` : ""}chapters released. You can read the complete series on authorized publisher directories linked above.`
                 : manga.countryOfOrigin === "KR"
                 ? `Official digital webtoon platforms such as LINE Webtoon, Tapas, and Tappytoon host authorized English releases. Readers can access serialized episodes legally, with many series supporting daily free pass unlocks on official mobile apps.`
@@ -378,12 +378,12 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
 
           <div className="p-3.5 rounded-lg bg-[#0c0e12] border border-[#1e2430]">
             <div className="font-bold text-white mb-1">
-              {manga.status === "FINISHED"
+              {isFinished
                 ? `Will there be any new chapters of ${manga.displayTitle}?`
                 : `Is ${manga.displayTitle} on break or delayed this week?`}
             </div>
             <div>
-              {manga.status === "FINISHED"
+              {isFinished
                 ? `The main story serialization has completed in full. Any future special side stories, epilogues, or volume print editions will be cataloged on this official directory.`
                 : `Our countdown timer synchronizes automatically with official publisher airing schedules. If the magazine announces a scheduled creative break or national holiday hiatus, the countdown timer updates to reflect the new verified date.`}
             </div>

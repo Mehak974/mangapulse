@@ -42,7 +42,6 @@ export async function POST(req: NextRequest) {
         baseUrl,
         `${baseUrl}/trending`,
         `${baseUrl}/browse`,
-        `${baseUrl}/dashboard`,
         `${baseUrl}/donate`,
         `${baseUrl}/forum`,
         `${baseUrl}/guides`,
@@ -56,20 +55,10 @@ export async function POST(req: NextRequest) {
         mangaList = getFallbackMangaList();
       }
 
-      const mangaUrls = (mangaList || []).flatMap((m) => {
-        const titleSlug = slugify(m.displayTitle);
-        const urls = [
-          `${baseUrl}/manga/${m.slug}`,
-          `${baseUrl}/release-date/${m.slug}`,
-        ];
-        if (titleSlug && titleSlug !== m.slug) {
-          urls.push(
-            `${baseUrl}/manga/${titleSlug}`,
-            `${baseUrl}/release-date/${titleSlug}`
-          );
-        }
-        return urls;
-      });
+      const mangaUrls = (mangaList || []).flatMap((m) => [
+        `${baseUrl}/manga/${m.slug}`,
+        `${baseUrl}/release-date/${m.slug}`,
+      ]);
 
       urlsToSubmit = [...coreUrls, ...mangaUrls];
     }

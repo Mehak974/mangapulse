@@ -5,6 +5,8 @@ import { buildMetadata } from "@/lib/seo";
 import { EDITORIAL_GUIDES } from "@/data/guidesData";
 import GuidesExplorer from "@/components/GuidesExplorer";
 
+export const revalidate = 3600;
+
 export const metadata = buildMetadata({
   title: "Manga & Manhwa Editorial Guides, Reading Orders & Publisher Breakdown",
   description:

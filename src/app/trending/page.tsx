@@ -466,8 +466,20 @@ export default function TrendingPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen py-24 flex items-center justify-center text-sm text-[#94a1b5]">
-          Loading directory...
+        <div className="pb-20 space-y-8">
+          <section className="bg-[#0c0e12] border-b border-[#1e2430] py-8 px-4 lg:px-8">
+            <div className="max-w-7xl mx-auto">
+              <h1 className="text-xl md:text-2xl font-bold text-white tracking-tight">
+                Trending Manga &amp; Official Simulpub Directory
+              </h1>
+              <p className="text-xs text-[#94a1b5] mt-1">
+                The most read and anticipated manga, manhwa, and webtoon chapters releasing worldwide right now.
+              </p>
+            </div>
+          </section>
+          <div className="py-16 text-center text-sm text-[#94a1b5]">
+            Loading directory...
+          </div>
         </div>
       }
     >

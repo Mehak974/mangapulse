@@ -36,17 +36,21 @@ import { getVerifiedSchedule, getVerifiedScheduleItem, VerifiedSchedule } from "
  * Releasing series drop on their specific magazine day (Sun, Mon, Tue, Wed, Thu, Fri, Sat, or Monthly).
  */
 export function calculateMangaReleaseSchedule(media: any): ReleaseSchedule | null {
-  const isFinished =
-    media?.status === "FINISHED" ||
-    media?.status === "CANCELLED" ||
-    (typeof media?.status === "string" && (media.status.toUpperCase() === "FINISHED" || media.status.toUpperCase() === "CANCELLED"));
-  if (isFinished) return null;
-
   const displayTitle = getDisplayTitle(media.title);
   const verified = getVerifiedSchedule(media.id, displayTitle, media.status, media.chapters);
 
-  if (verified.isFinished || verified.isHiatus || !verified.targetTimestamp) {
-    return null;
+  if (verified.isVerifiedInDb) {
+    if (verified.isFinished || verified.isHiatus || !verified.targetTimestamp) {
+      return null;
+    }
+  } else {
+    const isFinished =
+      media?.status === "FINISHED" ||
+      media?.status === "CANCELLED" ||
+      (typeof media?.status === "string" && (media.status.toUpperCase() === "FINISHED" || media.status.toUpperCase() === "CANCELLED"));
+    if (isFinished || verified.isHiatus || !verified.targetTimestamp) {
+      return null;
+    }
   }
 
   const now = Math.floor(Date.now() / 1000);
@@ -65,12 +69,12 @@ export function formatMangaItem(media: any): MangaItem {
 
   const verified = getVerifiedSchedule(media.id, displayTitle, media.status, media.chapters);
 
-  // If verified ongoing schedule exists, enforce RELEASING status and consistent latest chapter
-  const isFinishedMedia =
-    verified.isFinished ||
+  // Verified schedule DB overrides stale third-party status (e.g. AniList Part 1/Part 2 splits)
+  const rawFinished =
     media.status === "FINISHED" ||
     media.status === "CANCELLED" ||
     (typeof media.status === "string" && (media.status.toUpperCase() === "FINISHED" || media.status.toUpperCase() === "CANCELLED"));
+  const isFinishedMedia = verified.isVerifiedInDb ? verified.isFinished : rawFinished;
 
   const isVerifiedOngoing = !isFinishedMedia && !verified.isHiatus && verified.targetTimestamp !== null;
   const status = isFinishedMedia
@@ -445,7 +449,8 @@ function synthesizeMangaFromVerified(
       .join(" ")
     : "Verified Series";
   const finalId = verified.id || requestedId || 100000;
-  const slug = requestedSlug || `${slugify(displayTitle)}-${finalId}`;
+  const canonicalSlug = `${slugify(displayTitle)}-${finalId}`;
+  const slug = verified.id || requestedId ? canonicalSlug : (requestedSlug || canonicalSlug);
 
   const schedule = calculateMangaReleaseSchedule({
     id: finalId,
@@ -531,6 +536,20 @@ export async function fetchMangaDetails(slugOrId: string | number): Promise<{
     if (!id) {
       search = slugOrId.replace(/-/g, " ");
     }
+  }
+
+  // Fast-path for custom non-AniList catalog entries (id >= 900000) to avoid wasted AniList roundtrips
+  const customMatch = getFallbackMangaList().find(
+    (m) =>
+      m.id >= 900000 &&
+      (m.id === id ||
+        slugify(m.displayTitle) === slugOrId ||
+        m.slug === slugOrId ||
+        m.synonyms?.some((s) => slugify(s) === slugOrId))
+  );
+  if (customMatch) {
+    const recs = await getSmartRecommendations(customMatch);
+    return { manga: customMatch, recommendations: recs };
   }
 
   const variables: Record<string, any> = {};

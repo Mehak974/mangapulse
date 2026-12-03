@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { fetchMangaDetails, slugify } from "@/lib/anilist";
+import { fetchMangaDetails } from "@/lib/anilist";
 import { isMangaDelisted } from "@/lib/mangaOverrides";
 import { buildMetadata, generateBookSchema, generateCountdownSchema, SITE_URL } from "@/lib/seo";
 import { indexDiscoveredPages } from "@/lib/indexnow";
@@ -13,6 +13,8 @@ import MangaDetailTabs from "@/components/MangaDetailTabs";
 import { getOfficialLinksForManga } from "@/lib/officialLinks";
 import { getVerifiedSchedule } from "@/lib/mangaScheduleDb";
 import { Star, ShieldCheck } from "lucide-react";
+
+export const revalidate = 1800; // 30 minutes ISR cache for fast TTFB and Googlebot crawl efficiency
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -39,7 +41,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters);
-  const isFinished = verified.isFinished || manga.status === "FINISHED";
+  const isFinished = verified.isVerifiedInDb ? verified.isFinished : manga.status === "FINISHED";
   const nextChapter = verified.nextChapter || manga.nextAiringChapter?.episodeOrChapter;
   const total = (verified.isVerifiedInDb && (verified.totalChapters || verified.latestChapter)) ? (verified.totalChapters || verified.latestChapter) : manga.chapters;
 
@@ -61,7 +63,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return buildMetadata({
     title,
     description,
-    path: `/manga/${slug}`,
+    path: `/manga/${manga.slug}`,
     image: manga.coverImage.extraLarge || manga.coverImage.large || undefined,
   });
 }
@@ -75,12 +77,8 @@ export default async function MangaDetailPage({ params }: PageProps) {
   if (!manga) notFound();
   if (await isMangaDelisted(manga.slug) || await isMangaDelisted(manga.displayTitle)) notFound();
 
-  // Auto-index newly discovered manga and pure-title paths to IndexNow & Sitemap
-  const titleSlug = slugify(manga.displayTitle);
-  recordVisitedPage(`/manga/${slug}`, { title: manga.displayTitle });
-  if (titleSlug && titleSlug !== slug) {
-    recordVisitedPage(`/manga/${titleSlug}`, { title: manga.displayTitle });
-  }
+  // Auto-index canonical manga path to IndexNow & Sitemap
+  recordVisitedPage(`/manga/${manga.slug}`, { title: manga.displayTitle });
 
   const coverUrl =
     manga.coverImage.extraLarge ||
