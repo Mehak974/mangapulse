@@ -147,6 +147,14 @@ export default async function HomePage() {
     EDITORIAL_GUIDES.find((g) => g.slug === "one-piece-final-saga-reading-guide") ||
     EDITORIAL_GUIDES[0];
 
+  const secondaryGuides: GuideArticle[] = [
+    "official-manga-simulpub-guide-2026",
+    "where-to-legally-read-korean-manhwa-guide",
+    "digital-manga-licensing-and-scanlation-impact",
+  ]
+    .map((slug) => EDITORIAL_GUIDES.find((g) => g.slug === slug))
+    .filter((g): g is GuideArticle => Boolean(g));
+
   return (
     <div className="space-y-16 pb-20 pt-6">
       {/* Section 1: Active Imminent Chapter Countdowns */}
@@ -237,7 +245,7 @@ export default async function HomePage() {
               href="/guides"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors whitespace-nowrap self-start sm:self-auto"
             >
-              <span>Explore All 15 Editorial Guides</span>
+              <span>Explore All {EDITORIAL_GUIDES.length} Editorial Guides</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -299,6 +307,68 @@ export default async function HomePage() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
+            </div>
+          </div>
+
+          {secondaryGuides.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+              {secondaryGuides.map((guide) => (
+                <article
+                  key={guide.slug}
+                  className="surface-card rounded-xl border border-[#2a3344] hover:border-blue-500/40 p-4 flex flex-col justify-between gap-3 transition-colors group"
+                >
+                  <div className="space-y-2.5">
+                    <div className="relative aspect-[16/9] rounded-lg overflow-hidden bg-[#0c0e12] border border-[#1e2430]">
+                      <img
+                        src={guide.coverImage}
+                        alt={guide.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="flex items-center gap-2 text-[10px] font-mono text-[#94a1b5]">
+                      <span className="text-blue-400 font-bold uppercase">{guide.category}</span>
+                      <span>•</span>
+                      <span>{guide.readTime}</span>
+                    </div>
+                    <Link href={`/guides/${guide.slug}`} className="block">
+                      <h4 className="font-bold text-sm text-white group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
+                        {guide.title}
+                      </h4>
+                    </Link>
+                    <p className="text-xs text-[#94a1b5] line-clamp-2 leading-relaxed">
+                      {guide.summary}
+                    </p>
+                  </div>
+                  <Link
+                    href={`/guides/${guide.slug}`}
+                    className="text-xs font-semibold text-blue-400 hover:text-blue-300 inline-flex items-center gap-1 pt-2 border-t border-[#1e2430]"
+                  >
+                    <span>Read Editorial Guide</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </Link>
+                </article>
+              ))}
+            </div>
+          )}
+
+          {/* Editorial Mission & Methodology Overview */}
+          <div className="p-5 sm:p-6 rounded-xl bg-[#0e121a] border border-[#1e2430] grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm text-[#94a1b5] leading-relaxed">
+            <div className="space-y-2">
+              <h3 className="text-sm font-bold text-white">
+                How MangaPulse Verifies Official Simulpub Schedules
+              </h3>
+              <p>
+                Every weekly, bi-weekly, and monthly countdown tracked on MangaPulse is cross-checked directly against Japanese and Korean magazine publication calendars—including Shueisha&apos;s Weekly Shonen Jump and Shonen Jump+, Kodansha&apos;s Weekly Shonen Magazine, and Naver WEBTOON. Instead of relying on rumor timelines or unauthorized scanlation drops, our editors align timers to official 15:00 UTC (00:00 JST) worldwide simulpub windows.
+              </p>
+            </div>
+            <div className="space-y-2">
+              <h3 className="text-sm font-bold text-white">
+                Human-Curated Reading Orders &amp; Legal Discovery
+              </h3>
+              <p>
+                MangaPulse is an independent editorial hub and reading tracker built with a strict zero-piracy policy: we never host, rip, or mirror copyrighted comic pages. Our staff publishes in-depth arc breakdowns, anime-to-manga transition chapters, and licensing explainers so readers can catch up legally across MANGA Plus, Viz Media, K Manga, and authorized digital bookstores while directly supporting creators.
+              </p>
             </div>
           </div>
         </section>

@@ -1,11 +1,11 @@
 import { MetadataRoute } from "next";
-import { fetchPopular, fetchTrending, getFallbackMangaList, slugify } from "@/lib/anilist";
+import { fetchPopular, getFallbackMangaList, slugify } from "@/lib/anilist";
 import { MangaItem } from "@/types/manga";
 import { SITE_URL } from "@/lib/seo";
 import { getAllDelistedSlugs } from "@/lib/mangaOverrides";
-import { getVisitedPages } from "@/lib/visitedPages";
 import { EDITORIAL_GUIDES } from "@/data/guidesData";
 import { VERIFIED_SCHEDULES } from "@/lib/mangaScheduleDb";
+import { BESPOKE_EDITORIAL_REVIEWS } from "@/lib/seriesDescriptionGenerator";
 
 export const revalidate = 3600; // Cache generated sitemap for 1 hour to keep Googlebot TTFB fast
 
@@ -99,32 +99,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   staticRoutes.forEach(addRoute);
 
-  // 2. Fetch popular and trending titles to index dynamic detail and countdown pages
+  // 2. Include top popular series + verified fallback catalog (skip speculative/thin countdown bloat)
   const mangaPool: MangaItem[] = [];
   try {
-    const [page1Res, page2Res, trendingRes] = await Promise.allSettled([
-      fetchPopular(1, 50),
-      fetchPopular(2, 50),
-      fetchTrending(1, 50),
-    ]);
-    if (page1Res.status === "fulfilled" && Array.isArray(page1Res.value)) {
-      mangaPool.push(...page1Res.value);
-    }
-    if (page2Res.status === "fulfilled" && Array.isArray(page2Res.value)) {
-      mangaPool.push(...page2Res.value);
-    }
-    if (trendingRes.status === "fulfilled" && Array.isArray(trendingRes.value)) {
-      mangaPool.push(...trendingRes.value);
-    }
+    const page1 = await fetchPopular(1, 24);
+    if (Array.isArray(page1)) mangaPool.push(...page1);
   } catch {
     // Network or rate limit fallback
   }
 
-  // Always append verified fallback titles to guarantee indexing top series
   const fallbackList = getFallbackMangaList();
   mangaPool.push(...fallbackList);
 
-  // Deduplicate by ID
   const seenIds = new Set<number>();
   const uniqueManga: MangaItem[] = [];
   for (const m of mangaPool) {
@@ -134,32 +120,36 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  // 3. Generate a single canonical URL per series (/manga/[slug-id] and /release-date/[slug-id])
   const delistedList = await getAllDelistedSlugs();
   const delistedSet = new Set(delistedList.map((s) => s.toLowerCase()));
+  const verifiedIdSet = new Set(VERIFIED_SCHEDULES.map((vs) => vs.id).filter(Boolean));
 
+  // 3. Index series directory pages that are flagship popular or have bespoke editorials;
+  // only emit /release-date/[slug] for titles with manually verified schedules.
   for (const manga of uniqueManga) {
     const titleSlug = slugify(manga.displayTitle);
     const canonicalSlug = manga.slug || titleSlug;
 
-    // Exclude delisted DMCA titles from sitemap
     if (!canonicalSlug || delistedSet.has(titleSlug) || delistedSet.has(canonicalSlug.toLowerCase())) {
       continue;
     }
 
+    const hasBespokeEditorial = Boolean(BESPOKE_EDITORIAL_REVIEWS[titleSlug]);
     addRoute({
       url: `${baseUrl}/manga/${canonicalSlug}`,
       lastModified: now,
       changeFrequency: "daily",
-      priority: 0.85,
+      priority: hasBespokeEditorial ? 0.9 : 0.8,
     });
 
-    addRoute({
-      url: `${baseUrl}/release-date/${canonicalSlug}`,
-      lastModified: now,
-      changeFrequency: "hourly",
-      priority: 0.85,
-    });
+    if (verifiedIdSet.has(manga.id)) {
+      addRoute({
+        url: `${baseUrl}/release-date/${canonicalSlug}`,
+        lastModified: now,
+        changeFrequency: "hourly",
+        priority: 0.85,
+      });
+    }
   }
 
   // 3.5 Ensure all verified publication schedules are indexed at highest priority (0.95)
@@ -186,34 +176,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "hourly",
       priority: 0.95,
     });
-  }
-
-  // 4. Incorporate user-visited canonical pages (skipping non-canonical duplicate pure slugs and auth/search walls)
-  try {
-    const visitedPages = await getVisitedPages();
-    for (const vp of visitedPages) {
-      const pathLower = vp.path.toLowerCase();
-      if (pathLower === "/dashboard" || pathLower === "/library" || pathLower === "/profile" || pathLower === "/settings") {
-        continue;
-      }
-      // Only include canonical ID-suffixed detail/countdown URLs to avoid duplicate slug cannibalization
-      if ((pathLower.startsWith("/manga/") || pathLower.startsWith("/release-date/")) && !/-\d+$/.test(pathLower)) {
-        continue;
-      }
-      const isDelisted = Array.from(delistedSet).some((slug) =>
-        pathLower.includes(`/manga/${slug}`) || pathLower.includes(`/release-date/${slug}`)
-      );
-      if (!isDelisted) {
-        addRoute({
-          url: vp.url,
-          lastModified: vp.last_visited_at ? new Date(vp.last_visited_at) : now,
-          changeFrequency: vp.changeFrequency || "daily",
-          priority: vp.priority || 0.8,
-        });
-      }
-    }
-  } catch (err) {
-    console.warn("Could not enrich sitemap with visited pages:", err);
   }
 
   return Array.from(urlMap.values());

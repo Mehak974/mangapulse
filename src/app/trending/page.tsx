@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import MangaCard from "@/components/MangaCard";
 import { MangaItem } from "@/types/manga";
-import { fetchBrowseManga, BrowseFilters } from "@/lib/anilist";
+import { fetchBrowseManga, BrowseFilters, getFallbackMangaList } from "@/lib/anilist";
 
 const GENRES = [
   "All",
@@ -546,22 +546,43 @@ function TrendingContent() {
 }
 
 export default function TrendingPage() {
+  const ssrHighlights = getFallbackMangaList().slice(0, 12);
   return (
     <Suspense
       fallback={
         <div className="pb-20 space-y-8">
           <section className="bg-[#0c0e12] border-b border-[#1e2430] py-8 px-4 lg:px-8">
-            <div className="max-w-7xl mx-auto">
+            <div className="max-w-7xl mx-auto space-y-2">
               <h1 className="text-xl md:text-2xl font-bold text-white tracking-tight">
                 Trending Manga &amp; Official Simulpub Directory
               </h1>
-              <p className="text-xs text-[#94a1b5] mt-1">
-                The most read and anticipated manga, manhwa, and webtoon chapters releasing worldwide right now.
+              <p className="text-xs sm:text-sm text-[#94a1b5] max-w-3xl leading-relaxed">
+                Explore the most widely read manga, manhwa, and webtoon series releasing worldwide across Shueisha MANGA Plus, Viz Media, Kodansha K Manga, and LINE Webtoon. Every series entry includes verified drop calendars, chapter guides, and authorized reading links.
               </p>
             </div>
           </section>
-          <div className="py-16 text-center text-sm text-[#94a1b5]">
-            Loading directory...
+          <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {ssrHighlights.map((m) => (
+                <Link
+                  key={m.id}
+                  href={`/manga/${m.slug}`}
+                  className="p-4 rounded-xl bg-[#13171f] border border-[#1e2430] hover:border-blue-500/40 space-y-1.5 transition-colors block"
+                >
+                  <div className="text-sm font-bold text-white">{m.displayTitle}</div>
+                  <p className="text-xs text-[#94a1b5] line-clamp-2">{m.description}</p>
+                  <div className="text-[11px] font-mono text-blue-400 pt-1">
+                    {m.genres.slice(0, 3).join(" • ")}
+                  </div>
+                </Link>
+              ))}
+            </div>
+            <div className="text-xs text-[#94a1b5] pt-2">
+              Looking for reading orders or platform comparisons? Visit our{" "}
+              <Link href="/guides" className="text-blue-400 hover:underline font-semibold">
+                Editorial Guides Hub
+              </Link>.
+            </div>
           </div>
         </div>
       }
