@@ -12,6 +12,7 @@ import FoundingPatronModal from "@/components/FoundingPatronModal";
 import PWAInstallPrompt from "@/components/PWAInstallPrompt";
 import PageVisitTracker from "@/components/PageVisitTracker";
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const viewport: Viewport = {
   themeColor: "#0c0e12",
@@ -172,6 +173,7 @@ export default function RootLayout({
           <PWAInstallPrompt />
           <PageVisitTracker />
           <Analytics />
+          <SpeedInsights />
         </AuthProvider>
       </body>
     </html>
