@@ -11,7 +11,7 @@ import CollectionPickerModal from "@/components/CollectionPickerModal";
 import FoundingPatronModal from "@/components/FoundingPatronModal";
 import PWAInstallPrompt from "@/components/PWAInstallPrompt";
 import PageVisitTracker from "@/components/PageVisitTracker";
-import { Analytics } from "@vercel/analytics/react";
+import { Analytics } from "@vercel/analytics/next";
 
 export const viewport: Viewport = {
   themeColor: "#0c0e12",
