@@ -10,6 +10,17 @@ export interface GuideArticle {
   coverImage: string;
   tags: string[];
   relatedSlugs?: string[];
+  event?: {
+    name: string;
+    description: string;
+    startDate: string;
+    endDate: string;
+    locationName: string;
+    addressLocality: string;
+    addressRegion: string;
+    addressCountry: string;
+    isAccessibleForFree?: boolean;
+  };
   sections: {
     heading: string;
     subheadings?: {
@@ -34,6 +45,702 @@ export interface GuideArticle {
 }
 
 export const EDITORIAL_GUIDES: GuideArticle[] = [
+  {
+    "slug": "jump-festa-2027-schedule-stream-times",
+    "title": "Jump Festa 2027 Schedule, Stream Times & Lineup",
+    "summary": "Jump Festa 2027 runs Dec 19–20 at Makuhari Messe. Full Super Stage schedule with times for US, UK and India, how to watch free on YouTube, and what to expect from Kagurabachi, One Piece and Chainsaw Man.",
+    "category": "Industry Guide",
+    "author": "MangaPulse Editorial Staff",
+    "publishedAt": "December 7, 2026",
+    "lastVerified": "December 7, 2026",
+    "readTime": "9 min read",
+    "coverImage": "/images/guides/jump-festa-2027-hero.png",
+    "tags": [
+      "Jump Festa 2027",
+      "Kagurabachi",
+      "One Piece",
+      "Chainsaw Man",
+      "Jujutsu Kaisen",
+      "Dandadan",
+      "Shonen Jump"
+    ],
+    "relatedSlugs": [
+      "winter-2027-anime-release-dates-read-manga",
+      "crunchyroll-manga-december-2026-expansion-print-releases",
+      "one-piece-final-saga-reading-guide"
+    ],
+    "event": {
+      "name": "Jump Festa 2027",
+      "description": "Shueisha's 28th annual Jump Festa fan event featuring 34 stage programs across Jump Super Stage, Jump Studio, and Jump Station Online, streamed live on Jump Channel.",
+      "startDate": "2026-12-19T09:00:00+09:00",
+      "endDate": "2026-12-20T17:35:00+09:00",
+      "locationName": "Makuhari Messe",
+      "addressLocality": "Chiba",
+      "addressRegion": "Chiba Prefecture",
+      "addressCountry": "JP",
+      "isAccessibleForFree": true
+    },
+    "sections": [
+      {
+        "heading": "Quick Answer: Jump Festa 2027 Dates, Stream & Key Panels",
+        "body": [
+          "Jump Festa 2027 is Shueisha's annual celebration of its Shonen Jump franchises, and it is where new anime seasons, movie dates and manga news usually get announced. This year it runs **December 19–20, 2026**, and anyone can watch the main stages online for free.",
+          "This guide has the full stage schedule converted to your time zone, how to watch, and what announcements to expect."
+        ],
+        "table": {
+          "headers": [
+            "Event Detail",
+            "Confirmed Info"
+          ],
+          "rows": [
+            [
+              "Dates",
+              "Saturday, December 19, and Sunday, December 20, 2026"
+            ],
+            [
+              "Venue",
+              "Makuhari Messe, Chiba, Japan (Halls 1–9 and 11)"
+            ],
+            [
+              "Hours",
+              "9:00 AM to 5:00 PM JST (last entry 4:30 PM)"
+            ],
+            [
+              "Watch Online",
+              "Free on the official [Jump Channel on YouTube](https://www.youtube.com/@jumpchannel)"
+            ],
+            [
+              "Super Stage",
+              "15 titles (8 on Saturday, 7 on Sunday)"
+            ],
+            [
+              "Opening Stage",
+              "[Kagurabachi](/release-date/kagurabachi-169355), Sat Dec 19, 11:40–12:10 JST"
+            ],
+            [
+              "Chainsaw Man Stage",
+              "[Chainsaw Man](/release-date/chainsaw-man-105778), Sun Dec 20, 12:25–12:55 JST, with Kikunosuke Toya (Denji)"
+            ],
+            [
+              "Closing Stage",
+              "[ONE PIECE](/release-date/one-piece-30013), Sun Dec 20, 16:45–17:35 JST (extended 50-minute slot)"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "What Is Jump Festa 2027?",
+        "image": {
+          "src": "/images/guides/jump-festa-2027-stages.png",
+          "alt": "Diagram showing 34 Jump Festa 2027 programs split across Jump Super Stage (15), Jump Studio (10), and Jump Station Online (9)",
+          "caption": "Jump Festa 2027 spans 34 programs across three stages and five Shueisha manga magazines."
+        },
+        "body": [
+          "Jump Festa is a two-day fan event run by Shueisha. The 2027 edition is the 28th and covers five Shueisha publications: **Weekly Shonen Jump**, **Shonen Jump+**, **V Jump**, **Jump SQ.**, and **Saikyo Jump**.",
+          "It brings **34 programs** across three stages: **Jump Super Stage** (15 headline panels with voice actors and staff), **Jump Studio** (10 focused anime programs), and **Jump Station Online** (9 programs made for online viewing).",
+          "**Attending in person:** Admission is free through an advance lottery, and watching a Super Stage live requires a separate stage ticket. Lottery results are scheduled for around December 11. The venue uses Makuhari Messe Halls 1–9 and 11, a short walk from Kaihin-Makuhari Station on the JR Keiyo Line."
+        ]
+      },
+      {
+        "heading": "Full Jump Super Stage Schedule (With Local Time Zones)",
+        "image": {
+          "src": "/images/guides/jump-festa-2027-timeline.png",
+          "alt": "Two-day timeline showing Saturday December 19 and Sunday December 20 Jump Super Stage panel slots in JST",
+          "caption": "All 15 Jump Super Stage slots in Japan Standard Time, anchored by Kagurabachi opening Day 1 and One Piece closing Day 2."
+        },
+        "body": [
+          "All times below are Japan Standard Time (JST) from the official schedule, converted for common regions. **US times fall on the previous evening for most stages**, so check the day column carefully before setting alarms.",
+          "**Saturday, December 19 (JST)** opens Day 1 with *Kagurabachi* and wraps up with *Naruto*. **Sunday, December 20 (JST)** opens with *Haikyu!!* and closes with an extended 50-minute *ONE PIECE* presentation."
+        ],
+        "table": {
+          "headers": [
+            "Day & Stage",
+            "JST",
+            "UTC / UK",
+            "US Eastern",
+            "US Pacific",
+            "India (IST)"
+          ],
+          "rows": [
+            [
+              "Sat: Kagurabachi",
+              "11:40–12:10",
+              "02:40",
+              "Fri 9:40 PM",
+              "Fri 6:40 PM",
+              "8:10 AM"
+            ],
+            [
+              "Sat: Oblivion Battery",
+              "12:25–12:55",
+              "03:25",
+              "Fri 10:25 PM",
+              "Fri 7:25 PM",
+              "8:55 AM"
+            ],
+            [
+              "Sat: The Prince of Tennis II",
+              "13:10–13:40",
+              "04:10",
+              "Fri 11:10 PM",
+              "Fri 8:10 PM",
+              "9:40 AM"
+            ],
+            [
+              "Sat: World Trigger",
+              "13:55–14:25",
+              "04:55",
+              "Fri 11:55 PM",
+              "Fri 8:55 PM",
+              "10:25 AM"
+            ],
+            [
+              "Sat: Sakamoto Days",
+              "14:40–15:10",
+              "05:40",
+              "Sat 12:40 AM",
+              "Fri 9:40 PM",
+              "11:10 AM"
+            ],
+            [
+              "Sat: Jujutsu Kaisen",
+              "15:25–15:55",
+              "06:25",
+              "Sat 1:25 AM",
+              "Fri 10:25 PM",
+              "11:55 AM"
+            ],
+            [
+              "Sat: My Hero Academia",
+              "16:10–16:40",
+              "07:10",
+              "Sat 2:10 AM",
+              "Fri 11:10 PM",
+              "12:40 PM"
+            ],
+            [
+              "Sat: Naruto",
+              "16:55–17:25",
+              "07:55",
+              "Sat 2:55 AM",
+              "Fri 11:55 PM",
+              "1:25 PM"
+            ],
+            [
+              "Sun: Haikyu!!",
+              "11:40–12:10",
+              "02:40",
+              "Sat 9:40 PM",
+              "Sat 6:40 PM",
+              "8:10 AM"
+            ],
+            [
+              "Sun: Chainsaw Man",
+              "12:25–12:55",
+              "03:25",
+              "Sat 10:25 PM",
+              "Sat 7:25 PM",
+              "8:55 AM"
+            ],
+            [
+              "Sun: Dandadan",
+              "13:10–13:40",
+              "04:10",
+              "Sat 11:10 PM",
+              "Sat 8:10 PM",
+              "9:40 AM"
+            ],
+            [
+              "Sun: Spy x Family",
+              "13:55–14:25",
+              "04:55",
+              "Sat 11:55 PM",
+              "Sat 8:55 PM",
+              "10:25 AM"
+            ],
+            [
+              "Sun: Demon Slayer",
+              "14:40–15:10",
+              "05:40",
+              "Sun 12:40 AM",
+              "Sat 9:40 PM",
+              "11:10 AM"
+            ],
+            [
+              "Sun: Akane-banashi",
+              "15:25–15:55",
+              "06:25",
+              "Sun 1:25 AM",
+              "Sat 10:25 PM",
+              "11:55 AM"
+            ],
+            [
+              "Sun: ONE PIECE (50 min)",
+              "16:45–17:35",
+              "07:45",
+              "Sun 2:45 AM",
+              "Sat 11:45 PM",
+              "1:15 PM"
+            ]
+          ]
+        },
+        "callout": {
+          "title": "Other Time Zones",
+          "text": "UK time equals UTC in December. From UTC, add 9 hours for Japan, 8 hours for the Philippines and Singapore, 5 hours for Pakistan, 7 hours for Thailand and Vietnam, and 11 hours for Sydney."
+        }
+      },
+      {
+        "heading": "Jump Studio and Jump Station Online Lineup",
+        "body": [
+          "**Jump Studio** features 10 focused anime programs across Saturday and Sunday. All 10 confirmed slots:",
+          "**Saturday, Dec 19 (JST):** Phantom Busters (11:40), Girl meets Rock! (12:50), Kaiju No. 8 (14:00), Nue's Exorcist (15:10), Kindergarten WARS (16:20).",
+          "**Sunday, Dec 20 (JST):** REBORN! (11:40), MASHLE: MAGIC AND MUSCLES (12:50), WITCH WATCH (14:00), BLEACH (15:10), Dark Gathering (16:20).",
+          "**Jump Station Online** features 9 digital programs made for online viewing (including *Black Clover* reported among the lineup); check the official Jump Festa site closer to event weekend for exact stream windows."
+        ]
+      },
+      {
+        "heading": "How to Watch the Livestream Free",
+        "body": [
+          "All three stages stream live and free, with no ticket needed, on Shueisha's official **[Jump Channel on YouTube](https://www.youtube.com/@jumpchannel)**. Jump Festa's official website is also expected to embed the broadcast.",
+          "**Tips before tuning in:** Subscribe to Jump Channel and turn on live notifications ahead of Dec 19, set alarms in your local time zone using the table above, and expect Japanese audio without reliable live English subtitles—official English press announcements and trailers usually follow within hours. Keep an eye on the official site for the limited-time Jump Festa Channel stream links on the day."
+        ]
+      },
+      {
+        "heading": "What to Expect, Title by Title",
+        "body": [
+          "Status key: **Confirmed** = officially announced · **Expected** = hinted or projected by press/staff · **Rumor** = fan/community speculation.",
+          "**Kagurabachi (Sat Dec 19, 11:40 JST):** **Confirmed:** *Kagurabachi* opens the entire Super Stage weekend in its Super Stage debut. Confirmed guests include Taihi Kimura (Chihiro), Tomokazu Seki (Kunishige), Katsuyuki Konishi (Togo), Yuichi Nakamura (Soshiro), Miku Ito (Hinao), and Miyari Nemoto (Char), alongside the officially scheduled **April 2027** anime adaptation from CygamesPictures / Cypic. **Expected:** A new showcase trailer and broadcast roll-out details. Track the manga on our [Kagurabachi countdown](/release-date/kagurabachi-169355).",
+          "**Chainsaw Man (Sun Dec 20, 12:25 JST):** **Confirmed:** Kikunosuke Toya (Denji) headlines the guest lineup, and the official account confirmed new **Assassins Arc** anime information will be revealed on Dec 20. **Expected:** A full trailer and broadcast format/release window (follow-up to the *Reze Arc* film). **Rumor:** With the manga concluded, fans are also watching for hints about creator Tatsuki Fujimoto's next project. Catch up with our [Chainsaw Man reading guide](/guides/chainsaw-man-reading-order-and-release-guide).",
+          "**ONE PIECE (Sun Dec 20, 16:45 JST):** **Confirmed:** The closing 50-minute Super Stage features all 10 Straw Hat voice actors, including Mayumi Tanaka (Luffy) and Kazuya Nakai (Zoro), with *One Piece Film: God Valley* already slated for **Summer 2027** during One Piece Day '26. **Expected:** First major footage, key visuals, or release timing for *God Valley*, plus 2027 manga/Elbaph anime updates. Catch up with our [One Piece Final Saga reading guide](/guides/one-piece-final-saga-reading-guide).",
+          "**Jujutsu Kaisen (Sat Dec 19, 15:25 JST):** **Confirmed:** Cast members including Junya Enoki and Mikako Komatsu appear on Day 1, and Season 4 (*The Culling Game Part 2*) is officially announced. **Expected:** Premiere window and key visual details for Part 2. Catch up with our [Jujutsu Kaisen guide](/guides/jujutsu-kaisen-manga-continuation-and-culling-game-guide).",
+          "**Dandadan (Sun Dec 20, 13:10 JST):** **Confirmed:** Season 3 was confirmed for 2027 at last year's Jump Festa. **Expected:** A fresh teaser trailer or seasonal premiere window. Catch up with our [Dandadan guide](/guides/dandadan-manga-guide-and-simulpub-timing).",
+          "**Spy x Family (Sun Dec 20, 13:55 JST):** **Confirmed:** Season 4 and a second film are announced for 2027 with no firm dates yet. **Expected:** Release window updates or a new visual. Catch up with our [Spy x Family guide](/guides/spy-x-family-complete-arc-roadmap-and-canon-timeline).",
+          "**Other Super Stage panels to watch:** [Sakamoto Days](/release-date/sakamoto-days-125828), [Akane-banashi](/release-date/akane-banashi-144866) (ahead of Season 2 in Jan 2027), *Demon Slayer* (hopes for news on the next *Infinity Castle* film), *Haikyu!!*, *Naruto*, *My Hero Academia*, *World Trigger*, *Oblivion Battery*, and *The Prince of Tennis II*."
+        ]
+      },
+      {
+        "heading": "What Was Announced at Last Year's Jump Festa",
+        "body": [
+          "Looking back at last year's event (December 20–21, 2025) shows the scale of news Jump Festa typically drops: *Chainsaw Man* confirmed the *International Assassins Arc* anime with a teaser, *Sakamoto Days* announced Season 2, *Dandadan* confirmed Season 3 for 2027, *One Piece* dated the Elbaph anime arc for April 5, 2026, and *Blue Box* announced Season 2 for fall 2026.",
+          "Jump Festa rarely surprises with full episodes on the spot—expect **official greenlights, key visuals, teasers, and 2027 release windows**."
+        ]
+      },
+      {
+        "heading": "Catch Up Before the Event",
+        "body": [
+          "Jump ahead of spoilers before the livestream hits on Dec 19–20:",
+          "• **[Chainsaw Man Reading Guide](/guides/chainsaw-man-reading-order-and-release-guide)** — full arc timeline and anime continuation.",
+          "• **[One Piece Final Saga Guide](/guides/one-piece-final-saga-reading-guide)** — Egghead to Elbaph roadmap + live [One Piece countdown](/release-date/one-piece-30013).",
+          "• **[Dandadan Manga Guide](/guides/dandadan-manga-guide-and-simulpub-timing)** — where to start after the anime + [live countdown](/release-date/dandadan-132029).",
+          "• **[Jujutsu Kaisen Guide](/guides/jujutsu-kaisen-manga-continuation-and-culling-game-guide)** — Culling Game breakdown before Season 4 news.",
+          "• **[Spy x Family Guide](/guides/spy-x-family-complete-arc-roadmap-and-canon-timeline)** — start at Chapter 88 before Season 4.",
+          "• **[Legal Manga Simulpub Guide](/guides/official-manga-simulpub-guide-2026)** & **[Winter 2027 Anime Release Dates](/guides/winter-2027-anime-release-dates-read-manga)**."
+        ]
+      },
+      {
+        "heading": "Frequently Asked Questions",
+        "body": [
+          "**When is Jump Festa 2027?** December 19–20, 2026, at Makuhari Messe in Chiba, Japan.",
+          "**Can I watch Jump Festa 2027 online for free?** Yes. The stages stream live and free on the official Jump Channel on YouTube.",
+          "**What time does the One Piece stage start?** Sunday, December 20, 16:45 JST. That's 7:45 AM UK time, 2:45 AM US Eastern on Sunday, 11:45 PM US Pacific on Saturday night, and 1:15 PM IST.",
+          "**What time is the Kagurabachi stage?** Saturday, December 19, 11:40 JST, which is Friday 9:40 PM US Eastern, Friday 6:40 PM US Pacific, 2:40 AM UK, and 8:10 AM IST.",
+          "**Is there a Chainsaw Man announcement at Jump Festa 2027?** Yes, a Super Stage panel is set for Sunday Dec 20 at 12:25 JST, and the official account confirmed new Assassins Arc information will be revealed.",
+          "**Do I need a ticket to watch the Jump Festa livestream?** No. Advance lottery tickets are only required for in-person entry at Makuhari Messe.",
+          "**Will the livestream have English subtitles?** Not reliably on the live broadcast. English news posts and translated trailers usually follow within hours.",
+          "**Will this guide be updated during the event?** Yes. We will update confirmed trailers, release dates, and stage reveals here as each Jump Super Stage concludes."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "winter-2027-anime-release-dates-read-manga",
+    "title": "Winter 2027 Anime Release Dates & Where to Read the Manga",
+    "summary": "Winter 2027 anime premiere dates, the Dec 14 Crunchyroll Anime Nights theater previews, and exact chapters to start reading the manga legally for Akane-banashi S2, Mashle S3, Shangri-La Frontier S3, and more.",
+    "category": "Reading Guide",
+    "author": "MangaPulse Editorial Staff",
+    "publishedAt": "December 7, 2026",
+    "lastVerified": "December 7, 2026",
+    "readTime": "10 min read",
+    "coverImage": "/images/guides/winter-2027-anime-hero.png",
+    "tags": [
+      "Winter 2027 Anime",
+      "Akane-banashi",
+      "MASHLE",
+      "Shangri-La Frontier",
+      "Hirayasumi",
+      "Sekiro No Defeat",
+      "Crunchyroll"
+    ],
+    "relatedSlugs": [
+      "jump-festa-2027-schedule-stream-times",
+      "crunchyroll-manga-december-2026-expansion-print-releases",
+      "official-manga-simulpub-guide-2026"
+    ],
+    "sections": [
+      {
+        "heading": "Quick Answer: Winter 2027 Premieres & Manga Starting Points",
+        "body": [
+          "Winter 2027 brings a strong mix of returning shonen hits and viral new adaptations. When one hooks you, the manga is usually where the story continues—and several of these series are already available in English.",
+          "This guide tracks every confirmed premiere date, which five shows you can see early in theaters on **December 14**, and the exact chapter or volume to start reading legally."
+        ],
+        "table": {
+          "headers": [
+            "Show",
+            "Premiere",
+            "Manga Starting Point",
+            "Official English Manga"
+          ],
+          "rows": [
+            [
+              "The Guy She Was Interested In Wasn't a Guy at All",
+              "Jan 8 (Crunchyroll)",
+              "Volume 1",
+              "Yen Press (Vols 1–4)"
+            ],
+            [
+              "Akane-banashi Season 2",
+              "Jan 9 (Japan TV)",
+              "Chapter 30–31 (Vol 4)",
+              "Viz & MANGA Plus"
+            ],
+            [
+              "MASHLE Season 3",
+              "Jan 9 (Crunchyroll)",
+              "Chapter 75 (Vol 9)",
+              "Viz (Complete — 18 vols)"
+            ],
+            [
+              "Shangri-La Frontier Season 3",
+              "Jan 10 (Crunchyroll)",
+              "Chapter 127 (Vol 14)",
+              "Kodansha USA & K Manga"
+            ],
+            [
+              "The World's Finest Assassin Season 2",
+              "January 2027 (TBA)",
+              "Light novel & manga",
+              "Yen Press"
+            ],
+            [
+              "Hirayasumi",
+              "January 2027 (Netflix)",
+              "Volume 1 (Complete manga)",
+              "Viz Media"
+            ],
+            [
+              "Sekiro: No Defeat",
+              "January 2027 (Crunchyroll)",
+              "Based on video game",
+              "N/A"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Dec 14: Crunchyroll Anime Nights Theater Sneak Peek",
+        "image": {
+          "src": "/images/guides/winter-2027-theaters.png",
+          "alt": "Movie theater screen displaying five Winter 2027 anime preview panels for Crunchyroll Anime Nights on December 14",
+          "caption": "Five Winter 2027 titles screen early in US and Canadian theaters on Monday, December 14 at 7 PM local time."
+        },
+        "body": [
+          "On **Monday, December 14 at 7:00 PM local time**, select theaters across the US and Canada will screen early Episode 1 previews of five January 2027 premieres in Japanese with English subtitles, for one night only:",
+          "• *Shangri-La Frontier* Season 3",
+          "• *MASHLE: MAGIC AND MUSCLES* Season 3 (Tri-Magicathlon Divine Visionary Final Exam Arc)",
+          "• *The World's Finest Assassin* Season 2",
+          "• *Sekiro: No Defeat*",
+          "• *The Guy She Was Interested In Wasn't a Guy at All*",
+          "Tickets are listed via [Crunchyroll's official Anime Nights announcement](https://www.crunchyroll.com/news/announcements/2026/11/30/crunchyroll-anime-nights-december-sneak-peek-tickets-on-sale). Note that *Akane-banashi* Season 2 and *Hirayasumi* are **not** included in the Dec 14 theater screenings."
+        ]
+      },
+      {
+        "heading": "Confirmed Broadcast Times by Region",
+        "body": [
+          "Below are the confirmed Japanese broadcast times converted into UK, US, and India time zones. Streaming platforms occasionally add a 30–60 minute delay, so double-check your app on launch day."
+        ],
+        "table": {
+          "headers": [
+            "Show",
+            "Date (JST)",
+            "UTC / UK",
+            "US Eastern",
+            "US Pacific",
+            "India (IST)"
+          ],
+          "rows": [
+            [
+              "The Guy She Was Interested In...",
+              "Fri Jan 8, 11:00 PM",
+              "2:00 PM",
+              "9:00 AM",
+              "6:00 AM",
+              "7:30 PM"
+            ],
+            [
+              "Akane-banashi Season 2",
+              "Sat Jan 9, 11:30 PM",
+              "2:30 PM",
+              "9:30 AM",
+              "6:30 AM",
+              "8:00 PM"
+            ],
+            [
+              "MASHLE Season 3",
+              "Sat Jan 9, 24:00 (Midnight)",
+              "3:00 PM",
+              "10:00 AM",
+              "7:00 AM",
+              "8:30 PM"
+            ],
+            [
+              "Shangri-La Frontier Season 3",
+              "Sun Jan 10, 5:00 PM",
+              "8:00 AM",
+              "3:00 AM",
+              "12:00 AM",
+              "1:30 PM"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Show by Show: Where to Read the Manga First",
+        "image": {
+          "src": "/images/guides/winter-2027-shelf.png",
+          "alt": "Reading shelf graphic displaying starting chapters and volumes for all seven Winter 2027 anime titles",
+          "caption": "Starting points and official English publishers across the seven major Winter 2027 releases."
+        },
+        "body": [
+          "**1. The Guy She Was Interested In Wasn't a Guy at All (Jan 8):** Produced by CloverWorks (directed by Masashi Ishihama) on Japan's NTV with Crunchyroll streaming internationally, featuring Nirvana's \"Breed\" as the opening theme. Sumiko Arai's rock-music romance manga started on X in 2022 and Pixiv in 2023; Japanese Volume 5 releases Jan 13, 2027, while **Yen Press** has Volumes 1–4 out in English. **Start at Volume 1**—the anime adapts early volumes while the manga remains ongoing.",
+          "**2. Akane-banashi Season 2 (Jan 9):** Animated by ZEXCS covering the **Zenza (Apprentice) Arc** after high school graduation. Streams weekly in Japan on Netflix and ABEMA starting Jan 10 (overseas streaming schedule pending). Season 1 (Apr–Jun 2026) adapted roughly the first 30 chapters. Read legally on **Viz (Shonen Jump)** and **MANGA Plus** starting at **Chapter 30 or 31 (Volume 4)**. Track new chapters on our [Akane-banashi countdown](/release-date/akane-banashi-144866) and watch its [Jump Festa Super Stage slot](/guides/jump-festa-2027-schedule-stream-times).",
+          "**3. MASHLE: MAGIC AND MUSCLES Season 3 (Jan 9):** Animated by A-1 Pictures on Crunchyroll covering the *Tri-Magicathlon Divine Visionary Final Exam Arc*. Hajime Komoto's manga is **complete at 162 chapters (18 volumes)** on **Viz**—start at **Chapter 75 (Volume 9)** if jumping straight to Season 3, or binge right to the ending.",
+          "**4. Shangri-La Frontier Season 3 (Jan 10):** Airs two consecutive cours (~25 episodes) on MBS/TBS and Crunchyroll, adapting the *Galaxia Heroes: Chaos (GGC)* arc. Read officially via **Kodansha USA** (27 English volumes listed) and **K Manga** starting at **Chapter 127 (Volume 14)** right where Season 2 left off.",
+          "**5. The World's Finest Assassin Season 2 (January 2027):** Returning from Silver Link on Crunchyroll without a locked exact day or volume breakdown yet. Both the original light novel and manga adaptation are published in English by **Yen Press**.",
+          "**6. Hirayasumi (January 2027):** Production +h adapts Keigo Shinzo's slice-of-life manga on NHK General with Netflix streaming alongside the Japanese run (some calendars note Jan 9). Crucially, the manga **ended on November 16, 2026**, making it an easy, complete read via **Viz Media** starting at **Volume 1**.",
+          "**7. Sekiro: No Defeat (January 2027):** An eight-episode hand-drawn anime adaptation of FromSoftware's video game streaming weekly on Crunchyroll. There is **no manga source** to read beforehand."
+        ]
+      },
+      {
+        "heading": "Official Legal Reading Platforms",
+        "body": [
+          "All recommended digital and physical editions come straight from licensed publishers. For full pricing breakdowns across Shonen Jump, Viz Manga, and K Manga, see our [2026 Legal Manga Simulpub Guide](/guides/official-manga-simulpub-guide-2026)."
+        ],
+        "table": {
+          "headers": [
+            "Platform",
+            "Best For",
+            "Official Link"
+          ],
+          "rows": [
+            [
+              "Yen Press",
+              "The Guy She Was Interested In..., World's Finest Assassin",
+              "[yenpress.com](https://yenpress.com)"
+            ],
+            [
+              "Viz (Shonen Jump)",
+              "Akane-banashi, Mashle, Hirayasumi",
+              "[viz.com](https://www.viz.com)"
+            ],
+            [
+              "MANGA Plus",
+              "Akane-banashi (free latest chapters)",
+              "[mangaplus.shueisha.co.jp](https://mangaplus.shueisha.co.jp)"
+            ],
+            [
+              "Kodansha USA & K Manga",
+              "Shangri-La Frontier (Ch. 127+)",
+              "[kodansha.us](https://kodansha.us) · [kmanga.kodansha.com](https://kmanga.kodansha.com)"
+            ],
+            [
+              "Library Apps",
+              "Borrowing digital volumes free with a library card",
+              "[Libby](https://libbyapp.com) · [Hoopla](https://www.hoopladigital.com)"
+            ],
+            [
+              "Anime Streaming",
+              "Winter 2027 seasonal broadcasts",
+              "[Crunchyroll](https://www.crunchyroll.com) · [Netflix](https://www.netflix.com)"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Frequently Asked Questions",
+        "body": [
+          "**What is Crunchyroll Anime Nights?** A theatrical preview event screening first episodes of upcoming anime. On December 14, 2026, select US and Canadian theaters preview Shangri-La Frontier S3, Mashle S3, World's Finest Assassin S2, Sekiro: No Defeat, and The Guy She Was Interested In Wasn't a Guy at All.",
+          "**Are Akane-banashi Season 2 and Hirayasumi in the Dec 14 screenings?** No, neither title is part of the December 14 theatrical lineup.",
+          "**Which Winter 2027 manga can I finish before the anime airs?** MASHLE (18 volumes) and Hirayasumi (ended Nov 16, 2026) are both complete stories.",
+          "**Where does Shangri-La Frontier Season 3 start in the manga?** At Chapter 127 in Volume 14, opening the Galaxia Heroes: Chaos (GGC) arc.",
+          "**Is there a manga for Sekiro: No Defeat?** No. It is adapted directly from FromSoftware's video game.",
+          "**When does The World's Finest Assassin Season 2 start?** Slated for January 2027 on Crunchyroll, with an exact day still to be announced."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "crunchyroll-manga-december-2026-expansion-print-releases",
+    "title": "Crunchyroll Manga Dec 2026 Expansion & One Piece Box Set 5",
+    "summary": "Crunchyroll Manga added 60+ titles on Dec 7 in the UK, India, Australia and Pakistan. Plus Dec 8 & 15 print drops: One Piece Box Set 5, Frieren Vol. 15, and Blue Lock Vol. 37.",
+    "category": "Industry Guide",
+    "author": "MangaPulse Editorial Staff",
+    "publishedAt": "December 7, 2026",
+    "lastVerified": "December 7, 2026",
+    "readTime": "8 min read",
+    "coverImage": "/images/guides/crunchyroll-manga-dec2026-hero.png",
+    "tags": [
+      "Crunchyroll Manga",
+      "One Piece Box Set 5",
+      "Frieren Vol 15",
+      "Blue Lock Vol 37",
+      "Manga Releases",
+      "Pakistan Manga",
+      "India Manga"
+    ],
+    "relatedSlugs": [
+      "official-manga-simulpub-guide-2026",
+      "one-piece-final-saga-reading-guide",
+      "blue-lock-neo-egoist-league-and-bidding-guide"
+    ],
+    "sections": [
+      {
+        "heading": "Quick Summary: Dec 7 Digital Expansion & Holiday Print Drops",
+        "body": [
+          "December brings two major stories for manga readers: a massive Crunchyroll Manga expansion that went live today (**December 7**), and three headline physical releases landing on **December 8** and **December 15**.",
+          "*Affiliate notice: Some buying links in Part 2 are Amazon affiliate links marked as sponsored; MangaPulse may earn a commission at no extra cost to you.*"
+        ],
+        "table": {
+          "headers": [
+            "Release / Event",
+            "Date",
+            "Key Detail"
+          ],
+          "rows": [
+            [
+              "Crunchyroll Manga Expansion",
+              "Dec 7, 2026",
+              "60+ titles added across 11 countries (UK, India, Pakistan, Australia & more)"
+            ],
+            [
+              "One Piece Box Set 5: Wano to Egghead",
+              "Dec 8, 2026",
+              "Vols 91–111 (21 books), $250 list + poster & One Piece Card Game playsheet"
+            ],
+            [
+              "Frieren: Beyond Journey's End, Vol. 15",
+              "Dec 8, 2026",
+              "Viz Media print & digital (matches latest Japan volume during hiatus)"
+            ],
+            [
+              "Blue Lock, Vol. 37 (Print)",
+              "Dec 15, 2026",
+              "Kodansha USA print release (digital edition out since May 2026)"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Part 1: Crunchyroll Manga's December 7 Expansion",
+        "image": {
+          "src": "/images/guides/crunchyroll-manga-dec2026-map.png",
+          "alt": "Map highlighting the 11 expansion markets where Crunchyroll Manga added 60+ titles on December 7, 2026",
+          "caption": "Eleven international markets receive 60+ Kodansha, Square Enix, and VIZ Media titles on Dec 7, alongside 20+ US/Canada additions."
+        },
+        "body": [
+          "On **December 7, 2026**, Crunchyroll Manga added more than **60 titles** from Kodansha USA, Square Enix, and VIZ Media across **11 international markets**: the UK, Ireland, Australia, New Zealand, India, Bangladesh, Bhutan, the Maldives, Nepal, Pakistan, and Sri Lanka—growing its international catalog beyond **300 titles**.",
+          "**Headline international additions:** *Attack on Titan*, *Black Clover*, *Bleach*, *Daemons of the Shadow Realm*, *Fire Force*, *Haikyu!!*, *Jujutsu Kaisen*, *Kaiju No. 8*, *My Hero Academia*, *Naruto*, *One Piece*, *Smoking Behind the Supermarket with You*, and *Spy x Family*.",
+          "**US & Canada additions:** Simultaneously, **20+ titles** from Shueisha and VIZ Media joined the North American catalog—bringing it past **450 series**—highlighted by *Goodnight Punpun*, *Alice in Borderland*, *Dorohedoro*, *Ranma 1/2*, *Zom 100*, *Magi*, and *Hirayasumi* (whose anime arrives in January—see our [Winter 2027 watchlist](/guides/winter-2027-anime-release-dates-read-manga))."
+        ]
+      },
+      {
+        "heading": "How Crunchyroll Manga Compares With Viz & K Manga",
+        "body": [
+          "Crunchyroll Manga is a **premium add-on**, not a standalone app—it is bundled with Crunchyroll Ultimate Fan or offered as an add-on to Fan/Mega Fan plans in supported countries on iOS, Android, and web. Free accounts can browse but cannot read chapters.",
+          "Pricing varies by region (for example, US Ultimate Fan runs $17.99/mo, while India offers Rs 299/mo or Rs 999/yr—check inside your local Crunchyroll app for Pakistan and other regional tiers).",
+          "**Important caveat before subscribing:** Launch-day chapter counts and whether each added series arrives complete or partial were not disclosed in the press announcement. If you specifically want **same-day weekly simulpub chapters** for [One Piece](/release-date/one-piece-30013) or [Jujutsu Kaisen](/release-date/jujutsu-kaisen-101517), **MANGA Plus** and **Viz** remain the most predictable choice. See our full [2026 Legal Manga Simulpub Guide](/guides/official-manga-simulpub-guide-2026)."
+        ],
+        "table": {
+          "headers": [
+            "Platform",
+            "Model",
+            "Catalog Scope",
+            "Same-Day Weekly Chapters"
+          ],
+          "rows": [
+            [
+              "Crunchyroll Manga",
+              "Premium add-on / Ultimate Fan",
+              "300+ Int'l · 450+ US/CA",
+              "Not disclosed in Dec 7 announcement"
+            ],
+            [
+              "MANGA Plus / Viz",
+              "Free latest + optional sub",
+              "Shueisha & Shogakukan catalogs",
+              "Yes, for Shonen Jump titles"
+            ],
+            [
+              "K Manga",
+              "Free daily tickets + paid coins",
+              "Kodansha catalog (US focus)",
+              "Yes"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Part 2: December 8 & 15 Holiday Print Releases",
+        "image": {
+          "src": "/images/guides/december-2026-print-calendar.png",
+          "alt": "Calendar highlighting December 8 releases One Piece Box Set 5 and Frieren Vol 15, and December 15 release Blue Lock Vol 37",
+          "caption": "December's marquee physical manga drops from VIZ Media (Dec 8) and Kodansha USA (Dec 15)."
+        },
+        "body": [
+          "**1. One Piece Box Set 5: Wano to Egghead (Dec 8, VIZ Media):** Collects **Volumes 91–111** (21 books, 4,296 pages; ISBN `9781974769421`) covering the complete Wano Country and Egghead Island arcs, plus a double-sided color poster and a paper playsheet for the *One Piece Card Game*. List price is **$250** (~$11.90/vol), with pre-order retailer listings ranging roughly **$164–$200**. Box Set 6 has not been announced yet, while Vols 112–113 sell singly. [Check One Piece Box Set 5 on Amazon](https://www.amazon.com/s?k=9781974769421&i=stripbooks&tag=mangapulse-20) *(sponsored)* · Catch up via our [One Piece Final Saga Guide](/guides/one-piece-final-saga-reading-guide).",
+          "**2. Frieren: Beyond Journey's End, Vol. 15 (Dec 8, VIZ Media):** Print and digital release (~192 pages, ISBN `9781974769148`, ~$6.99 digital on select storefronts) covering Chapters 138–147 as Frieren's party confronts the Shadow Warriors over a plot to assassinate great mage Serie. Because the main manga went on hiatus after Chapter 147—with Shogakukan confirming a **2027 return** (and a short spinoff running in Dec 2026)—Vol. 15 brings English print readers right up to Japan's latest collected volume. [Check Frieren Vol. 15 on Amazon](https://www.amazon.com/s?k=9781974769148&i=stripbooks&tag=mangapulse-20) *(sponsored)* · Check [Frieren release updates](/release-date/frieren-118586).",
+          "**3. Blue Lock, Vol. 37 Print Edition (Dec 15, Kodansha USA):** Print launch (ISBN `9798900740966`, UK £12.99 on Dec 15; AU/NZ print listed March 23, 2027) covering the opening U-20 World Cup clash between Japan and Nigeria alongside Buratsuta's \"Side B\" project. **Digital readers take note:** the English digital edition has been available since May 12, 2026. [Check Blue Lock Vol. 37 on Amazon](https://www.amazon.com/s?k=9798900740966&i=stripbooks&tag=mangapulse-20) *(sponsored)* · Follow along with our [Blue Lock guide](/guides/blue-lock-neo-egoist-league-and-bidding-guide)."
+        ]
+      },
+      {
+        "heading": "Holiday Gift Quick Picks",
+        "table": {
+          "headers": [
+            "Reader Type",
+            "Best Holiday Pick"
+          ],
+          "rows": [
+            [
+              "One Piece collector with Box Sets 1–4",
+              "One Piece Box Set 5: Wano to Egghead (Dec 8)"
+            ],
+            [
+              "Frieren anime fan catching up",
+              "Frieren: Beyond Journey's End, Vol. 15 (Dec 8)"
+            ],
+            [
+              "Sports manga print collector",
+              "Blue Lock, Vol. 37 Print Edition (Dec 15)"
+            ],
+            [
+              "Mobile / tablet binge reader",
+              "Crunchyroll Ultimate Fan with Manga add-on"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Frequently Asked Questions",
+        "body": [
+          "**Is Crunchyroll Manga available in Pakistan and India?** Yes. Both Pakistan and India are included in the 11-country December 7 expansion alongside Bangladesh, Nepal, Sri Lanka, Bhutan, Maldives, the UK, Ireland, Australia, and New Zealand.",
+          "**Can I read Crunchyroll Manga without a paid Crunchyroll plan?** No. Free accounts can only browse the catalog; reading requires Ultimate Fan or the Manga add-on.",
+          "**Does Crunchyroll Manga include same-day weekly chapters?** Not confirmed in the December 7 announcement. For guaranteed day-one weekly simulpubs, use MANGA Plus or Viz.",
+          "**When does One Piece Box Set 5 release?** December 8, 2026, at a $250 MSRP (volumes 91–111).",
+          "**Is Blue Lock Vol. 37 already out?** Yes digitally (released May 12, 2026). The physical print edition launches December 15, 2026 in North America and the UK.",
+          "**Is the Frieren manga finished?** No. The main series is on hiatus following Chapter 147, with its return officially slated for 2027."
+        ]
+      }
+    ]
+  },
   {
     "slug": "official-manga-simulpub-guide-2026",
     "title": "Legal Manga Simulpubs in 2026: MANGA Plus, Viz, K Manga & Where to Read Free",

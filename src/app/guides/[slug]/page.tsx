@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!guide) return notFound();
 
   return buildMetadata({
-    title: `${guide.title} — MangaPulse Editorial`,
+    title: `${guide.title} | MangaPulse`,
     description: guide.summary,
     path: `/guides/${guide.slug}`,
     image: guide.coverImage,
@@ -40,12 +40,13 @@ function renderFormattedText(text: string) {
       const label = match[1];
       const url = match[2];
       const isExternal = url.startsWith("http://") || url.startsWith("https://");
+      const isSponsored = isExternal && /amazon\.|amzn\.to|tag=mangapulse-20/i.test(url);
       parts.push(
         <a
           key={match.index}
           href={url}
           target={isExternal ? "_blank" : undefined}
-          rel={isExternal ? "noopener noreferrer" : undefined}
+          rel={isExternal ? (isSponsored ? "noopener noreferrer sponsored" : "noopener noreferrer") : undefined}
           className="text-blue-400 hover:text-blue-300 underline font-medium decoration-blue-500/40 hover:decoration-blue-400 transition-colors inline-flex items-center gap-0.5"
         >
           {label}
@@ -163,6 +164,35 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
     })),
   } : null;
 
+  const eventSchema = guide.event ? {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": guide.event.name,
+    "description": guide.event.description,
+    "startDate": guide.event.startDate,
+    "endDate": guide.event.endDate,
+    "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "isAccessibleForFree": guide.event.isAccessibleForFree ?? true,
+    "location": [
+      {
+        "@type": "Place",
+        "name": guide.event.locationName,
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": guide.event.addressLocality,
+          "addressRegion": guide.event.addressRegion,
+          "addressCountry": guide.event.addressCountry,
+        },
+      },
+      {
+        "@type": "VirtualLocation",
+        "url": `${SITE_URL}/guides/${guide.slug}`,
+      },
+    ],
+    "image": [fullImageUrl],
+  } : null;
+
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -199,6 +229,12 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
+      {eventSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
         />
       )}
       <script
