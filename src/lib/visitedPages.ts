@@ -77,6 +77,7 @@ function persistPagesToFile(): void {
 // Whitelist patterns for valid public content paths
 const VALID_MANGA_PATH_REGEX = /^\/manga\/[a-z0-9]+(?:-[a-z0-9]+)*$/i;
 const VALID_COUNTDOWN_PATH_REGEX = /^\/release-date\/[a-z0-9]+(?:-[a-z0-9]+)*$/i;
+const VALID_GUIDE_PATH_REGEX = /^\/guides\/[a-z0-9]+(?:-[a-z0-9]+)*$/i;
 const ALLOWED_STATIC_PATHS = new Set([
   "/about",
   "/contact",
@@ -87,6 +88,7 @@ const ALLOWED_STATIC_PATHS = new Set([
   "/browse",
   "/trending",
   "/forum",
+  "/guides",
 ]);
 
 /**
@@ -98,6 +100,7 @@ export function isValidTrackPath(path: string): boolean {
   if (ALLOWED_STATIC_PATHS.has(clean)) return true;
   if (VALID_MANGA_PATH_REGEX.test(clean)) return true;
   if (VALID_COUNTDOWN_PATH_REGEX.test(clean)) return true;
+  if (VALID_GUIDE_PATH_REGEX.test(clean)) return true;
   return false;
 }
 

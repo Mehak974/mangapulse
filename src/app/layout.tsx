@@ -119,12 +119,6 @@ export default function RootLayout({
           }}
         />
 
-        {/* MangaPulse Analytics */}
-        <script
-          defer
-          src="https://analytics.mangapulse.co/script.js"
-          data-website-id="fe98be64-6eec-45cb-9f7a-9bc786d5edc2"
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: `

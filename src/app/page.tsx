@@ -148,9 +148,9 @@ export default async function HomePage() {
     EDITORIAL_GUIDES[0];
 
   const secondaryGuides: GuideArticle[] = [
-    "official-manga-simulpub-guide-2026",
-    "where-to-legally-read-korean-manhwa-guide",
-    "digital-manga-licensing-and-scanlation-impact",
+    "jump-festa-2027-schedule-stream-times",
+    "winter-2027-anime-release-dates-read-manga",
+    "crunchyroll-manga-december-2026-expansion-print-releases",
   ]
     .map((slug) => EDITORIAL_GUIDES.find((g) => g.slug === slug))
     .filter((g): g is GuideArticle => Boolean(g));

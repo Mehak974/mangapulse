@@ -11,10 +11,15 @@ import { recordVisitedPage } from "@/lib/visitedPages";
 import MangaDetailActions from "@/components/MangaDetailActions";
 import MangaDetailTabs from "@/components/MangaDetailTabs";
 import { getOfficialLinksForManga } from "@/lib/officialLinks";
-import { getVerifiedSchedule } from "@/lib/mangaScheduleDb";
+import { getVerifiedSchedule, getFlagshipStaticParams } from "@/lib/mangaScheduleDb";
 import { Star, ShieldCheck } from "lucide-react";
 
 export const revalidate = 1800; // 30 minutes ISR cache for fast TTFB and Googlebot crawl efficiency
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  return getFlagshipStaticParams();
+}
 
 interface PageProps {
   params: Promise<{ slug: string }>;

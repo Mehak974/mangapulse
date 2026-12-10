@@ -11,11 +11,16 @@ import { recordVisitedPage } from "@/lib/visitedPages";
 import CountdownTimer from "@/components/CountdownTimer";
 import OfficialActions from "@/components/OfficialActions";
 import MangaDetailActions from "@/components/MangaDetailActions";
-import { getVerifiedSchedule } from "@/lib/mangaScheduleDb";
+import { getVerifiedSchedule, getFlagshipStaticParams } from "@/lib/mangaScheduleDb";
 import { getGuideForManga } from "@/lib/guideMapping";
 import { Clock, Globe, ArrowLeft, Calendar, HelpCircle, CheckCircle, Bookmark, BookOpen, ChevronRight, Sparkles } from "lucide-react";
 
 export const revalidate = 1800; // 30 minutes ISR cache; CountdownTimer ticks live client-side
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  return getFlagshipStaticParams();
+}
 
 interface PageProps {
   params: Promise<{ slug: string }>;

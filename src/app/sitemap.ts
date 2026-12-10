@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { fetchPopular, getFallbackMangaList, slugify } from "@/lib/anilist";
+import { fetchPopular, fetchTrending, getFallbackMangaList, slugify } from "@/lib/anilist";
 import { MangaItem } from "@/types/manga";
 import { SITE_URL } from "@/lib/seo";
 import { getAllDelistedSlugs } from "@/lib/mangaOverrides";
@@ -99,11 +99,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   staticRoutes.forEach(addRoute);
 
-  // 2. Include top popular series + verified fallback catalog (skip speculative/thin countdown bloat)
+  // 2. Include top popular + trending directory series + verified fallback catalog (skip speculative countdown bloat)
   const mangaPool: MangaItem[] = [];
   try {
-    const page1 = await fetchPopular(1, 24);
-    if (Array.isArray(page1)) mangaPool.push(...page1);
+    const [popularRes, trendingRes] = await Promise.allSettled([
+      fetchPopular(1, 50),
+      fetchTrending(1, 50),
+    ]);
+    if (popularRes.status === "fulfilled" && Array.isArray(popularRes.value)) {
+      mangaPool.push(...popularRes.value);
+    }
+    if (trendingRes.status === "fulfilled" && Array.isArray(trendingRes.value)) {
+      mangaPool.push(...trendingRes.value);
+    }
   } catch {
     // Network or rate limit fallback
   }

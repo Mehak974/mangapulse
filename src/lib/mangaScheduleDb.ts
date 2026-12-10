@@ -25,6 +25,23 @@ export interface VerifiedSchedule {
   countryOfOrigin?: string;
 }
 
+export const FLAGSHIP_STATIC_SLUGS = [
+  "one-piece-30013",
+  "chainsaw-man-105778",
+  "kagurabachi-169355",
+  "dandadan-132029",
+  "sakamoto-days-125828",
+  "jujutsu-kaisen-101517",
+  "blue-lock-106130",
+  "spy-x-family-108556",
+  "frieren-118586",
+  "akane-banashi-144866",
+] as const;
+
+export function getFlagshipStaticParams() {
+  return FLAGSHIP_STATIC_SLUGS.map((slug) => ({ slug }));
+}
+
 export const VERIFIED_SCHEDULES: VerifiedSchedule[] = [
   // --- Completed Classics & Top Manhwa ---
   {
