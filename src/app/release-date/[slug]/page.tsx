@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { fetchMangaDetails } from "@/lib/anilist";
 import { isMangaDelisted } from "@/lib/mangaOverrides";
-import { buildMetadata, generateCountdownSchema, SITE_URL } from "@/lib/seo";
+import { buildMetadata, formatCountdownSnippetTimes, generateCountdownSchema, SITE_URL } from "@/lib/seo";
 import { indexDiscoveredPages } from "@/lib/indexnow";
 import { recordVisitedPage } from "@/lib/visitedPages";
 import CountdownTimer from "@/components/CountdownTimer";
@@ -52,20 +52,25 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const isHiatus = verified.isVerifiedInDb ? verified.isHiatus : manga.status === "HIATUS";
 
   const chapterNum = verified.nextChapter || manga.nextAiringChapter?.episodeOrChapter || (manga.chapters ? manga.chapters + 1 : "Upcoming");
+  const targetTs = verified.targetTimestamp || manga.nextAiringChapter?.airingAt || null;
+  const snippetTimes = formatCountdownSnippetTimes(targetTs);
 
   let title = "";
   let description = "";
 
   if (isFinished) {
     const total = (verified.isVerifiedInDb && (verified.totalChapters || verified.latestChapter)) ? (verified.totalChapters || verified.latestChapter) : manga.chapters;
-    title = `${manga.displayTitle} — All ${total ? `${total} ` : ""}Chapters Released & Official Reading Guide`;
+    title = `${manga.displayTitle} — All ${total ? `${total} ` : ""}Chapters Released & Reading Guide`;
     description = `Official serialization for ${manga.displayTitle} has concluded with all ${total ? `${total} ` : ""}chapters released. Complete volume guide, reading order, and authorized legal platforms.`;
   } else if (isHiatus) {
-    title = `${manga.displayTitle} — Publication Hiatus & Next Chapter Release Status`;
+    title = `${manga.displayTitle} Hiatus Status & Next Chapter Updates`;
     description = `Current publication status and hiatus updates for ${manga.displayTitle}. Verified latest chapter ${verified.latestChapter || manga.chapters || ""} and official release updates.`;
+  } else if (snippetTimes) {
+    title = `${manga.displayTitle} Chapter ${chapterNum} Release Date (${snippetTimes.shortDate}) & Time`;
+    description = `${manga.displayTitle} Chapter ${chapterNum} releases ${snippetTimes.shortDate} at ${snippetTimes.estTime} (${snippetTimes.utcTime}). Live countdown, ${verified.cadenceText} schedule & official ${verified.publisher || "simulpub"} links.`;
   } else {
-    title = `${manga.displayTitle} Chapter ${chapterNum} Release Date & Live Countdown`;
-    description = `Confirmed release schedule and exact worldwide countdown for ${manga.displayTitle} Chapter ${chapterNum}. Official simultaneous drop times (${verified.cadenceText}) for UTC, EST, JST, and where to read on ${verified.publisher || "authorized platforms"}.`;
+    title = `${manga.displayTitle} Chapter ${chapterNum} Release Date & Countdown`;
+    description = `Confirmed release schedule and exact worldwide countdown for ${manga.displayTitle} Chapter ${chapterNum} (${verified.cadenceText}) on ${verified.publisher || "authorized platforms"}.`;
   }
 
   return buildMetadata({

@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!guide) return notFound();
 
   return buildMetadata({
-    title: `${guide.title} | MangaPulse`,
+    title: guide.title,
     description: guide.summary,
     path: `/guides/${guide.slug}`,
     image: guide.coverImage,

@@ -54,15 +54,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   let description = "";
 
   if (isFinished) {
-    title = `${manga.displayTitle} — All ${total ? `${total} ` : ""}Chapters & Official Reading Directory`;
-    description = `Complete reading directory for ${manga.displayTitle}. Official serialization concluded across ${total ? `${total} ` : ""}chapters. Find licensed publishers, volumes, and legal reading links.`;
+    title = `${manga.displayTitle} Manga: All ${total ? `${total} ` : ""}Chapters & Where to Read`;
+    description = `Complete official reading directory for ${manga.displayTitle} (${total ? `${total} chapters, ` : ""}concluded). Find licensed publishers, volumes, and legal reading links.`;
   } else {
     title = nextChapter
-      ? `${manga.displayTitle} Chapter ${nextChapter} Countdown & Release Schedule`
-      : `${manga.displayTitle} — Official Release Schedule & Chapter Directory`;
+      ? `${manga.displayTitle} Manga: Read Legally & Chapter ${nextChapter} Schedule`
+      : `${manga.displayTitle} Manga: Official Reading Guide & Schedule`;
     description = nextChapter
-      ? `Track ${manga.displayTitle} Chapter ${nextChapter} release countdown, schedule, and official where to read directory for ${verified.publisher || "licensed publishers"}.`
-      : `Track ${manga.displayTitle} official release schedule, chapter countdowns, volume release dates, and official where to read directory. Zero scanlations or image hosting.`;
+      ? `Where to read ${manga.displayTitle} legally on ${verified.publisher || "authorized platforms"}, plus Chapter ${nextChapter} release schedule, synopsis, and series details.`
+      : `Where to read ${manga.displayTitle} legally, complete chapter directory, volume release dates, and verified publisher links with zero scanlations.`;
   }
 
   return buildMetadata({

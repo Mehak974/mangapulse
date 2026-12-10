@@ -138,6 +138,40 @@ export interface CountdownSchemaOptions {
   totalChapters?: number | null;
 }
 
+export function formatCountdownSnippetTimes(timestampSec?: number | null) {
+  if (!timestampSec || !Number.isFinite(timestampSec)) return null;
+  const dateObj = new Date(timestampSec * 1000);
+  return {
+    shortDate: dateObj.toLocaleDateString("en-US", {
+      timeZone: "UTC",
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+    }),
+    fullDate: dateObj.toLocaleDateString("en-US", {
+      timeZone: "UTC",
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    }),
+    utcTime:
+      dateObj.toLocaleTimeString("en-US", {
+        timeZone: "UTC",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }) + " UTC",
+    estTime:
+      dateObj.toLocaleTimeString("en-US", {
+        timeZone: "America/New_York",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      }) + " ET",
+  };
+}
+
 /**
  * Generates Schema.org FAQPage structured data for AEO / Answer Engine Optimization.
  * Specifically parsed by Google AI Overviews, Perplexity, and SearchGPT for verbatim answers.
@@ -149,14 +183,9 @@ export function generateFaqSchema(manga: MangaItem, options?: CountdownSchemaOpt
   const pub = options?.publisher || "official licensed publishers";
   const total = options?.totalChapters || manga.chapters;
 
-  const releaseDateText = options?.targetTimestamp
-    ? new Date(options.targetTimestamp * 1000).toLocaleDateString("en-US", {
-        weekday: "long",
-        month: "long",
-        day: "numeric",
-        year: "numeric",
-      })
-    : "its upcoming scheduled drop date";
+  const formatted = formatCountdownSnippetTimes(options?.targetTimestamp);
+  const releaseDateText = formatted ? formatted.fullDate : "its upcoming scheduled drop date";
+  const releaseClockText = formatted ? `${formatted.utcTime} (${formatted.estTime})` : "15:00 UTC (10:00 AM ET)";
 
   const faqs = isFinished
     ? [
@@ -191,7 +220,7 @@ export function generateFaqSchema(manga: MangaItem, options?: CountdownSchemaOpt
     : [
         {
           question: `When does ${manga.displayTitle} Chapter ${ch} release?`,
-          answer: `${manga.displayTitle} Chapter ${ch} is scheduled for simultaneous worldwide release on ${releaseDateText} at 15:00 UTC (10:00 AM EST / 00:00 JST next day) via ${pub}.`,
+          answer: `${manga.displayTitle} Chapter ${ch} is scheduled for simultaneous worldwide release on ${releaseDateText} at ${releaseClockText} via ${pub}.`,
         },
         {
           question: `Where can I read ${manga.displayTitle} Chapter ${ch} legally for free?`,
