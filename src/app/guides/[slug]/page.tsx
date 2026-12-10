@@ -191,6 +191,29 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
       },
     ],
     "image": [fullImageUrl],
+    ...(guide.event.organizer ? {
+      "organizer": {
+        "@type": "Organization",
+        "name": guide.event.organizer.name,
+        ...(guide.event.organizer.url ? { "url": guide.event.organizer.url } : {}),
+      },
+    } : {}),
+    ...(guide.event.performers && guide.event.performers.length > 0 ? {
+      "performer": guide.event.performers.map((name) => ({
+        "@type": "Person",
+        "name": name,
+      })),
+    } : {}),
+    ...(guide.event.offerUrl ? {
+      "offers": {
+        "@type": "Offer",
+        "url": guide.event.offerUrl,
+        "price": "0",
+        "priceCurrency": "JPY",
+        "availability": "https://schema.org/InStock",
+        ...(guide.event.offerValidFrom ? { "validFrom": guide.event.offerValidFrom } : {}),
+      },
+    } : {}),
   } : null;
 
   const breadcrumbSchema = {

@@ -20,6 +20,13 @@ export interface GuideArticle {
     addressRegion: string;
     addressCountry: string;
     isAccessibleForFree?: boolean;
+    organizer?: {
+      name: string;
+      url?: string;
+    };
+    performers?: string[];
+    offerUrl?: string;
+    offerValidFrom?: string;
   };
   sections: {
     heading: string;
@@ -78,7 +85,20 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       "addressLocality": "Chiba",
       "addressRegion": "Chiba Prefecture",
       "addressCountry": "JP",
-      "isAccessibleForFree": true
+      "isAccessibleForFree": true,
+      "organizer": {
+        "name": "Shueisha",
+        "url": "https://www.shueisha.co.jp"
+      },
+      "performers": [
+        "Taihi Kimura",
+        "Tomokazu Seki",
+        "Kikunosuke Toya",
+        "Mayumi Tanaka",
+        "Kazuya Nakai"
+      ],
+      "offerUrl": "https://www.youtube.com/@jumpchannel",
+      "offerValidFrom": "2026-12-01T00:00:00+09:00"
     },
     "sections": [
       {
