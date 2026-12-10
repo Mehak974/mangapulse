@@ -33,9 +33,15 @@ import {
   Mail,
   MailOpen,
   X,
+  Pencil,
+  Check,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { ContactMessageItem, ContactStatus } from "@/lib/contactDb";
+import {
+  DescriptionSubmissionItem,
+  DescriptionSubmissionStatus,
+} from "@/lib/descriptionSubmissionsDb";
 import {
   AdminTelemetryUser,
   AuditLogItem,
@@ -44,7 +50,7 @@ import {
   UserRole,
 } from "@/types/manga";
 
-type AdminTab = "users" | "forum" | "contact" | "countdowns" | "dmca" | "broadcast" | "audit";
+type AdminTab = "users" | "forum" | "contact" | "descriptions" | "countdowns" | "dmca" | "broadcast" | "audit";
 
 interface MetricsState {
   totalUsers: number;
@@ -110,6 +116,16 @@ export default function AdminDashboardPage() {
   const [contactStatusFilter, setContactStatusFilter] = useState<"all" | ContactStatus>("all");
   const [contactSearch, setContactSearch] = useState("");
   const [selectedMessage, setSelectedMessage] = useState<ContactMessageItem | null>(null);
+
+  // Description Edits Queue Tab State
+  const [descSubmissions, setDescSubmissions] = useState<DescriptionSubmissionItem[]>([]);
+  const [pendingDescCount, setPendingDescCount] = useState<number>(0);
+  const [descStatusFilter, setDescStatusFilter] = useState<"all" | DescriptionSubmissionStatus>("pending");
+  const [descSearch, setDescSearch] = useState("");
+  const [selectedDesc, setSelectedDesc] = useState<DescriptionSubmissionItem | null>(null);
+  const [adminEditedDescText, setAdminEditedDescText] = useState("");
+  const [adminReviewNote, setAdminReviewNote] = useState("");
+  const [moderatingDescId, setModeratingDescId] = useState<string | null>(null);
 
   const showToast = (message: string, type: "success" | "error" = "success") => {
     setToastMessage(message);
@@ -276,13 +292,34 @@ export default function AdminDashboardPage() {
     }
   }, [contactStatusFilter, contactSearch]);
 
+  // ── Fetch Description Submissions ──
+  const fetchDescriptionSubmissions = useCallback(async () => {
+    try {
+      const token = await getAuthToken();
+      const params = new URLSearchParams();
+      if (descStatusFilter !== "all") params.set("status", descStatusFilter);
+      if (descSearch.trim()) params.set("q", descSearch.trim());
+
+      const res = await fetch(`/api/admin/descriptions?${params.toString()}`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setDescSubmissions(data.submissions || []);
+        setPendingDescCount(data.pendingCount || 0);
+      }
+    } catch (err) {
+      console.error("Failed to load description submissions:", err);
+    }
+  }, [descStatusFilter, descSearch]);
+
   // Initial Load & Session Sync
   useEffect(() => {
     let active = true;
 
     async function init() {
       setLoading(true);
-      await Promise.all([fetchMetrics(), fetchUsers(), fetchContactMessages()]);
+      await Promise.all([fetchMetrics(), fetchUsers(), fetchContactMessages(), fetchDescriptionSubmissions()]);
       if (active) setLoading(false);
     }
 
@@ -294,6 +331,7 @@ export default function AdminDashboardPage() {
           fetchMetrics();
           fetchUsers();
           fetchContactMessages();
+          fetchDescriptionSubmissions();
         }
       });
       return () => {
@@ -305,7 +343,7 @@ export default function AdminDashboardPage() {
     return () => {
       active = false;
     };
-  }, [fetchMetrics, fetchUsers, fetchContactMessages]);
+  }, [fetchMetrics, fetchUsers, fetchContactMessages, fetchDescriptionSubmissions]);
 
   // Tab change handler
   const handleTabChange = (tab: AdminTab) => {
@@ -313,6 +351,7 @@ export default function AdminDashboardPage() {
     if (tab === "users") fetchUsers();
     else if (tab === "forum") fetchForum();
     else if (tab === "contact") fetchContactMessages();
+    else if (tab === "descriptions") fetchDescriptionSubmissions();
     else if (tab === "countdowns" || tab === "dmca") fetchOverridesAndDmca();
     else if (tab === "audit") fetchAuditLogs();
   };
@@ -324,11 +363,76 @@ export default function AdminDashboardPage() {
       activeTab === "users" && fetchUsers(),
       activeTab === "forum" && fetchForum(),
       activeTab === "contact" && fetchContactMessages(),
+      activeTab === "descriptions" && fetchDescriptionSubmissions(),
       (activeTab === "countdowns" || activeTab === "dmca") && fetchOverridesAndDmca(),
       activeTab === "audit" && fetchAuditLogs(),
     ]);
     setRefreshing(false);
     showToast("Dashboard data refreshed.");
+  };
+
+  // ── Actions: Description Submissions ──
+  const handleSelectDescriptionSubmission = (item: DescriptionSubmissionItem) => {
+    setSelectedDesc(item);
+    setAdminEditedDescText(item.proposed_description);
+    setAdminReviewNote(item.review_note || "");
+  };
+
+  const handleModerateDescription = async (
+    id: string,
+    action: "approve" | "decline",
+    customText?: string
+  ) => {
+    setModeratingDescId(id);
+    try {
+      const token = await getAuthToken();
+      const res = await fetch("/api/admin/descriptions", {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          id,
+          action,
+          ...(action === "approve" && customText ? { editedDescription: customText } : {}),
+          ...(adminReviewNote.trim() ? { reviewNote: adminReviewNote.trim() } : {}),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Moderation action failed");
+
+      setSelectedDesc(data.submission);
+      await fetchDescriptionSubmissions();
+      showToast(
+        action === "approve"
+          ? "Description approved and published live!"
+          : "Description submission declined."
+      );
+    } catch (err: any) {
+      showToast(err.message || "Failed to update description submission", "error");
+    } finally {
+      setModeratingDescId(null);
+    }
+  };
+
+  const handleDeleteDescriptionSubmission = async (id: string) => {
+    try {
+      const token = await getAuthToken();
+      const res = await fetch(`/api/admin/descriptions?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+
+      setDescSubmissions((prev) => prev.filter((item) => item.id !== id));
+      setSelectedDesc((prev) => (prev?.id === id ? null : prev));
+      fetchDescriptionSubmissions();
+      showToast("Description submission deleted.");
+    } catch (err: any) {
+      showToast(err.message || "Failed to delete submission", "error");
+    }
   };
 
   // ── Actions: Contact Inbox ──
@@ -759,6 +863,11 @@ export default function AdminDashboardPage() {
               id: "contact",
               label: unreadContactCount > 0 ? `Contact Inbox (${unreadContactCount})` : "Contact Inbox",
               icon: Mail,
+            },
+            {
+              id: "descriptions",
+              label: pendingDescCount > 0 ? `Description Edits (${pendingDescCount})` : "Description Edits",
+              icon: Pencil,
             },
             { id: "countdowns", label: "Countdown Bot", icon: Clock },
             { id: "dmca", label: "DMCA Killswitch", icon: ShieldAlert },
@@ -1836,6 +1945,252 @@ export default function AdminDashboardPage() {
                   <p className="text-sm font-semibold text-[#94a1b5]">Select a message to open it</p>
                   <p className="text-xs max-w-xs">
                     Click any contact submission on the left to read the full inquiry, reply by email, or mark it resolved.
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ──────────────────────────────────────────────────────────────────────────── */}
+      {/* ── TAB: DESCRIPTION EDITS QUEUE ── */}
+      {/* ──────────────────────────────────────────────────────────────────────────── */}
+      {activeTab === "descriptions" && (
+        <section className="space-y-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#13171f] p-3 rounded-xl border border-[#2a3344]">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#5e6b82]" />
+              <input
+                type="text"
+                placeholder="Search by series title, slug, contributor, or description..."
+                value={descSearch}
+                onChange={(e) => setDescSearch(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && fetchDescriptionSubmissions()}
+                className="w-full pl-9 pr-4 py-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-white placeholder-[#5e6b82] focus:outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div className="flex items-center gap-2 flex-wrap">
+              {(["pending", "approved", "declined", "all"] as const).map((st) => (
+                <button
+                  key={st}
+                  onClick={() => setDescStatusFilter(st)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize transition-colors cursor-pointer ${
+                    descStatusFilter === st
+                      ? "bg-blue-600 text-white"
+                      : "bg-[#0c0e12] text-[#94a1b5] hover:text-white border border-[#2a3344]"
+                  }`}
+                >
+                  {st}
+                </button>
+              ))}
+              <button
+                onClick={fetchDescriptionSubmissions}
+                className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors cursor-pointer"
+              >
+                Filter
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            {/* Queue List */}
+            <div className="lg:col-span-5 rounded-xl bg-[#13171f] border border-[#2a3344] overflow-hidden divide-y divide-[#2a3344] max-h-[620px] overflow-y-auto">
+              {descSubmissions.length === 0 ? (
+                <div className="p-8 text-center text-xs text-[#5e6b82]">
+                  No description edits match this filter.
+                </div>
+              ) : (
+                descSubmissions.map((item) => {
+                  const isSelected = selectedDesc?.id === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => handleSelectDescriptionSubmission(item)}
+                      className={`w-full text-left p-4 transition-colors cursor-pointer flex flex-col gap-1.5 ${
+                        isSelected ? "bg-blue-600/15 border-l-2 border-l-blue-500" : "hover:bg-[#1a1f2a]"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-bold text-white truncate">
+                          {item.manga_title}
+                        </span>
+                        <span
+                          className={`px-1.5 py-0.5 rounded text-[10px] font-mono uppercase font-bold shrink-0 ${
+                            item.status === "pending"
+                              ? "bg-amber-500/20 text-amber-400"
+                              : item.status === "approved"
+                              ? "bg-emerald-500/20 text-emerald-400"
+                              : "bg-red-500/20 text-red-400"
+                          }`}
+                        >
+                          {item.status}
+                        </span>
+                      </div>
+
+                      <div className="text-[11px] font-mono text-[#5e6b82] truncate">
+                        /manga/{item.manga_slug} • by {item.submitted_by_name}
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2 text-[11px] text-[#94a1b5]">
+                        <span className="truncate">{item.proposed_description}</span>
+                        <span className="font-mono shrink-0 text-[#5e6b82]">
+                          {new Date(item.created_at).toLocaleDateString()}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })
+              )}
+            </div>
+
+            {/* Review & Accept/Decline Panel */}
+            <div className="lg:col-span-7 rounded-xl bg-[#13171f] border border-[#2a3344] p-5 flex flex-col justify-between min-h-[420px]">
+              {selectedDesc ? (
+                <div className="space-y-4">
+                  <div className="flex items-start justify-between gap-3 border-b border-[#2a3344] pb-4">
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase font-bold ${
+                            selectedDesc.status === "pending"
+                              ? "bg-amber-500/20 text-amber-400"
+                              : selectedDesc.status === "approved"
+                              ? "bg-emerald-500/20 text-emerald-400"
+                              : "bg-red-500/20 text-red-400"
+                          }`}
+                        >
+                          {selectedDesc.status}
+                        </span>
+                        <span className="text-[11px] font-mono text-[#5e6b82]">
+                          {new Date(selectedDesc.created_at).toLocaleString()}
+                        </span>
+                      </div>
+                      <h3 className="text-base sm:text-lg font-bold text-white leading-snug pt-1">
+                        {selectedDesc.manga_title}
+                      </h3>
+                      <p className="text-xs text-[#94a1b5]">
+                        Suggested by <strong className="text-white">{selectedDesc.submitted_by_name}</strong>
+                        {" • "}
+                        <a
+                          href={`/manga/${selectedDesc.manga_slug}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-blue-400 hover:underline font-mono inline-flex items-center gap-1"
+                        >
+                          <span>/manga/{selectedDesc.manga_slug}</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                        {selectedDesc.ip_address ? (
+                          <span className="ml-2 font-mono text-[10px] text-[#5e6b82]">
+                            • IP: {selectedDesc.ip_address}
+                          </span>
+                        ) : null}
+                      </p>
+                      {selectedDesc.edit_reason && (
+                        <p className="text-xs text-amber-300/90 pt-1">
+                          Reason: {selectedDesc.edit_reason}
+                        </p>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedDesc(null)}
+                      title="Close review"
+                      className="p-1.5 rounded-lg bg-[#0c0e12] text-[#94a1b5] hover:text-white border border-[#2a3344] cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  {selectedDesc.current_description && (
+                    <div className="space-y-1.5">
+                      <div className="text-[11px] font-mono uppercase text-[#5e6b82]">
+                        Previous Description
+                      </div>
+                      <div className="p-3 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-[#94a1b5] leading-relaxed whitespace-pre-wrap max-h-36 overflow-y-auto">
+                        {selectedDesc.current_description}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-mono uppercase text-blue-400 font-bold">
+                        Proposed Description (editable before Accept)
+                      </span>
+                      <span className="text-[11px] font-mono text-[#5e6b82]">
+                        {adminEditedDescText.trim().length} / 2500
+                      </span>
+                    </div>
+                    <textarea
+                      value={adminEditedDescText}
+                      onChange={(e) => setAdminEditedDescText(e.target.value)}
+                      rows={5}
+                      maxLength={2500}
+                      className="w-full p-3 rounded-xl bg-[#0c0e12] border border-[#2a3344] text-xs sm:text-sm text-white leading-relaxed focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
+
+                  <input
+                    type="text"
+                    value={adminReviewNote}
+                    onChange={(e) => setAdminReviewNote(e.target.value)}
+                    maxLength={300}
+                    placeholder="Optional internal moderator note..."
+                    className="w-full px-3 py-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-white placeholder-[#5e6b82] focus:outline-none focus:border-blue-500"
+                  />
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#2a3344]">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        disabled={moderatingDescId === selectedDesc.id}
+                        onClick={() =>
+                          handleModerateDescription(selectedDesc.id, "approve", adminEditedDescText)
+                        }
+                        className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <Check className="w-3.5 h-3.5" />
+                        <span>
+                          {moderatingDescId === selectedDesc.id ? "Saving..." : "Accept & Publish"}
+                        </span>
+                      </button>
+
+                      {selectedDesc.status !== "declined" && (
+                        <button
+                          type="button"
+                          disabled={moderatingDescId === selectedDesc.id}
+                          onClick={() => handleModerateDescription(selectedDesc.id, "decline")}
+                          className="px-3.5 py-2 rounded-lg bg-amber-600/20 hover:bg-amber-600/30 disabled:opacity-50 text-amber-300 border border-amber-500/30 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <Ban className="w-3.5 h-3.5" />
+                          <span>Decline</span>
+                        </button>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteDescriptionSubmission(selectedDesc.id)}
+                      className="px-3 py-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Delete</span>
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex-1 flex flex-col items-center justify-center text-center p-6 space-y-2 text-[#5e6b82]">
+                  <Pencil className="w-9 h-9 text-[#3d4960]" />
+                  <p className="text-sm font-semibold text-[#94a1b5]">
+                    Select a description submission to review
+                  </p>
+                  <p className="text-xs max-w-xs">
+                    Compare the previous vs. suggested description, make any quick fixes, and click Accept to publish live or Decline.
                   </p>
                 </div>
               )}

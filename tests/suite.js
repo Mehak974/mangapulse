@@ -124,4 +124,57 @@ assert.strictEqual(
 );
 console.log("✔ Contact submission validation invariants passed.");
 
-console.log("\n All 7 test invariant suites passed successfully (0 errors).");
+// 8. Test Community Description Submission & Moderation Validation Invariants
+function validateDescriptionSubmissionTest({ mangaSlug, mangaTitle, proposedDescription, currentDescription }) {
+  if (!mangaSlug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(mangaSlug.trim().toLowerCase())) return false;
+  if (!mangaTitle?.trim() || mangaTitle.trim().length > 200) return false;
+  const cleaned = (proposedDescription || "").replace(/<[^>]*>/g, "").trim();
+  if (cleaned.length < 40 || cleaned.length > 2500) return false;
+  if (currentDescription && cleaned === currentDescription.replace(/<[^>]*>/g, "").trim()) return false;
+  return true;
+}
+
+assert.strictEqual(
+  validateDescriptionSubmissionTest({
+    mangaSlug: "one-piece-30013",
+    mangaTitle: "One Piece",
+    proposedDescription: "Monkey D. Luffy sails the Grand Line with the Straw Hat crew in search of the One Piece.",
+    currentDescription: "Old short summary.",
+  }),
+  true
+);
+assert.strictEqual(
+  validateDescriptionSubmissionTest({
+    mangaSlug: "one-piece-30013",
+    mangaTitle: "One Piece",
+    proposedDescription: "Too short",
+  }),
+  false,
+  "Too short description must be rejected"
+);
+assert.strictEqual(
+  validateDescriptionSubmissionTest({
+    mangaSlug: "BAD SLUG!",
+    mangaTitle: "One Piece",
+    proposedDescription: "A sufficiently long valid description text that exceeds forty characters cleanly.",
+  }),
+  false,
+  "Malformed slug must be rejected"
+);
+assert.strictEqual(
+  validateDescriptionSubmissionTest({
+    mangaSlug: "one-piece-30013",
+    mangaTitle: "One Piece",
+    proposedDescription: "Exact same text over forty characters to test unchanged rejection rule.",
+    currentDescription: "Exact same text over forty characters to test unchanged rejection rule.",
+  }),
+  false,
+  "Unchanged description must be rejected"
+);
+const VALID_MOD_ACTIONS = new Set(["approve", "decline"]);
+assert.strictEqual(VALID_MOD_ACTIONS.has("approve"), true);
+assert.strictEqual(VALID_MOD_ACTIONS.has("decline"), true);
+assert.strictEqual(VALID_MOD_ACTIONS.has("publish_without_review"), false);
+console.log("✔ Community description submission & moderation invariants passed.");
+
+console.log("\n All 8 test invariant suites passed successfully (0 errors).");

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { fetchMangaDetails } from "@/lib/anilist";
 import { isMangaDelisted } from "@/lib/mangaOverrides";
+import { getApprovedDescriptionOverride } from "@/lib/descriptionSubmissionsDb";
 import { buildMetadata, generateBookSchema, generateCountdownSchema, SITE_URL } from "@/lib/seo";
 import { indexDiscoveredPages } from "@/lib/indexnow";
 import { recordVisitedPage } from "@/lib/visitedPages";
@@ -95,8 +96,13 @@ export default async function MangaDetailPage({ params }: PageProps) {
     ? (manga.averageScore / 20).toFixed(1)
     : null;
 
+  const approvedDescription = await getApprovedDescriptionOverride(manga.slug);
+  const effectiveManga = approvedDescription
+    ? { ...manga, description: approvedDescription }
+    : manga;
+
   const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters);
-  const bookSchema = generateBookSchema(manga);
+  const bookSchema = generateBookSchema(effectiveManga);
   const countdownSchema = generateCountdownSchema(manga, {
     targetTimestamp: verified.targetTimestamp,
     nextChapter: verified.nextChapter,
@@ -304,9 +310,10 @@ export default async function MangaDetailPage({ params }: PageProps) {
 
             {/* Interactive Section Tabs: Overview | Stats | Reviews */}
             <MangaDetailTabs
-              manga={manga}
+              manga={effectiveManga}
               coverUrl={coverUrl}
               recommendations={recommendations}
+              hasCommunityDescription={Boolean(approvedDescription)}
             />
           </div>
         </div>

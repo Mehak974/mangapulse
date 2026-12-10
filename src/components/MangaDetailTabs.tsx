@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { BookOpen, BarChart2, MessageSquare, Star, Clock, Compass, Sparkles, Layers } from "lucide-react";
+import { BookOpen, BarChart2, MessageSquare, Star, Clock, Compass, Sparkles, Layers, Pencil, Check, X } from "lucide-react";
 import CountdownTimer from "@/components/CountdownTimer";
 import OfficialActions from "@/components/OfficialActions";
 import MangaNote from "@/components/MangaNote";
@@ -18,16 +18,68 @@ interface MangaDetailTabsProps {
   manga: MangaItem;
   coverUrl: string;
   recommendations: MangaItem[];
+  hasCommunityDescription?: boolean;
 }
 
 export default function MangaDetailTabs({
   manga,
   coverUrl,
   recommendations,
+  hasCommunityDescription = false,
 }: MangaDetailTabsProps) {
   const [activeTab, setActiveTab] = useState<"overview" | "stats" | "reviews">("overview");
   const editorial = generateEditorialSeriesDescription(manga);
   const matchedGuide = getGuideForManga(manga.slug, manga.id);
+
+  // Community description suggestion state
+  const [isEditingDesc, setIsEditingDesc] = useState(false);
+  const [proposedDesc, setProposedDesc] = useState(editorial.synopsis);
+  const [submitterName, setSubmitterName] = useState("");
+  const [editReason, setEditReason] = useState("");
+  const [submittingDesc, setSubmittingDesc] = useState(false);
+  const [descFeedback, setDescFeedback] = useState<{ type: "success" | "error"; text: string } | null>(null);
+
+  const handleOpenDescEditor = () => {
+    setProposedDesc(editorial.synopsis);
+    setDescFeedback(null);
+    setIsEditingDesc(true);
+  };
+
+  const handleSubmitDescriptionEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmittingDesc(true);
+    setDescFeedback(null);
+    try {
+      const res = await fetch("/api/description-submissions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mangaSlug: manga.slug,
+          mangaId: manga.id,
+          mangaTitle: manga.displayTitle,
+          proposedDescription: proposedDesc,
+          currentDescription: editorial.synopsis,
+          submittedByName: submitterName,
+          editReason,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to submit description edit.");
+      setIsEditingDesc(false);
+      setEditReason("");
+      setDescFeedback({
+        type: "success",
+        text: "Thanks! Your suggested description has been sent to admins for review.",
+      });
+    } catch (err: any) {
+      setDescFeedback({
+        type: "error",
+        text: err.message || "Could not submit your description edit.",
+      });
+    } finally {
+      setSubmittingDesc(false);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -158,20 +210,36 @@ export default function MangaDetailTabs({
 
           {/* Editorial Series Overview or Verified Story Premise */}
           <div className="surface-card rounded-xl p-5 border border-[#2a3344] space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[#1e2430]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#1e2430]">
               <div className="flex items-center gap-2">
                 <BookOpen className="w-4 h-4 text-blue-400" />
                 <h2 className="font-bold text-white text-sm">
                   {editorial.isBespoke ? "Staff Editorial Review & Overview" : "Story Synopsis & Series Overview"}
                 </h2>
               </div>
-              <span className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
-                editorial.isBespoke
-                  ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
-                  : "text-blue-400 bg-blue-500/10 border-blue-500/20"
-              }`}>
-                {editorial.isBespoke ? "Editorial Review" : "Verified Synopsis"}
-              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleOpenDescEditor}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-medium text-[#94a1b5] hover:text-white bg-[#0c0e12] hover:bg-[#1a1f2a] border border-[#2a3344] transition-colors cursor-pointer"
+                >
+                  <Pencil className="w-3 h-3" />
+                  <span>Edit Description</span>
+                </button>
+                <span className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
+                  hasCommunityDescription
+                    ? "text-cyan-300 bg-cyan-500/10 border-cyan-500/20"
+                    : editorial.isBespoke
+                    ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
+                    : "text-blue-400 bg-blue-500/10 border-blue-500/20"
+                }`}>
+                  {hasCommunityDescription
+                    ? "Community Edited"
+                    : editorial.isBespoke
+                    ? "Editorial Review"
+                    : "Verified Synopsis"}
+                </span>
+              </div>
             </div>
 
             {/* If human-curated bespoke editorial exists, show editorial review */}
@@ -187,7 +255,95 @@ export default function MangaDetailTabs({
             )}
 
             {/* Clean Story Premise */}
-            {editorial.synopsis && (
+            {descFeedback && (
+              <div
+                className={`p-3 rounded-lg border text-xs flex items-center justify-between gap-2 ${
+                  descFeedback.type === "success"
+                    ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+                    : "bg-red-500/10 border-red-500/30 text-red-300"
+                }`}
+              >
+                <span>{descFeedback.text}</span>
+                <button
+                  type="button"
+                  onClick={() => setDescFeedback(null)}
+                  className="text-current opacity-70 hover:opacity-100 cursor-pointer"
+                  aria-label="Dismiss message"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
+
+            {isEditingDesc ? (
+              <form
+                onSubmit={handleSubmitDescriptionEdit}
+                className="p-4 rounded-xl bg-[#0c0e12] border border-blue-500/30 space-y-3"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-white">
+                    Suggest a Better Description for {manga.displayTitle}
+                  </span>
+                  <span className="text-[11px] font-mono text-[#5e6b82]">
+                    {proposedDesc.trim().length} / 2500 chars
+                  </span>
+                </div>
+
+                <textarea
+                  value={proposedDesc}
+                  onChange={(e) => setProposedDesc(e.target.value)}
+                  rows={5}
+                  minLength={40}
+                  maxLength={2500}
+                  required
+                  placeholder="Write an accurate, spoiler-free story description (40–2,500 characters)..."
+                  className="w-full p-3 rounded-lg bg-[#13171f] border border-[#2a3344] text-xs sm:text-sm text-white placeholder-[#5e6b82] focus:outline-none focus:border-blue-500"
+                />
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <input
+                    type="text"
+                    value={submitterName}
+                    onChange={(e) => setSubmitterName(e.target.value)}
+                    maxLength={60}
+                    placeholder="Your Name (optional, e.g. Alex)"
+                    className="px-3 py-2 rounded-lg bg-[#13171f] border border-[#2a3344] text-xs text-white placeholder-[#5e6b82] focus:outline-none focus:border-blue-500"
+                  />
+                  <input
+                    type="text"
+                    value={editReason}
+                    onChange={(e) => setEditReason(e.target.value)}
+                    maxLength={300}
+                    placeholder="Why this change? (optional, e.g. fixed summary)"
+                    className="px-3 py-2 rounded-lg bg-[#13171f] border border-[#2a3344] text-xs text-white placeholder-[#5e6b82] focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <span className="text-[11px] text-[#5e6b82]">
+                    Reviewed by an admin before appearing live.
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setIsEditingDesc(false)}
+                      disabled={submittingDesc}
+                      className="px-3 py-1.5 rounded-lg bg-[#13171f] hover:bg-[#1a1f2a] text-[#94a1b5] border border-[#2a3344] text-xs font-semibold cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={submittingDesc || proposedDesc.trim().length < 40}
+                      className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Check className="w-3.5 h-3.5" />
+                      <span>{submittingDesc ? "Submitting..." : "Submit for Review"}</span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            ) : editorial.synopsis ? (
               <div className={`space-y-1.5 ${editorial.isBespoke ? "pt-3 border-t border-[#1e2430]" : ""}`}>
                 <h3 className="font-bold text-xs uppercase font-mono tracking-wider text-[#94a1b5]">
                   Story Premise & Setting
@@ -196,7 +352,7 @@ export default function MangaDetailTabs({
                   {editorial.synopsis}
                 </p>
               </div>
-            )}
+            ) : null}
 
             {/* Publication & Reading Advice Callouts */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t border-[#1e2430] text-xs">
