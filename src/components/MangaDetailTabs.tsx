@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { BookOpen, BarChart2, MessageSquare, Star, Clock, Compass, Sparkles, Layers, Pencil, Check, X } from "lucide-react";
+import { BookOpen, BarChart2, MessageSquare, Star, Clock, Compass, Sparkles, Layers, Pencil, Check, X, ListOrdered, History } from "lucide-react";
 import CountdownTimer from "@/components/CountdownTimer";
 import OfficialActions from "@/components/OfficialActions";
 import MangaNote from "@/components/MangaNote";
@@ -28,7 +28,9 @@ export default function MangaDetailTabs({
   hasCommunityDescription = false,
 }: MangaDetailTabsProps) {
   const [activeTab, setActiveTab] = useState<"overview" | "stats" | "reviews">("overview");
-  const editorial = generateEditorialSeriesDescription(manga);
+  const editorial = generateEditorialSeriesDescription(manga, {
+    communityDescription: hasCommunityDescription ? manga.description : null,
+  });
   const matchedGuide = getGuideForManga(manga.slug, manga.id);
 
   // Community description suggestion state
@@ -254,6 +256,19 @@ export default function MangaDetailTabs({
               </div>
             )}
 
+            {/* Author / Credits Meta Strip for Curated Editorial Reviews */}
+            {editorial.isBespoke && editorial.authorName && (
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#5e6b82]">
+                <span>
+                  Reviewed by <strong className="text-[#cbd5e1]">{editorial.authorName}</strong>
+                  {editorial.creators ? ` • By ${editorial.creators}` : ""}
+                </span>
+                {editorial.publication && (
+                  <span className="text-[#94a1b5]">{editorial.publication}</span>
+                )}
+              </div>
+            )}
+
             {/* Clean Story Premise */}
             {descFeedback && (
               <div
@@ -346,34 +361,124 @@ export default function MangaDetailTabs({
             ) : editorial.synopsis ? (
               <div className={`space-y-1.5 ${editorial.isBespoke ? "pt-3 border-t border-[#1e2430]" : ""}`}>
                 <h3 className="font-bold text-xs uppercase font-mono tracking-wider text-[#94a1b5]">
-                  Story Premise & Setting
+                  Spoiler-Free Premise
                 </h3>
-                <p className="text-xs sm:text-sm text-[#94a1b5] leading-relaxed whitespace-pre-line">
+                <p className="text-xs sm:text-sm text-[#cbd5e1] leading-relaxed whitespace-pre-line">
                   {editorial.synopsis}
                 </p>
               </div>
+            ) : !editorial.isBespoke ? (
+              <div className="p-3 rounded-lg bg-[#0c0e12] border border-[#1e2430] text-xs text-[#94a1b5]">
+                This title uses factual directory metadata only and does not copy third-party blurbs. Know this series well? Click{" "}
+                <button
+                  type="button"
+                  onClick={handleOpenDescEditor}
+                  className="text-blue-400 hover:underline font-medium cursor-pointer"
+                >
+                  Edit Description
+                </button>{" "}
+                to submit an original summary for admin review.
+              </div>
             ) : null}
 
-            {/* Publication & Reading Advice Callouts */}
+            {/* Curated Editorial Critique & Author Personal Take */}
+            {editorial.isBespoke && editorial.editorialAnalysis && (
+              <div className="space-y-2.5 pt-3 border-t border-[#1e2430] text-xs sm:text-sm leading-relaxed">
+                <h3 className="font-bold text-xs uppercase font-mono tracking-wider text-emerald-400">
+                  Editorial Review &amp; Reader Take
+                </h3>
+                <p className="text-[#94a1b5] leading-relaxed">
+                  {editorial.editorialAnalysis}
+                </p>
+                {editorial.personalNote && (
+                  <p className="p-3 rounded-lg bg-[#0c0e12] border border-emerald-500/20 text-xs text-[#cbd5e1] leading-relaxed">
+                    {editorial.personalNote}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {/* Story Arc / Volume Map */}
+            {editorial.arcs && editorial.arcs.length > 0 && (
+              <div className="space-y-2.5 pt-3 border-t border-[#1e2430]">
+                <h3 className="font-bold text-xs uppercase font-mono tracking-wider text-[#94a1b5] flex items-center gap-1.5">
+                  <ListOrdered className="w-3.5 h-3.5 text-blue-400" />
+                  <span>Story Arc &amp; Chapter Map</span>
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {editorial.arcs.map((arc, idx) => (
+                    <div key={idx} className="p-2.5 rounded-lg bg-[#0c0e12] border border-[#1e2430] space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-bold text-white">{arc.name}</span>
+                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 shrink-0">
+                          {arc.chapters}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-[#94a1b5] leading-snug">{arc.note}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Start Here & Status/Hiatus History Callouts */}
+            {editorial.isBespoke ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t border-[#1e2430] text-xs">
+                {editorial.startHere && (
+                  <div className="p-3 rounded-lg bg-[#0c0e12] border border-[#1e2430]">
+                    <div className="font-bold text-white mb-1 flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                      <span>Where to Start &amp; Anime Cutoff</span>
+                    </div>
+                    <div className="text-[#94a1b5] leading-relaxed text-[11px]">
+                      {editorial.startHere}
+                    </div>
+                  </div>
+                )}
+                {editorial.statusHistory && (
+                  <div className="p-3 rounded-lg bg-[#0c0e12] border border-[#1e2430]">
+                    <div className="font-bold text-white mb-1 flex items-center gap-1.5">
+                      <History className="w-3.5 h-3.5 text-emerald-400" />
+                      <span>Serialization Status &amp; Hiatus History</span>
+                    </div>
+                    <div className="text-[#94a1b5] leading-relaxed text-[11px]">
+                      {editorial.statusHistory}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : null}
+
+            {/* Official Simulpub & If You Like Links */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t border-[#1e2430] text-xs">
               <div className="p-3 rounded-lg bg-[#0c0e12] border border-[#1e2430]">
                 <div className="font-bold text-white mb-1 flex items-center gap-1.5">
                   <Compass className="w-3.5 h-3.5 text-blue-400" />
-                  <span>Official Simulpub & Licensing</span>
+                  <span>Official Simulpub &amp; Licensing</span>
                 </div>
                 <div className="text-[#94a1b5] leading-relaxed text-[11px]">
                   {editorial.simulpubGuide}
                 </div>
               </div>
-              <div className="p-3 rounded-lg bg-[#0c0e12] border border-[#1e2430]">
-                <div className="font-bold text-white mb-1 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Reader Recommendation</span>
+              {editorial.ifYouLike && editorial.ifYouLike.length > 0 && (
+                <div className="p-3 rounded-lg bg-[#0c0e12] border border-[#1e2430]">
+                  <div className="font-bold text-white mb-1.5 flex items-center gap-1.5">
+                    <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
+                    <span>If You Like This &amp; Related Guides</span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {editorial.ifYouLike.map((rec, idx) => (
+                      <Link
+                        key={idx}
+                        href={rec.slug}
+                        className="px-2 py-1 rounded bg-[#13171f] hover:bg-[#1a1f2a] border border-[#2a3344] hover:border-blue-500/40 text-[11px] text-blue-400 hover:text-blue-300 transition-colors"
+                      >
+                        {rec.title} &rarr;
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-                <div className="text-[#94a1b5] leading-relaxed text-[11px]">
-                  {editorial.readingRecommendation}
-                </div>
-              </div>
+              )}
             </div>
 
             {/* Key Series Specifications Grid */}

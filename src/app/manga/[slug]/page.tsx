@@ -6,6 +6,8 @@ import { Metadata } from "next";
 import { fetchMangaDetails } from "@/lib/anilist";
 import { isMangaDelisted } from "@/lib/mangaOverrides";
 import { getApprovedDescriptionOverride } from "@/lib/descriptionSubmissionsDb";
+import { findCuratedSeries } from "@/data/curatedSeriesEditorial";
+import AdSenseScript from "@/components/AdSenseScript";
 import { buildMetadata, generateBookSchema, generateCountdownSchema, SITE_URL } from "@/lib/seo";
 import { indexDiscoveredPages } from "@/lib/indexnow";
 import { recordVisitedPage } from "@/lib/visitedPages";
@@ -46,6 +48,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     });
   }
 
+  const curated = findCuratedSeries(manga.slug, manga.id);
+  const approvedDescription = await getApprovedDescriptionOverride(manga.slug);
+  const isIndexableSeries = Boolean(curated || approvedDescription);
+
   const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters);
   const isFinished = verified.isVerifiedInDb ? verified.isFinished : manga.status === "FINISHED";
   const nextChapter = verified.nextChapter || manga.nextAiringChapter?.episodeOrChapter;
@@ -56,14 +62,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (isFinished) {
     title = `${manga.displayTitle} Manga: All ${total ? `${total} ` : ""}Chapters & Where to Read`;
-    description = `Complete official reading directory for ${manga.displayTitle} (${total ? `${total} chapters, ` : ""}concluded). Find licensed publishers, volumes, and legal reading links.`;
+    description =
+      curated?.metaDescription ||
+      `Complete official reading directory for ${manga.displayTitle} (${total ? `${total} chapters, ` : ""}concluded). Find licensed publishers, volumes, and legal reading links.`;
   } else {
     title = nextChapter
       ? `${manga.displayTitle} Manga: Read Legally & Chapter ${nextChapter} Schedule`
       : `${manga.displayTitle} Manga: Official Reading Guide & Schedule`;
-    description = nextChapter
-      ? `Where to read ${manga.displayTitle} legally on ${verified.publisher || "authorized platforms"}, plus Chapter ${nextChapter} release schedule, synopsis, and series details.`
-      : `Where to read ${manga.displayTitle} legally, complete chapter directory, volume release dates, and verified publisher links with zero scanlations.`;
+    description =
+      curated?.metaDescription ||
+      (nextChapter
+        ? `Where to read ${manga.displayTitle} legally on ${verified.publisher || "authorized platforms"}, plus Chapter ${nextChapter} release schedule and series guide.`
+        : `Where to read ${manga.displayTitle} legally, complete chapter directory, volume release dates, and verified publisher links with zero scanlations.`);
   }
 
   return buildMetadata({
@@ -71,6 +81,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description,
     path: `/manga/${manga.slug}`,
     image: manga.coverImage.extraLarge || manga.coverImage.large || undefined,
+    noIndex: !isIndexableSeries,
   });
 }
 
@@ -96,10 +107,14 @@ export default async function MangaDetailPage({ params }: PageProps) {
     ? (manga.averageScore / 20).toFixed(1)
     : null;
 
+  const curated = findCuratedSeries(manga.slug, manga.id);
   const approvedDescription = await getApprovedDescriptionOverride(manga.slug);
-  const effectiveManga = approvedDescription
-    ? { ...manga, description: approvedDescription }
-    : manga;
+  const isIndexableSeries = Boolean(curated || approvedDescription);
+
+  const effectiveManga = {
+    ...manga,
+    description: approvedDescription || curated?.premise || null,
+  };
 
   const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters);
   const bookSchema = generateBookSchema(effectiveManga);
@@ -114,6 +129,7 @@ export default async function MangaDetailPage({ params }: PageProps) {
 
   return (
     <div className="pb-20 space-y-12">
+      {isIndexableSeries && <AdSenseScript />}
       {/* Schema.org Structured Data */}
       <script
         type="application/ld+json"

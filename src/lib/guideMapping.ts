@@ -4,6 +4,31 @@ import { EDITORIAL_GUIDES, GuideArticle } from "@/data/guidesData";
  * Mapping of manga slugs and AniList IDs to their corresponding editorial guide slug.
  */
 const MANGA_GUIDE_MAP: Record<string, string> = {
+  // Kagurabachi
+  "kagurabachi": "jump-festa-2027-schedule-stream-times",
+  "169355": "jump-festa-2027-schedule-stream-times",
+
+  // Sakamoto Days
+  "sakamoto-days": "jump-festa-2027-schedule-stream-times",
+  "125828": "jump-festa-2027-schedule-stream-times",
+
+  // Akane-banashi
+  "akane-banashi": "winter-2027-anime-release-dates-read-manga",
+  "144866": "winter-2027-anime-release-dates-read-manga",
+
+  // Shangri-La Frontier
+  "shangri-la-frontier": "winter-2027-anime-release-dates-read-manga",
+  "122063": "winter-2027-anime-release-dates-read-manga",
+
+  // Frieren
+  "frieren": "crunchyroll-manga-december-2026-expansion-print-releases",
+  "frieren-beyond-journeys-end": "crunchyroll-manga-december-2026-expansion-print-releases",
+  "118586": "crunchyroll-manga-december-2026-expansion-print-releases",
+
+  // Goodnight Punpun
+  "goodnight-punpun": "crunchyroll-manga-december-2026-expansion-print-releases",
+  "34632": "crunchyroll-manga-december-2026-expansion-print-releases",
+
   // Chainsaw Man
   "chainsaw-man": "chainsaw-man-reading-order-and-release-guide",
   "105778": "chainsaw-man-reading-order-and-release-guide",

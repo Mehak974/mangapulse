@@ -5,6 +5,7 @@ import { EDITORIAL_GUIDES, GuideArticle } from "@/data/guidesData";
 import MangaCard from "@/components/MangaCard";
 import CountdownTimer from "@/components/CountdownTimer";
 import WeeklyScheduleSection from "@/components/WeeklyScheduleSection";
+import AdSenseScript from "@/components/AdSenseScript";
 import {
   Calendar,
   Clock,
@@ -157,6 +158,7 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-16 pb-20 pt-6">
+      <AdSenseScript />
       {/* Section 1: Active Imminent Chapter Countdowns */}
       {countdownManga.length > 0 && (
         <section id="countdowns" className="max-w-7xl mx-auto px-4 lg:px-8">

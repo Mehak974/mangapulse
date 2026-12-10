@@ -13,6 +13,7 @@ import {
   Globe2,
 } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
+import AdSenseScript from "@/components/AdSenseScript";
 
 export const metadata = buildMetadata({
   title: "About Us — Manga Release Tracker & Official Reading Directory",
@@ -24,6 +25,7 @@ export const metadata = buildMetadata({
 export default function AboutPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-12 text-[#94a1b5] space-y-12">
+      <AdSenseScript />
       {/* Return Navigation */}
       <Link
         href="/"

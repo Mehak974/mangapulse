@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/seo";
 import { getAllDelistedSlugs } from "@/lib/mangaOverrides";
 import { EDITORIAL_GUIDES } from "@/data/guidesData";
 import { VERIFIED_SCHEDULES } from "@/lib/mangaScheduleDb";
-import { BESPOKE_EDITORIAL_REVIEWS } from "@/lib/seriesDescriptionGenerator";
+import { CURATED_SERIES_LIST, findCuratedSeries } from "@/data/curatedSeriesEditorial";
 
 export const revalidate = 3600; // Cache generated sitemap for 1 hour to keep Googlebot TTFB fast
 
@@ -131,9 +131,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const delistedList = await getAllDelistedSlugs();
   const delistedSet = new Set(delistedList.map((s) => s.toLowerCase()));
   const verifiedIdSet = new Set(VERIFIED_SCHEDULES.map((vs) => vs.id).filter(Boolean));
+  const emittedMangaIds = new Set<number>();
 
-  // 3. Index series directory pages that are flagship popular or have bespoke editorials;
-  // only emit /release-date/[slug] for titles with manually verified schedules.
+  // 3. Emit /manga/[slug] ONLY for curated bespoke editorial reviews (400–650 words, indexable);
+  // unreviewed series carry noIndex to keep Search Console & AdSense free of thin pages.
   for (const manga of uniqueManga) {
     const titleSlug = slugify(manga.displayTitle);
     const canonicalSlug = manga.slug || titleSlug;
@@ -142,13 +143,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       continue;
     }
 
-    const hasBespokeEditorial = Boolean(BESPOKE_EDITORIAL_REVIEWS[titleSlug]);
-    addRoute({
-      url: `${baseUrl}/manga/${canonicalSlug}`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: hasBespokeEditorial ? 0.9 : 0.8,
-    });
+    if (findCuratedSeries(canonicalSlug, manga.id)) {
+      if (manga.id) emittedMangaIds.add(manga.id);
+      addRoute({
+        url: `${baseUrl}/manga/${canonicalSlug}`,
+        lastModified: now,
+        changeFrequency: "daily",
+        priority: 0.9,
+      });
+    }
 
     if (verifiedIdSet.has(manga.id)) {
       addRoute({
@@ -160,7 +163,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  // 3.5 Ensure all verified publication schedules are indexed at highest priority (0.95)
+  // 3.5 Ensure all verified publication countdowns are indexed cleanly (and curated ones also have /manga/)
   for (const vs of VERIFIED_SCHEDULES) {
     const baseSlug =
       vs.slugMatch?.[0] ||
@@ -172,17 +175,37 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       continue;
     }
 
-    addRoute({
-      url: `${baseUrl}/manga/${canonicalSlug}`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.95,
-    });
+    if (findCuratedSeries(baseSlug, vs.id) && (!vs.id || !emittedMangaIds.has(vs.id))) {
+      if (vs.id) emittedMangaIds.add(vs.id);
+      addRoute({
+        url: `${baseUrl}/manga/${canonicalSlug}`,
+        lastModified: now,
+        changeFrequency: "daily",
+        priority: 0.95,
+      });
+    }
     addRoute({
       url: `${baseUrl}/release-date/${canonicalSlug}`,
       lastModified: now,
       changeFrequency: "hourly",
       priority: 0.95,
+    });
+  }
+
+  // 3.6 Backfill any remaining curated series not covered by API popular/trending or VERIFIED_SCHEDULES
+  for (const curated of CURATED_SERIES_LIST) {
+    const primaryId = curated.anilistIds[0];
+    if (primaryId && emittedMangaIds.has(primaryId)) continue;
+    const canonicalSlug = primaryId ? `${curated.slug}-${primaryId}` : curated.slug;
+    if (delistedSet.has(curated.slug.toLowerCase()) || delistedSet.has(canonicalSlug.toLowerCase())) {
+      continue;
+    }
+    if (primaryId) emittedMangaIds.add(primaryId);
+    addRoute({
+      url: `${baseUrl}/manga/${canonicalSlug}`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: curated.tier === 1 ? 0.95 : 0.9,
     });
   }
 
