@@ -244,18 +244,6 @@ export default function MangaDetailTabs({
               </div>
             </div>
 
-            {/* If human-curated bespoke editorial exists, show editorial review */}
-            {editorial.isBespoke && editorial.editorialAnalysis && (
-              <div className="space-y-2.5 text-xs sm:text-sm text-[#cbd5e1] leading-relaxed">
-                <p className="font-semibold text-white text-sm sm:text-base leading-snug">
-                  {editorial.hook}
-                </p>
-                <p className="text-[#94a1b5] leading-relaxed">
-                  {editorial.editorialAnalysis}
-                </p>
-              </div>
-            )}
-
             {/* Author / Credits Meta Strip for Curated Editorial Reviews */}
             {editorial.isBespoke && editorial.authorName && (
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#5e6b82]">
