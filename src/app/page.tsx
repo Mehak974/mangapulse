@@ -48,7 +48,7 @@ const WEEKLY_SCHEDULE = [
       { name: "Dandadan", ch: "254", slug: "dandadan-132029" },
       { name: "Omniscient Reader", ch: "315", slug: "omniscient-reader-119257" },
       { name: "Eleceed", ch: "429", slug: "eleceed-106929" },
-      { name: "Infinite Mage", ch: "196", slug: "infinite-mage-161048" },
+      { name: "Infinite Mage", ch: "196", slug: "infinite-mage-159930" },
     ],
   },
   {
@@ -59,7 +59,7 @@ const WEEKLY_SCHEDULE = [
     titles: [
       { name: "Blue Lock", ch: "371", slug: "blue-lock-106130" },
       { name: "Shangri-La Frontier", ch: "289", slug: "shangri-la-frontier-122063" },
-      { name: "Four Knights of the Apocalypse", ch: "263", slug: "four-knights-of-the-apocalypse-130386" },
+      { name: "Four Knights of the Apocalypse", ch: "263", slug: "four-knights-of-the-apocalypse-129117" },
     ],
   },
   {

@@ -28,6 +28,34 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+function buildSeriesKeywords(
+  displayTitle: string,
+  romajiTitle: string | null | undefined,
+  genres: string[] | undefined,
+  publisher: string | null | undefined,
+  curated: ReturnType<typeof findCuratedSeries>
+): string[] {
+  return Array.from(
+    new Set(
+      [
+        ...(curated?.keywords || []),
+        displayTitle,
+        romajiTitle,
+        `${displayTitle} manga`,
+        `${displayTitle} review`,
+        `where to read ${displayTitle}`,
+        `${displayTitle} chapters`,
+        `${displayTitle} release schedule`,
+        curated?.creators,
+        publisher,
+        ...(genres || []),
+        "manga guide",
+        "read manga legally",
+      ].filter((k): k is string => Boolean(k && k.trim()))
+    )
+  ).slice(0, 18);
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   if (await isMangaDelisted(slug)) {
@@ -76,12 +104,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         : `Where to read ${manga.displayTitle} legally, complete chapter directory, volume release dates, and verified publisher links with zero scanlations.`);
   }
 
+  const pageKeywords = buildSeriesKeywords(
+    manga.displayTitle,
+    manga.title.romaji,
+    manga.genres,
+    verified.publisher,
+    curated
+  );
+
   return buildMetadata({
     title,
     description,
     path: `/manga/${manga.slug}`,
     image: manga.coverImage.extraLarge || manga.coverImage.large || undefined,
     noIndex: !isIndexableSeries,
+    keywords: pageKeywords,
   });
 }
 
@@ -117,7 +154,20 @@ export default async function MangaDetailPage({ params }: PageProps) {
   };
 
   const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters);
-  const bookSchema = generateBookSchema(effectiveManga);
+  const pageKeywords = buildSeriesKeywords(
+    manga.displayTitle,
+    manga.title.romaji,
+    manga.genres,
+    verified.publisher,
+    curated
+  );
+  const bookSchema = generateBookSchema(effectiveManga, {
+    creators: curated?.creators,
+    reviewerName: curated?.authorName,
+    reviewHeadline: curated?.headline,
+    reviewBody: curated ? `${curated.editorialTake}\n\n${curated.personalNote}` : undefined,
+    keywords: pageKeywords,
+  });
   const countdownSchema = generateCountdownSchema(manga, {
     targetTimestamp: verified.targetTimestamp,
     nextChapter: verified.nextChapter,

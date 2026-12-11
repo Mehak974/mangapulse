@@ -222,7 +222,7 @@ export const VERIFIED_SCHEDULES: VerifiedSchedule[] = [
     publisher: "Kodansha USA / K Manga",
   },
   {
-    id: 130386,
+    id: 129117,
     titleMatch: ["four knights of the apocalypse", "mokushiroku no yonkishi"],
     latestChapter: 263,
     nextChapter: 264,
@@ -336,7 +336,7 @@ export const VERIFIED_SCHEDULES: VerifiedSchedule[] = [
     publisher: "WEBTOON Official",
   },
   {
-    id: 161048,
+    id: 159930,
     titleMatch: ["infinite mage", "the infinite mage", "muhan-ui mabeopsa"],
     latestChapter: 196,
     nextChapter: 197,

@@ -375,11 +375,11 @@ export default function MangaDetailTabs({
                 <h3 className="font-bold text-xs uppercase font-mono tracking-wider text-emerald-400">
                   Editorial Review &amp; Reader Take
                 </h3>
-                <p className="text-[#94a1b5] leading-relaxed">
+                <p className="text-[#94a1b5] leading-relaxed whitespace-pre-line">
                   {editorial.editorialAnalysis}
                 </p>
                 {editorial.personalNote && (
-                  <p className="p-3 rounded-lg bg-[#0c0e12] border border-emerald-500/20 text-xs text-[#cbd5e1] leading-relaxed">
+                  <p className="p-3 rounded-lg bg-[#0c0e12] border border-emerald-500/20 text-xs text-[#cbd5e1] leading-relaxed whitespace-pre-line">
                     {editorial.personalNote}
                   </p>
                 )}

@@ -20,6 +20,7 @@ interface MetadataOptions {
   path?: string;
   image?: string;
   noIndex?: boolean;
+  keywords?: string[];
 }
 
 export function buildMetadata({
@@ -28,6 +29,7 @@ export function buildMetadata({
   path = "/",
   image = "/og-pulse.png",
   noIndex = false,
+  keywords,
 }: MetadataOptions): Metadata {
   const canonicalUrl = `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
   const fullTitle = path === "/" ? `${SITE_NAME} — ${SITE_TAGLINE}` : `${title} | ${SITE_NAME}`;
@@ -35,6 +37,7 @@ export function buildMetadata({
   return {
     title: fullTitle,
     description,
+    keywords: keywords && keywords.length > 0 ? keywords : undefined,
     metadataBase: new URL(SITE_URL),
     alternates: {
       canonical: canonicalUrl,
@@ -76,10 +79,18 @@ export function buildMetadata({
   };
 }
 
+export interface BookSchemaExtra {
+  creators?: string;
+  reviewerName?: string;
+  reviewHeadline?: string;
+  reviewBody?: string;
+  keywords?: string[];
+}
+
 /**
  * Generates Google-compliant JSON-LD Book structured data.
  */
-export function generateBookSchema(manga: MangaItem) {
+export function generateBookSchema(manga: MangaItem, extra?: BookSchemaExtra) {
   return [
     {
       "@context": "https://schema.org",
@@ -91,6 +102,16 @@ export function generateBookSchema(manga: MangaItem) {
       inLanguage: manga.countryOfOrigin === "JP" ? "ja" : manga.countryOfOrigin === "KR" ? "ko" : "en",
       numberOfPages: manga.chapters ? `${manga.chapters} chapters` : undefined,
       genre: manga.genres,
+      author: extra?.creators ? { "@type": "Person", name: extra.creators } : undefined,
+      keywords: extra?.keywords?.length ? extra.keywords.join(", ") : undefined,
+      review: extra?.reviewBody
+        ? {
+            "@type": "Review",
+            name: extra.reviewHeadline || `${manga.displayTitle} Manga Review`,
+            author: { "@type": "Person", name: extra.reviewerName || "Mehak Iqbal" },
+            reviewBody: extra.reviewBody,
+          }
+        : undefined,
       aggregateRating: manga.averageScore
         ? {
             "@type": "AggregateRating",
