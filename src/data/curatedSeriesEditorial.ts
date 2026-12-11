@@ -1,3 +1,6 @@
+import { CRAWLED_EDITORIAL_PART_1 } from "./crawledEditorialPart1";
+import { CRAWLED_EDITORIAL_PART_2 } from "./crawledEditorialPart2";
+
 export interface SeriesArcRange {
   name: string;
   chapters: string;
@@ -1558,6 +1561,8 @@ export const CURATED_SERIES_LIST: CuratedSeriesEntry[] = [
     shortBlurb: "A martial artist inherits the god-tier solar Talent Ilios to fight the treacherous Kimyo underworld.",
     tier: 3,
   },
+  ...CRAWLED_EDITORIAL_PART_1,
+  ...CRAWLED_EDITORIAL_PART_2,
 ];
 
 export const CURATED_BY_SLUG: Record<string, CuratedSeriesEntry> = Object.fromEntries(
@@ -1582,6 +1587,12 @@ const SLUG_ALIASES: Record<string, string> = {
   "tokyo-ghoul-re": "tokyo-ghoul",
   "omniscient-readers-viewpoint": "omniscient-reader",
   "frieren-beyond-journeys-end": "frieren",
+  "fullmetal-alchemist-brotherhood": "fullmetal-alchemist",
+  "the-library-needs-a-witch": "doseogwaneneun-manyeoga-piryohada",
+  "my-youth-romantic-comedy-is-wrong-as-i-expected-monologue": "yahari-ore-no-seishun-love-come-wa-machigatteiru-monologue",
+  "oregairu": "yahari-ore-no-seishun-love-come-wa-machigatteiru-monologue",
+  "jujutsu-kaisen-0-tokyo-toritsu-jujutsu-koutou-senmon-gakkou": "jujutsu-kaisen-0",
+  "dgrayman": "dgray-man",
 };
 
 export function findCuratedSeries(slugOrTitle?: string | null, id?: number | null): CuratedSeriesEntry | null {

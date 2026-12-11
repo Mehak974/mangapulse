@@ -76,6 +76,14 @@ export function generateEditorialSeriesDescription(
   ];
 
   if (curated) {
+    const normalizedIfYouLike = curated.ifYouLike.map((rec) => {
+      if (rec.slug.startsWith("/")) return rec;
+      const target = findCuratedSeries(rec.slug);
+      const resolved = target?.anilistIds[0]
+        ? `/manga/${target.slug}-${target.anilistIds[0]}`
+        : `/manga/${rec.slug}`;
+      return { ...rec, slug: resolved };
+    });
     return {
       headline: curated.headline,
       hook: curated.personalNote,
@@ -88,7 +96,7 @@ export function generateEditorialSeriesDescription(
       arcs: curated.arcs,
       startHere: curated.startHere,
       statusHistory: curated.statusHistory,
-      ifYouLike: curated.ifYouLike,
+      ifYouLike: normalizedIfYouLike,
       simulpubGuide: curated.simulpubGuide,
       readingRecommendation: curated.startHere,
       highlights,
@@ -103,8 +111,8 @@ export function generateEditorialSeriesDescription(
     effectiveStatus === "FINISHED"
       ? "completed serialization"
       : effectiveStatus === "HIATUS"
-      ? "publication hiatus"
-      : "ongoing serialization";
+        ? "publication hiatus"
+        : "ongoing serialization";
 
   return {
     headline: `${title} — Official ${originText} Directory`,
