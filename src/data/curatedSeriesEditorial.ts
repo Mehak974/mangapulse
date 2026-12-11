@@ -6,6 +6,8 @@ import { CRAWLED_EDITORIAL_PART_5 } from "./crawledEditorialPart5";
 import { CRAWLED_EDITORIAL_PART_6 } from "./crawledEditorialPart6";
 import { CRAWLED_EDITORIAL_PART_7 } from "./crawledEditorialPart7";
 import { CRAWLED_EDITORIAL_PART_8 } from "./crawledEditorialPart8";
+import { CRAWLED_EDITORIAL_PART_9 } from "./crawledEditorialPart9";
+import { CRAWLED_EDITORIAL_PART_10 } from "./crawledEditorialPart10";
 
 export interface SeriesArcRange {
   name: string;
@@ -2116,6 +2118,8 @@ export const CURATED_SERIES_LIST: CuratedSeriesEntry[] = [
   ...CRAWLED_EDITORIAL_PART_6,
   ...CRAWLED_EDITORIAL_PART_7,
   ...CRAWLED_EDITORIAL_PART_8,
+  ...CRAWLED_EDITORIAL_PART_9,
+  ...CRAWLED_EDITORIAL_PART_10,
 ];
 
 export const CURATED_BY_SLUG: Record<string, CuratedSeriesEntry> = Object.fromEntries(
@@ -2153,6 +2157,14 @@ const SLUG_ALIASES: Record<string, string> = {
   "houseki-no-kuni": "land-of-the-lustrous",
   "hataraku-maou-sama": "the-devil-is-a-part-timer",
   "mato-seihei-no-slave": "chained-soldier",
+  "case-closed": "detective-conan",
+  "ao-no-hako": "blue-box",
+  "jibaku-shounen-hanako-kun": "toilet-bound-hanako-kun",
+  "akagami-no-shirayukihime": "snow-white-with-the-red-hair",
+  "shuumatsu-no-valkyrie": "record-of-ragnarok",
+  "kaoru-hana-wa-rin-to-saku": "the-fragrant-flower-blooms-with-dignity",
+  "the-boxer": "deo-bokseo",
+  "yotsubato": "yotsuba",
 };
 
 export function findCuratedSeries(slugOrTitle?: string | null, id?: number | null): CuratedSeriesEntry | null {
@@ -2160,10 +2172,10 @@ export function findCuratedSeries(slugOrTitle?: string | null, id?: number | nul
     return CURATED_BY_SLUG[CURATED_ID_TO_SLUG[id]] || null;
   }
   if (!slugOrTitle) return null;
-  const clean = slugOrTitle.toLowerCase().replace(/-\d+$/, "").trim();
+  const clean = slugOrTitle.toLowerCase().replace(/-\d{4,}$/, "").trim();
   const resolvedSlug = SLUG_ALIASES[clean] || clean;
   if (CURATED_BY_SLUG[resolvedSlug]) return CURATED_BY_SLUG[resolvedSlug];
-  const trailingId = slugOrTitle.match(/-(\d+)$/)?.[1];
+  const trailingId = slugOrTitle.match(/-(\d{4,})$/)?.[1];
   if (trailingId && CURATED_ID_TO_SLUG[Number(trailingId)]) {
     return CURATED_BY_SLUG[CURATED_ID_TO_SLUG[Number(trailingId)]] || null;
   }

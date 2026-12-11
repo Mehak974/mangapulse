@@ -358,8 +358,8 @@ export const VERIFIED_SCHEDULES: VerifiedSchedule[] = [
     publisher: "Naver Webtoon & WEBTOON",
   },
   {
-    id: 86377,
-    titleMatch: ["lookism", "oemojisangjuui"],
+    id: 86848,
+    titleMatch: ["lookism", "oemojisangjuui", "oemo jisangjuui"],
     latestChapter: 636,
     nextChapter: 637,
     cadence: "weekly",

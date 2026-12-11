@@ -106,9 +106,9 @@ if (filterIdx !== -1 && process.argv[filterIdx + 1]) {
   for (const u of urls) {
     const cleanPath = u.replace(/^https?:\/\/[^/]+\/(?:manga|release-date)\//, "").replace(/\/.*$/, "");
     if (!cleanPath || cleanPath.startsWith("http")) continue;
-    const idMatch = cleanPath.match(/-(\d+)$/);
+    const idMatch = cleanPath.match(/-(\d{4,})$/);
     const id = idMatch ? Number(idMatch[1]) : null;
-    const slug = cleanPath.replace(/-\d+$/, "").toLowerCase();
+    const slug = cleanPath.replace(/-\d{4,}$/, "").toLowerCase();
     const key = id ? `id:${id}` : `slug:${slug}`;
     if (!seen.has(key)) seen.set(key, { id, slug, sample: cleanPath });
   }

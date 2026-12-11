@@ -70,7 +70,7 @@ const WEEKLY_SCHEDULE = [
     titles: [
       { name: "Kingdom", ch: "895", slug: "kingdom-46765" },
       { name: "Choujin X", ch: "79", slug: "choujin-x-126693" },
-      { name: "Lookism", ch: "636", slug: "lookism-86377" },
+      { name: "Lookism", ch: "636", slug: "lookism-86848" },
     ],
   },
   {
