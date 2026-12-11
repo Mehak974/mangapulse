@@ -2,6 +2,8 @@ import { CRAWLED_EDITORIAL_PART_1 } from "./crawledEditorialPart1";
 import { CRAWLED_EDITORIAL_PART_2 } from "./crawledEditorialPart2";
 import { CRAWLED_EDITORIAL_PART_3 } from "./crawledEditorialPart3";
 import { CRAWLED_EDITORIAL_PART_4 } from "./crawledEditorialPart4";
+import { CRAWLED_EDITORIAL_PART_5 } from "./crawledEditorialPart5";
+import { CRAWLED_EDITORIAL_PART_6 } from "./crawledEditorialPart6";
 
 export interface SeriesArcRange {
   name: string;
@@ -2108,6 +2110,8 @@ export const CURATED_SERIES_LIST: CuratedSeriesEntry[] = [
   ...CRAWLED_EDITORIAL_PART_2,
   ...CRAWLED_EDITORIAL_PART_3,
   ...CRAWLED_EDITORIAL_PART_4,
+  ...CRAWLED_EDITORIAL_PART_5,
+  ...CRAWLED_EDITORIAL_PART_6,
 ];
 
 export const CURATED_BY_SLUG: Record<string, CuratedSeriesEntry> = Object.fromEntries(
