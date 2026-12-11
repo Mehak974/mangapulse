@@ -4,6 +4,8 @@ import { CRAWLED_EDITORIAL_PART_3 } from "./crawledEditorialPart3";
 import { CRAWLED_EDITORIAL_PART_4 } from "./crawledEditorialPart4";
 import { CRAWLED_EDITORIAL_PART_5 } from "./crawledEditorialPart5";
 import { CRAWLED_EDITORIAL_PART_6 } from "./crawledEditorialPart6";
+import { CRAWLED_EDITORIAL_PART_7 } from "./crawledEditorialPart7";
+import { CRAWLED_EDITORIAL_PART_8 } from "./crawledEditorialPart8";
 
 export interface SeriesArcRange {
   name: string;
@@ -2112,6 +2114,8 @@ export const CURATED_SERIES_LIST: CuratedSeriesEntry[] = [
   ...CRAWLED_EDITORIAL_PART_4,
   ...CRAWLED_EDITORIAL_PART_5,
   ...CRAWLED_EDITORIAL_PART_6,
+  ...CRAWLED_EDITORIAL_PART_7,
+  ...CRAWLED_EDITORIAL_PART_8,
 ];
 
 export const CURATED_BY_SLUG: Record<string, CuratedSeriesEntry> = Object.fromEntries(
@@ -2148,6 +2152,7 @@ const SLUG_ALIASES: Record<string, string> = {
   "jigokuraku": "hells-paradise-jigokuraku",
   "houseki-no-kuni": "land-of-the-lustrous",
   "hataraku-maou-sama": "the-devil-is-a-part-timer",
+  "mato-seihei-no-slave": "chained-soldier",
 };
 
 export function findCuratedSeries(slugOrTitle?: string | null, id?: number | null): CuratedSeriesEntry | null {
