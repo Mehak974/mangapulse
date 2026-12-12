@@ -347,7 +347,7 @@ export const VERIFIED_SCHEDULES: VerifiedSchedule[] = [
     publisher: "KakaoPage & Tapas",
   },
   {
-    id: 178939,
+    id: 180891,
     titleMatch: ["absolute regression", "jeoldaehoegwi"],
     latestChapter: 38,
     nextChapter: 39,

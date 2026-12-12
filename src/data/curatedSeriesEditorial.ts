@@ -8,6 +8,10 @@ import { CRAWLED_EDITORIAL_PART_7 } from "./crawledEditorialPart7";
 import { CRAWLED_EDITORIAL_PART_8 } from "./crawledEditorialPart8";
 import { CRAWLED_EDITORIAL_PART_9 } from "./crawledEditorialPart9";
 import { CRAWLED_EDITORIAL_PART_10 } from "./crawledEditorialPart10";
+import { CRAWLED_EDITORIAL_PART_11 } from "./crawledEditorialPart11";
+import { CRAWLED_EDITORIAL_PART_12 } from "./crawledEditorialPart12";
+import { CRAWLED_EDITORIAL_PART_13 } from "./crawledEditorialPart13";
+import { CRAWLED_EDITORIAL_PART_14 } from "./crawledEditorialPart14";
 
 export interface SeriesArcRange {
   name: string;
@@ -2120,6 +2124,10 @@ export const CURATED_SERIES_LIST: CuratedSeriesEntry[] = [
   ...CRAWLED_EDITORIAL_PART_8,
   ...CRAWLED_EDITORIAL_PART_9,
   ...CRAWLED_EDITORIAL_PART_10,
+  ...CRAWLED_EDITORIAL_PART_11,
+  ...CRAWLED_EDITORIAL_PART_12,
+  ...CRAWLED_EDITORIAL_PART_13,
+  ...CRAWLED_EDITORIAL_PART_14,
 ];
 
 export const CURATED_BY_SLUG: Record<string, CuratedSeriesEntry> = Object.fromEntries(
@@ -2165,6 +2173,24 @@ const SLUG_ALIASES: Record<string, string> = {
   "kaoru-hana-wa-rin-to-saku": "the-fragrant-flower-blooms-with-dignity",
   "the-boxer": "deo-bokseo",
   "yotsubato": "yotsuba",
+  "kaiju-no8": "kaiju-no-8",
+  "spy-family": "spy-x-family",
+  "reincarnation-of-the-suicidal-battle-god": "doom-breaker",
+  "revenge-of-the-iron-blooded-sword-hound": "cheolhyeol-ui-cheolgyeom-sanyanggae",
+  "jeonjijeok-dokja-sijeom": "omniscient-reader",
+  "haikyuu": "haikyu",
+  "grand-blue": "grand-blue-dreaming",
+  "kusuriya-no-hitorigoto": "the-apothecary-diaries",
+  "max-level-newbie": "im-the-max-level-newbie",
+  "appa-na-i-gyeolhon-an-hallaeyo": "father-i-dont-want-this-marriage",
+  "murim-login": "log-in-murim",
+  "tomb-raider-king": "dogulwang",
+  "questism": "gwaeseuteu-jisangjuui",
+  "the-villainess-turns-the-hourglass": "agnyeoneun-moraesigyereul-doedollinda",
+  "how-to-win-my-husband-over": "how-to-get-my-husband-on-my-side",
+  "dungeon-reset": "deonjeon-riseet",
+  "kokou-no-hito": "the-climber",
+  "i-sold-my-life-for-ten-thousand-yen-per-year": "three-days-of-happiness",
 };
 
 export function findCuratedSeries(slugOrTitle?: string | null, id?: number | null): CuratedSeriesEntry | null {

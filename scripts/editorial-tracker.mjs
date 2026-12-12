@@ -100,15 +100,25 @@ console.log(`Updated ${path.basename(OUT_FILE)}: ${entries.length} series, ${byI
 
 const filterIdx = process.argv.indexOf("--filter");
 if (filterIdx !== -1 && process.argv[filterIdx + 1]) {
+  const coreTxt = fs.readFileSync(path.join(DATA_DIR, "curatedSeriesEditorial.ts"), "utf8");
+  const aliasMatch = coreTxt.match(/const SLUG_ALIASES:\s*Record<string,\s*string>\s*=\s*\{([\s\S]*?)\};/);
+  const aliases = {};
+  if (aliasMatch) {
+    for (const m of aliasMatch[1].matchAll(/"([^"]+)":\s*"([^"]+)"/g)) {
+      aliases[m[1]] = m[2];
+    }
+  }
   const urlText = fs.readFileSync(path.resolve(process.argv[filterIdx + 1]), "utf8");
   const urls = urlText.match(/https?:\/\/[^\s"'<>]+/g) || [];
   const seen = new Map();
   for (const u of urls) {
+    if (!/^https?:\/\/[^/]+\/(?:manga|release-date)\//.test(u)) continue;
     const cleanPath = u.replace(/^https?:\/\/[^/]+\/(?:manga|release-date)\//, "").replace(/\/.*$/, "");
-    if (!cleanPath || cleanPath.startsWith("http")) continue;
+    if (!cleanPath) continue;
     const idMatch = cleanPath.match(/-(\d{4,})$/);
     const id = idMatch ? Number(idMatch[1]) : null;
-    const slug = cleanPath.replace(/-\d{4,}$/, "").toLowerCase();
+    const rawSlug = cleanPath.replace(/-\d{4,}$/, "").toLowerCase();
+    const slug = aliases[rawSlug] || rawSlug;
     const key = id ? `id:${id}` : `slug:${slug}`;
     if (!seen.has(key)) seen.set(key, { id, slug, sample: cleanPath });
   }
