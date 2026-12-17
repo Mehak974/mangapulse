@@ -111,6 +111,12 @@ export default function RootLayout({
             `,
           }}
         />
+        {/* Umami Analytics */}
+        <script
+          defer
+          src="https://analytics.mangapulse.co/script.js"
+          data-website-id="fcbce73c-db1f-4ca3-8219-cc2572c7705b"
+        />
 
         <script
           dangerouslySetInnerHTML={{
