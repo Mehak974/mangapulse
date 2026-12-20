@@ -6,6 +6,7 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Filter and browse verified manga and Korean webtoon release schedules by genre, country, serialization status, and official licensed publishers.",
   path: "/browse",
+  noIndex: true,
 });
 
 export default function BrowseLayout({ children }: { children: React.ReactNode }) {

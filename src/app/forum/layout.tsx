@@ -6,6 +6,7 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Join the MangaPulse community to discuss weekly chapter drops, share official reading recommendations, and talk manga with fellow fans.",
   path: "/forum",
+  noIndex: true,
 });
 
 export default function ForumLayout({ children }: { children: React.ReactNode }) {

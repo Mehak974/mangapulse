@@ -13,7 +13,6 @@ import {
   Globe2,
 } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
-import AdSenseScript from "@/components/AdSenseScript";
 
 export const metadata = buildMetadata({
   title: "About Us — Manga Release Tracker & Official Reading Directory",
@@ -25,7 +24,6 @@ export const metadata = buildMetadata({
 export default function AboutPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-12 text-[#94a1b5] space-y-12">
-      <AdSenseScript />
       {/* Return Navigation */}
       <Link
         href="/"
@@ -156,6 +154,20 @@ export default function AboutPage() {
             <div className="text-[10px] text-[#5e6b82] mt-0.5">Naver Official</div>
           </a>
         </div>
+      </section>
+
+      {/* Operator & Publisher Information */}
+      <section className="p-6 rounded-2xl bg-[#13171f] border border-[#2a3344] space-y-4">
+        <h2 className="text-base font-bold text-white uppercase font-mono tracking-wider flex items-center gap-2">
+          <Users className="w-4 h-4 text-emerald-400" />
+          Editorial Standards &amp; Authorship
+        </h2>
+        <p className="text-xs sm:text-sm leading-relaxed text-[#94a1b5]">
+          MangaPulse&apos;s curated catalog (490+ series reviews) and long-form reading guides are overseen by Managing Editor <strong className="text-white">Mehak Iqbal</strong> and our editorial team. Every reviewed series page is written from scratch with a spoiler-free premise, an original critique highlighting strengths and pacing trade-offs, a verified arc/chapter map, anime-to-manga cutoff notes, and links strictly to authorized publishers rather than copied third-party blurbs.
+        </p>
+        <p className="text-xs leading-relaxed text-[#94a1b5]">
+          Catalog entries without human-written reviews or admin-approved community descriptions remain excluded from search indexing (<code className="text-slate-300 bg-[#0c0e12] px-1 py-0.5 rounded">noindex</code>) and do not display advertisements.
+        </p>
       </section>
 
       {/* Operator & Publisher Information */}

@@ -4,7 +4,7 @@ import { MangaItem } from "@/types/manga";
 import { SITE_URL } from "@/lib/seo";
 import { getAllDelistedSlugs } from "@/lib/mangaOverrides";
 import { EDITORIAL_GUIDES } from "@/data/guidesData";
-import { VERIFIED_SCHEDULES } from "@/lib/mangaScheduleDb";
+import { getVerifiedSchedule, VERIFIED_SCHEDULES } from "@/lib/mangaScheduleDb";
 import { CURATED_SERIES_LIST, findCuratedSeries } from "@/data/curatedSeriesEditorial";
 
 export const revalidate = 3600; // Cache generated sitemap for 1 hour to keep Googlebot TTFB fast
@@ -34,24 +34,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "hourly",
       priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/browse`,
-      lastModified: now,
-      changeFrequency: "hourly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/donate`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/forum`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.7,
     },
     {
       url: `${baseUrl}/about`,
@@ -151,15 +133,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "daily",
         priority: 0.9,
       });
-    }
 
-    if (verifiedIdSet.has(manga.id)) {
-      addRoute({
-        url: `${baseUrl}/release-date/${canonicalSlug}`,
-        lastModified: now,
-        changeFrequency: "hourly",
-        priority: 0.85,
-      });
+      const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters);
+      if (verifiedIdSet.has(manga.id) && !verified.isFinished) {
+        addRoute({
+          url: `${baseUrl}/release-date/${canonicalSlug}`,
+          lastModified: now,
+          changeFrequency: "hourly",
+          priority: 0.85,
+        });
+      }
     }
   }
 
@@ -175,7 +158,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       continue;
     }
 
-    if (findCuratedSeries(baseSlug, vs.id) && (!vs.id || !emittedMangaIds.has(vs.id))) {
+    const matchedCurated = findCuratedSeries(baseSlug, vs.id);
+    if (matchedCurated && (!vs.id || !emittedMangaIds.has(vs.id))) {
       if (vs.id) emittedMangaIds.add(vs.id);
       addRoute({
         url: `${baseUrl}/manga/${canonicalSlug}`,
@@ -184,12 +168,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.95,
       });
     }
-    addRoute({
-      url: `${baseUrl}/release-date/${canonicalSlug}`,
-      lastModified: now,
-      changeFrequency: "hourly",
-      priority: 0.95,
-    });
+    if (matchedCurated && !vs.isFinished) {
+      addRoute({
+        url: `${baseUrl}/release-date/${canonicalSlug}`,
+        lastModified: now,
+        changeFrequency: "hourly",
+        priority: 0.95,
+      });
+    }
   }
 
   // 3.6 Backfill any remaining curated series not covered by API popular/trending or VERIFIED_SCHEDULES

@@ -6,13 +6,12 @@ import { Metadata } from "next";
 import { fetchMangaDetails } from "@/lib/anilist";
 import { isMangaDelisted } from "@/lib/mangaOverrides";
 import { buildMetadata, formatCountdownSnippetTimes, generateCountdownSchema, SITE_URL } from "@/lib/seo";
-import { indexDiscoveredPages } from "@/lib/indexnow";
-import { recordVisitedPage } from "@/lib/visitedPages";
 import CountdownTimer from "@/components/CountdownTimer";
 import OfficialActions from "@/components/OfficialActions";
 import MangaDetailActions from "@/components/MangaDetailActions";
 import { getVerifiedSchedule, getFlagshipStaticParams } from "@/lib/mangaScheduleDb";
 import { getGuideForManga } from "@/lib/guideMapping";
+import { findCuratedSeries } from "@/data/curatedSeriesEditorial";
 import { Clock, Globe, ArrowLeft, Calendar, HelpCircle, CheckCircle, Bookmark, BookOpen, ChevronRight, Sparkles } from "lucide-react";
 
 export const revalidate = 1800; // 30 minutes ISR cache; CountdownTimer ticks live client-side
@@ -48,8 +47,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters);
   const matchingGuide = getGuideForManga(manga.slug, manga.id) || getGuideForManga(slug);
+  const curated = findCuratedSeries(manga.slug, manga.id);
   const isFinished = verified.isVerifiedInDb ? verified.isFinished : manga.status === "FINISHED";
   const isHiatus = verified.isVerifiedInDb ? verified.isHiatus : manga.status === "HIATUS";
+  // Only index active/ongoing curated release schedules; finished or unreviewed countdowns carry noindex
+  const isIndexableReleasePage = Boolean(curated && !isFinished);
 
   const chapterNum = verified.nextChapter || manga.nextAiringChapter?.episodeOrChapter || (manga.chapters ? manga.chapters + 1 : "Upcoming");
   const targetTs = verified.targetTimestamp || manga.nextAiringChapter?.airingAt || null;
@@ -78,6 +80,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description,
     path: `/release-date/${manga.slug}`,
     image: manga.coverImage.extraLarge || manga.coverImage.large || undefined,
+    noIndex: !isIndexableReleasePage,
   });
 }
 
@@ -90,11 +93,9 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
   if (!manga) notFound();
   if (await isMangaDelisted(manga.slug) || await isMangaDelisted(manga.displayTitle)) notFound();
 
-  // Auto-index canonical countdown path to IndexNow & Sitemap
-  recordVisitedPage(`/release-date/${manga.slug}`, { title: `${manga.displayTitle} Release Countdown` });
-
   const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters);
   const matchingGuide = getGuideForManga(manga.slug, manga.id) || getGuideForManga(slug);
+  const curated = findCuratedSeries(manga.slug, manga.id);
   const isFinished = verified.isVerifiedInDb ? verified.isFinished : manga.status === "FINISHED";
   const isHiatus = verified.isVerifiedInDb ? verified.isHiatus : manga.status === "HIATUS";
 
@@ -358,6 +359,42 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
         links={manga.officialLinks}
         mangaTitle={manga.displayTitle}
       />
+
+      {/* Series-Specific Editorial Context (eliminates thin template-only overlap) */}
+      {curated && (
+        <div className="surface-card rounded-xl p-5 border border-[#2a3344] space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#1e2430]">
+            <h2 className="font-bold text-white text-xs uppercase tracking-wider">
+              {manga.displayTitle} — Story Context &amp; Publication Notes
+            </h2>
+            <span className="text-[11px] font-mono text-emerald-400">
+              Reviewed by {curated.authorName}
+            </span>
+          </div>
+          <p className="text-xs sm:text-sm text-[#cbd5e1] leading-relaxed">
+            {curated.premise}
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div className="p-3 rounded-lg bg-[#0c0e12] border border-[#1e2430]">
+              <div className="font-bold text-white mb-1">Serialization &amp; Break Context</div>
+              <p className="text-[#94a1b5] leading-relaxed">{curated.statusHistory}</p>
+            </div>
+            <div className="p-3 rounded-lg bg-[#0c0e12] border border-[#1e2430]">
+              <div className="font-bold text-white mb-1">Where to Catch Up</div>
+              <p className="text-[#94a1b5] leading-relaxed">{curated.startHere}</p>
+            </div>
+          </div>
+          <div className="pt-1">
+            <Link
+              href={`/manga/${manga.slug}`}
+              className="text-xs font-semibold text-blue-400 hover:underline inline-flex items-center gap-1"
+            >
+              <span>Read Full {manga.displayTitle} Editorial Review &amp; Arc Map</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+      )}
 
       {/* Extended Release Schedule & Cadence FAQ */}
       <div className="surface-card rounded-xl p-5 border border-[#2a3344] space-y-4">

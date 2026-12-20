@@ -1,6 +1,7 @@
 import { MangaItem, MangaTitle, ReleaseSchedule } from "@/types/manga";
 import { getOfficialLinksForManga } from "./officialLinks";
 import { getExpandedSearchTerms, rankMangaSearchResults } from "./searchResolver";
+import { CuratedSeriesEntry, findCuratedSeries } from "@/data/curatedSeriesEditorial";
 
 const ANILIST_ENDPOINT = "https://graphql.anilist.co";
 
@@ -486,6 +487,64 @@ function synthesizeMangaFromVerified(
   return item;
 }
 
+function synthesizeMangaFromCurated(
+  curated: CuratedSeriesEntry,
+  requestedId?: number | null
+): MangaItem {
+  const finalId = curated.anilistIds[0] || requestedId || 100000;
+  const slug = curated.anilistIds[0] ? `${curated.slug}-${curated.anilistIds[0]}` : curated.slug;
+  const metaText = `${curated.publication} ${curated.simulpubGuide}`;
+  const isKorean = /(webtoon|manhwa|kakaopage|naver|tapas|tappytoon|lezhin)/i.test(metaText);
+  const statusText = `${curated.publication} ${curated.statusHistory}`;
+  const isFinished = /\b(concluded|completed|finished|ended)\b/i.test(statusText);
+  const isHiatus = !isFinished && /\bhiatus\b/i.test(statusText);
+  const status = isFinished ? "FINISHED" : isHiatus ? "HIATUS" : "RELEASING";
+
+  const verified = getVerifiedSchedule(finalId, curated.displayTitle, status, null);
+  const verifiedRaw = getVerifiedScheduleItem(finalId, curated.displayTitle, slug);
+  const fallbackMatch = getFallbackMangaList().find((f) => f.id === finalId);
+  const fallbackCover =
+    verifiedRaw?.customCover ||
+    fallbackMatch?.coverImage?.extraLarge ||
+    fallbackMatch?.coverImage?.large ||
+    "/placeholder-cover.png";
+  const schedule =
+    status === "FINISHED" || status === "HIATUS"
+      ? null
+      : calculateMangaReleaseSchedule({
+          id: finalId,
+          title: { english: curated.displayTitle, romaji: curated.displayTitle },
+          status,
+          chapters: verified.latestChapter || null,
+        });
+
+  const item: MangaItem = {
+    id: finalId,
+    slug,
+    title: { english: curated.displayTitle, romaji: curated.displayTitle },
+    displayTitle: curated.displayTitle,
+    coverImage: {
+      extraLarge: fallbackCover,
+      large: fallbackCover,
+      medium: fallbackCover,
+    },
+    bannerImage: null,
+    description: curated.premise,
+    genres: verifiedRaw?.customGenres || fallbackMatch?.genres || [isKorean ? "Manhwa" : "Manga", "Drama", "Action"],
+    status,
+    averageScore: fallbackMatch?.averageScore || 86,
+    popularity: curated.tier === 1 ? 80000 : 45000,
+    chapters: verified.isVerifiedInDb ? verified.latestChapter : (fallbackMatch?.chapters || null),
+    volumes: fallbackMatch?.volumes || null,
+    countryOfOrigin: isKorean ? "KR" : "JP",
+    nextAiringChapter: schedule,
+    synonyms: [],
+  };
+
+  item.officialLinks = getOfficialLinksForManga(item);
+  return item;
+}
+
 // Smart recommendation generator for non-AniList or unindexed series
 async function getSmartRecommendations(manga: MangaItem): Promise<MangaItem[]> {
   const genres = manga.genres || [];
@@ -588,6 +647,20 @@ export async function fetchMangaDetails(slugOrId: string | number): Promise<{
         id,
         typeof slugOrId === "string" ? slugOrId : null
       );
+      const recs = await getSmartRecommendations(synthesized);
+      return {
+        manga: synthesized,
+        recommendations: recs,
+      };
+    }
+
+    // 3. Check curated editorial catalog so reviewed series never 404 under AniList 429s
+    const curatedItem = findCuratedSeries(
+      typeof slugOrId === "string" ? slugOrId : undefined,
+      id
+    );
+    if (curatedItem) {
+      const synthesized = synthesizeMangaFromCurated(curatedItem, id);
       const recs = await getSmartRecommendations(synthesized);
       return {
         manga: synthesized,

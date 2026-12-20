@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Clock, Calendar, User, Tag, Share2, BookOpen, ExternalLink, ShieldCheck } from "lucide-react";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { EDITORIAL_GUIDES, GuideArticle } from "@/data/guidesData";
+import AdSenseScript from "@/components/AdSenseScript";
 
 export async function generateStaticParams() {
   return EDITORIAL_GUIDES.map((g) => ({
@@ -243,6 +244,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
 
   return (
     <article className="max-w-4xl mx-auto px-4 lg:px-8 py-10 space-y-10 text-[#94a1b5]">
+      <AdSenseScript />
       {/* Article Structured Data */}
       <script
         type="application/ld+json"

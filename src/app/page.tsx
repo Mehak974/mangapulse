@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { fetchPopular, fetchTrending } from "@/lib/anilist";
+import { fetchPopular, fetchTrending, getFallbackMangaList } from "@/lib/anilist";
+import { findCuratedSeries } from "@/data/curatedSeriesEditorial";
 import { EDITORIAL_GUIDES, GuideArticle } from "@/data/guidesData";
 import MangaCard from "@/components/MangaCard";
 import CountdownTimer from "@/components/CountdownTimer";
@@ -135,13 +136,31 @@ const PUBLISHERS_DIRECTORY = [
 ];
 
 export default async function HomePage() {
-  const [popularManga, trendingManga] = await Promise.all([
-    fetchPopular(1, 18),
-    fetchTrending(1, 10),
+  const [rawPopular, rawTrending] = await Promise.all([
+    fetchPopular(1, 36),
+    fetchTrending(1, 18),
   ]);
 
-  const countdownManga = trendingManga
-    .filter((m) => m.nextAiringChapter && m.status === "RELEASING")
+  // Ensure homepage directory cards always link to curated, 400+ word indexable reviews
+  const fallbackCurated = getFallbackMangaList().filter((m) =>
+    Boolean(findCuratedSeries(m.slug, m.id))
+  );
+  const seenPopular = new Set<number>();
+  const curatedPopular = [...rawPopular, ...fallbackCurated].filter((m) => {
+    if (!m?.id || seenPopular.has(m.id)) return false;
+    if (!findCuratedSeries(m.slug, m.id)) return false;
+    seenPopular.add(m.id);
+    return true;
+  });
+  const popularManga = curatedPopular.slice(0, 18);
+
+  const countdownManga = rawTrending
+    .filter(
+      (m) =>
+        m.nextAiringChapter &&
+        m.status === "RELEASING" &&
+        Boolean(findCuratedSeries(m.slug, m.id))
+    )
     .slice(0, 3);
 
   const featuredGuide =
@@ -159,15 +178,48 @@ export default async function HomePage() {
   return (
     <div className="space-y-16 pb-20 pt-6">
       <AdSenseScript />
+      {/* Hero Editorial Overview (Substantive above-the-fold publication context) */}
+      <section className="max-w-7xl mx-auto px-4 lg:px-8">
+        <div className="rounded-2xl bg-gradient-to-br from-[#13171f] via-[#0f131b] to-[#0c0e12] border border-[#2a3344] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-3 max-w-3xl">
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-blue-400 bg-blue-500/10 px-2.5 py-1 rounded border border-blue-500/20">
+              <span>MangaPulse Editorial &amp; Release Directory</span>
+            </div>
+            <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+              Human-Reviewed Manga Guides, Arc Roadmaps &amp; Legal Simulpub Schedules
+            </h1>
+            <p className="text-xs sm:text-sm text-[#94a1b5] leading-relaxed">
+              MangaPulse pairs verified publisher release calendars with original spoiler-free series reviews, anime-to-manga transition chapters, and complete arc maps across 490+ curated Japanese manga and Korean manhwa titles—with zero piracy or scanned page hosting.
+            </p>
+          </div>
+          <div className="flex flex-wrap lg:flex-col gap-2.5 shrink-0">
+            <Link
+              href="/guides"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-colors shadow-lg shadow-blue-500/20"
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>Browse {EDITORIAL_GUIDES.length} Editorial Guides</span>
+            </Link>
+            <Link
+              href="/trending"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1a1f2a] hover:bg-[#232a39] text-white font-semibold text-xs border border-[#2a3344] transition-colors"
+            >
+              <span>Explore Reviewed Directory</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Section 1: Active Imminent Chapter Countdowns */}
       {countdownManga.length > 0 && (
         <section id="countdowns" className="max-w-7xl mx-auto px-4 lg:px-8">
           <div className="flex items-center justify-between pb-3 mb-6 border-b border-[#1e2430]">
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-blue-400" />
-              <h1 className="text-base font-bold text-white uppercase tracking-wider text-xs">
+              <h2 className="text-base font-bold text-white uppercase tracking-wider text-xs">
                 Active Simulpub Chapter Countdowns
-              </h1>
+              </h2>
             </div>
             <span className="text-[11px] font-mono text-[#5e6b82]">
               Synced to Japanese Midnight JST Drop Times
