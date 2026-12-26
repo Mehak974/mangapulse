@@ -55,7 +55,9 @@ export default function PrivacyPolicyPage() {
           <li><strong className="text-white">AniList GraphQL API:</strong> Used to fetch public catalog metadata (titles, synopsis, genres). No user personal data is sent to AniList.</li>
           <li><strong className="text-white">Supabase:</strong> Provides encrypted database hosting and authentication services compliant with SOC 2 Type II standards.</li>
           <li><strong className="text-white">Ko-fi (Payment Processing):</strong> All donations and memberships are processed off-site by Ko-fi. MangaPulse never collects, sees, or stores your credit card or financial credentials. Only non-sensitive webhook confirmation metadata (such as supporter tier and payer email for badge matching) is received.</li>
-          <li><strong className="text-white">Outbound Links:</strong> Our directory links directly to official publishers (MANGA Plus by Shueisha, Viz Media, Kodansha). Once you click an outbound link, you are governed by the respective publisher's privacy policy.</li>
+          <li>
+            <strong className="text-white">Outbound &amp; Affiliate Links:</strong> Our directory links directly to official publishers (such as MANGA Plus by Shueisha, Viz Media, Kodansha, WEBTOON, and Tapas) and authorized booksellers. As an Amazon Associate, MangaPulse earns from qualifying purchases made through tagged Amazon links. Once you leave MangaPulse, you are governed by the respective destination&apos;s privacy policy.
+          </li>
         </ul>
 
         <h2 className="text-lg font-bold text-white">4. Cookies and Advertising Partners (Google AdSense Disclosures)</h2>
@@ -110,8 +112,8 @@ export default function PrivacyPolicyPage() {
         <h2 className="text-lg font-bold text-white">5. Your Data Rights (GDPR & CCPA)</h2>
         <p>
           You have the right to access, export, or permanently delete your account and all associated reading history at any time through your Profile Settings or by contacting us at{" "}
-          <a href="mailto:support@mangapulse.co" className="text-blue-400 hover:text-blue-300 underline">
-            support@mangapulse.co
+          <a href="mailto:contact@mangapulse.co" className="text-blue-400 hover:text-blue-300 underline">
+            contact@mangapulse.co
           </a>
           .
         </p>
@@ -122,7 +124,7 @@ export default function PrivacyPolicyPage() {
           <Link href="/contact" className="text-blue-400 hover:text-blue-300 underline">
             Contact & Support Page
           </Link>{" "}
-          or directly by emailing <strong className="text-white">support@mangapulse.co</strong> or <strong className="text-white">contact@mangapulse.co</strong>.
+          or directly by emailing <strong className="text-white">contact@mangapulse.co</strong>.
         </p>
       </section>
     </div>

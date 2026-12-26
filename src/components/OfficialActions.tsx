@@ -89,6 +89,12 @@ export default function OfficialActions({ links = [], mangaTitle }: OfficialActi
           );
         })}
       </div>
+
+      {links.some((link) => link.isAffiliate) && (
+        <p className="text-[11px] text-[#5e6b82] pt-2 border-t border-[#1e2430]">
+          Affiliate Disclosure: As an Amazon Associate, MangaPulse earns from qualifying purchases at no additional cost to you.
+        </p>
+      )}
     </div>
   );
 }

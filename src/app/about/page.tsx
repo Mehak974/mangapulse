@@ -177,7 +177,7 @@ export default function AboutPage() {
           Operator &amp; Publishing Entity
         </h3>
         <p className="text-xs leading-relaxed text-[#94a1b5]">
-          MangaPulse is an independent digital publication operated by <strong>MangaPulse Media</strong>. Our editorial team curates verified simulpub schedules, countdown clocks, and licensed publisher directories for Japanese Manga, South Korean Manhwa, and Chinese Manhua. For partnerships, press, or operational inquiries, contact our management team directly at{" "}
+          MangaPulse is an independent digital publication operated by <strong>MangaPulse Media</strong>. Our editorial team curates verified simulpub schedules, countdown clocks, and licensed publisher directories for Japanese Manga, South Korean Manhwa, and Chinese Manhua. As an Amazon Associate, MangaPulse earns from qualifying purchases through authorized book links. For partnerships, press, or operational inquiries, contact our management team directly at{" "}
           <a href="mailto:contact@mangapulse.co" className="text-blue-400 hover:text-blue-300 underline font-mono">
             contact@mangapulse.co
           </a>.

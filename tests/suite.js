@@ -183,9 +183,15 @@ const seoSrc = fs.readFileSync("src/lib/seo.ts", "utf8");
 assert.ok(!seoSrc.includes('`${SITE_URL}/browse`'), "BreadcrumbList must not point to noindexed /browse");
 assert.ok(seoSrc.includes("buildSeriesFaqItems"), "AEO buildSeriesFaqItems helper must exist");
 const schedSrc = fs.readFileSync("src/lib/mangaScheduleDb.ts", "utf8");
-for (const reqId of ["86123", "107098", "117460"]) {
+for (const reqId of ["86123", "107098", "117460", "97553"]) {
   assert.ok(schedSrc.includes(`id: ${reqId}`), `Verified schedule DB must contain AniList ID ${reqId}`);
 }
+assert.ok(schedSrc.includes("nextChapter: 1203"), "One Piece schedule must point to Ch. 1203");
+assert.ok(!schedSrc.includes('"Official Publisher"'), "Fallback must not emit placeholder 'Official Publisher'");
+const officialLinksSrc = fs.readFileSync("src/lib/officialLinks.ts", "utf8");
+assert.ok(officialLinksSrc.includes("isChinese"), "officialLinks must distinguish CN manhua from JP manga");
+const actionsSrc = fs.readFileSync("src/components/OfficialActions.tsx", "utf8");
+assert.ok(actionsSrc.includes("Amazon Associate"), "OfficialActions must include Amazon Associates disclosure");
 const guidesSrc = fs.readFileSync("src/data/guidesData.ts", "utf8");
 for (const m of guidesSrc.matchAll(/"slug": "([^"]+)",\r?\n\s+"title": "([^"]+)",\r?\n\s+"summary": "([^"]+)"/g)) {
   assert.ok(m[2].length <= 55, `Guide ${m[1]} title exceeds 55 chars (${m[2].length})`);

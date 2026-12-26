@@ -34,9 +34,9 @@ const WEEKLY_SCHEDULE = [
     magazine: "Weekly Shonen Jump (Shueisha)",
     platform: "MANGA Plus / Viz Media",
     titles: [
-      { name: "One Piece", ch: "1200", slug: "one-piece-30013" },
-      { name: "Kagurabachi", ch: "141", slug: "kagurabachi-169355" },
-      { name: "Akane-banashi", ch: "232", slug: "akane-banashi-144866" },
+      { name: "One Piece", ch: "1202", slug: "one-piece-30013" },
+      { name: "Kagurabachi", ch: "143", slug: "kagurabachi-169355" },
+      { name: "Akane-banashi", ch: "235", slug: "akane-banashi-144866" },
       { name: "Spy x Family", ch: "144", slug: "spy-x-family-108556" },
     ],
   },
@@ -90,12 +90,12 @@ const WEEKLY_SCHEDULE = [
 const ALL_TIME_TOP = [
   { rank: 1, title: "Berserk", score: 9.4, author: "Kentarou Miura", year: 1989, ch: 376, slug: "berserk-30002" },
   { rank: 2, title: "JoJo's Bizarre Adventure: Steel Ball Run", score: 9.3, author: "Hirohiko Araki", year: 2004, ch: 95, slug: "steel-ball-run-31706" },
-  { rank: 3, title: "One Piece", score: 9.2, author: "Eiichiro Oda", year: 1997, ch: 1200, slug: "one-piece-30013" },
+  { rank: 3, title: "One Piece", score: 9.2, author: "Eiichiro Oda", year: 1997, ch: 1202, slug: "one-piece-30013" },
   { rank: 4, title: "Vagabond", score: 9.2, author: "Takehiko Inoue", year: 1998, ch: 327, slug: "vagabond-30656" },
   { rank: 5, title: "Monster", score: 9.1, author: "Naoki Urasawa", year: 1994, ch: 162, slug: "monster-30001" },
   { rank: 6, title: "Vinland Saga", score: 9.0, author: "Makoto Yukimura", year: 2005, ch: 215, slug: "vinland-saga-30642" },
   { rank: 7, title: "Fullmetal Alchemist", score: 9.0, author: "Hiromu Arakawa", year: 2001, ch: 116, slug: "fullmetal-alchemist-30025" },
-  { rank: 8, title: "Grand Blue Dreaming", score: 8.9, author: "Kenji Inoue", year: 2014, ch: 112, slug: "grand-blue-87395" },
+  { rank: 8, title: "Grand Blue Dreaming", score: 8.9, author: "Kenji Inoue", year: 2014, ch: 112, slug: "grand-blue-dreaming-87395" },
   { rank: 9, title: "20th Century Boys", score: 8.9, author: "Naoki Urasawa", year: 1999, ch: 249, slug: "20th-century-boys-30003" },
   { rank: 10, title: "Kingdom", score: 8.9, author: "Yasuhisa Hara", year: 2006, ch: 895, slug: "kingdom-46765" },
 ];
@@ -168,8 +168,8 @@ export default async function HomePage() {
     EDITORIAL_GUIDES[0];
 
   const secondaryGuides: GuideArticle[] = [
-    "jump-festa-2027-schedule-stream-times",
     "winter-2027-anime-release-dates-read-manga",
+    "official-manga-simulpub-guide-2026",
     "crunchyroll-manga-december-2026-expansion-print-releases",
   ]
     .map((slug) => EDITORIAL_GUIDES.find((g) => g.slug === slug))

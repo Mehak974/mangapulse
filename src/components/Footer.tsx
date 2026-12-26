@@ -131,7 +131,7 @@ export default function Footer() {
 
       <div className="max-w-7xl mx-auto pt-8 mt-8 border-t border-[#1e2430] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#94a3b8]">
         <div>© {new Date().getFullYear()} MangaPulse. All trademarks and copyrighted titles belong to their respective publishers.</div>
-        <div className="font-mono">Independent community directory for manga readers.</div>
+        <div className="font-mono text-right">As an Amazon Associate, MangaPulse earns from qualifying purchases.</div>
       </div>
     </footer>
   );

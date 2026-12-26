@@ -517,17 +517,28 @@ export default function MangaDetailTabs({
           {/* Cadence & Simulpub Policies breakdown (Dynamic per publisher/country) */}
           {(() => {
             const isKorean = manga.countryOfOrigin === "KR";
+            const isChinese = manga.countryOfOrigin === "CN";
+            const legalAccess = editorial.highlights.find((h) => h.label === "Legal Access")?.value || "";
             const isShueisha =
-              (manga.officialLinks || []).some(
+              !isKorean &&
+              !isChinese &&
+              ((manga.officialLinks || []).some(
                 (l) => l.name.toLowerCase().includes("manga plus") || l.name.toLowerCase().includes("shueisha")
               ) ||
-              (editorial.highlights.find((h) => h.label === "Legal Access")?.value || "").includes("MANGA Plus");
+                legalAccess.includes("MANGA Plus"));
+            const isKodansha =
+              !isKorean &&
+              !isChinese &&
+              ((manga.officialLinks || []).some((l) => l.name.toLowerCase().includes("kodansha")) ||
+                legalAccess.toLowerCase().includes("kodansha"));
 
             return (
               <div className="surface-card rounded-xl p-5 border border-[#2a3344] space-y-3">
                 <h3 className="font-bold text-white text-sm">
                   {isKorean
                     ? "Official Webtoon Digital Release & Cadence"
+                    : isChinese
+                    ? "Official Manhua Digital Release & Retailers"
                     : isShueisha
                     ? "Official Shueisha Simulpub & Cadence"
                     : "Official Publishing & Release Cadence"}
@@ -535,11 +546,13 @@ export default function MangaDetailTabs({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div className="p-3 bg-[#0c0e12] border border-[#1e2430] rounded-lg">
                     <div className="font-bold text-white mb-0.5">
-                      {isKorean ? "Digital Episode Drop Timing" : "Simultaneous Release Time"}
+                      {isKorean || isChinese ? "Digital Episode Drop Timing" : "Simultaneous Release Time"}
                     </div>
                     <div className="text-[#94a1b5]">
                       {isKorean
                         ? "New episodes are published digitally in accordance with South Korean studio schedules (e.g., Naver Webtoon / KakaoPage) with simultaneous or fast-track authorized English releases."
+                        : isChinese
+                        ? "Chapters originate on licensed Chinese digital comic portals and release internationally via official English platforms like Webnovel and Tapas."
                         : isShueisha
                         ? "Chapters are translated and released simultaneously worldwide with the Japanese magazine drop at 00:00 JST / 15:00 UTC."
                         : "Official digital chapters and tankōbon volumes are released in coordination with Japanese serializations via licensed publishing storefronts."}
@@ -547,14 +560,18 @@ export default function MangaDetailTabs({
                   </div>
                   <div className="p-3 bg-[#0c0e12] border border-[#1e2430] rounded-lg">
                     <div className="font-bold text-white mb-0.5">
-                      {isKorean ? "Where to Read Legally" : "Where to Read & Purchase"}
+                      {isKorean || isChinese ? "Where to Read Legally" : "Where to Read & Purchase"}
                     </div>
                     <div className="text-[#94a1b5]">
                       {isKorean
                         ? "Official English digital releases are licensed on authorized platforms including LINE Webtoon, Tapas, and Tappytoon. Authorized mobile apps often support daily free reading passes."
+                        : isChinese
+                        ? "Authorized English manhua releases are hosted on digital portals such as Webnovel and Tapas alongside collected editions on Amazon Kindle."
                         : isShueisha
-                        ? "MANGA Plus by Shueisha and Viz Media provide the 3 latest chapters 100% free with no subscription required on both web and mobile."
-                        : "Available through authorized publisher portals including Kodansha K Manga, BookWalker, and digital volume storefronts like Amazon Kindle."}
+                        ? "MANGA Plus by Shueisha and Viz Media provide the latest chapters legally on web and mobile."
+                        : isKodansha
+                        ? "Available through authorized Kodansha portals including K Manga, BookWalker, and digital volume storefronts like Amazon Kindle."
+                        : "Available through authorized licensed publishers and digital volume storefronts such as Amazon Kindle."}
                     </div>
                   </div>
                 </div>

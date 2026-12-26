@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Metadata } from "next";
 import { fetchMangaDetails, getFallbackMangaList } from "@/lib/anilist";
 import { isMangaDelisted } from "@/lib/mangaOverrides";
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     });
   }
 
-  const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters);
+  const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters, manga.slug);
   const matchingGuide = getGuideForManga(manga.slug, manga.id) || getGuideForManga(slug);
   const curated = findCuratedSeries(manga.slug, manga.id);
   const isFinished = verified.isVerifiedInDb ? verified.isFinished : manga.status === "FINISHED";
@@ -93,8 +93,11 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
 
   if (!manga) notFound();
   if (await isMangaDelisted(manga.slug) || await isMangaDelisted(manga.displayTitle)) notFound();
+  if (manga.slug && slug.toLowerCase() !== manga.slug.toLowerCase()) {
+    permanentRedirect(`/release-date/${manga.slug}`);
+  }
 
-  const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters);
+  const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters, manga.slug);
   const matchingGuide = getGuideForManga(manga.slug, manga.id) || getGuideForManga(slug);
   const curated = findCuratedSeries(manga.slug, manga.id);
   const isFinished = verified.isVerifiedInDb ? verified.isFinished : manga.status === "FINISHED";
@@ -226,11 +229,15 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-amber-400" />
             <h2 className="font-bold text-xs uppercase tracking-wider text-white">
-              Verified Release Snapshot & Quick Answer
+              {isFinished
+                ? "Completed Serialization Summary"
+                : isHiatus
+                ? "Serialization Status Snapshot"
+                : "Release Snapshot & Quick Answer"}
             </h2>
           </div>
           <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
-            AEO Verified
+            {verified.isVerifiedInDb ? "Schedule Summary" : "Estimated Cadence"}
           </span>
         </div>
 
@@ -276,6 +283,7 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
           chapterNumber={typeof chapterNum === "number" ? chapterNum : undefined}
           cadenceLabel={verified.cadenceText}
           sourcePublisher={verified.publisher}
+          isVerified={verified.isVerifiedInDb}
         />
       )}
 

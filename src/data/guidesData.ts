@@ -54,12 +54,12 @@ export interface GuideArticle {
 export const EDITORIAL_GUIDES: GuideArticle[] = [
   {
     "slug": "jump-festa-2027-schedule-stream-times",
-    "title": "Jump Festa 2027 Schedule, Stream Times & Lineup",
-    "summary": "Jump Festa 2027 runs Dec 19–20 at Makuhari Messe. Super Stage schedule for US, UK & India, how to watch free on YouTube, and key announcements.",
+    "title": "Jump Festa 2027 Recap: Stage Lineup & Trailers",
+    "summary": "Jump Festa 2027 ran Dec 19–20 at Makuhari Messe. Full Super Stage schedule archive, Jump Channel replays, and how to catch up on featured Jump series.",
     "category": "Industry Guide",
     "author": "Admin",
     "publishedAt": "December 7, 2026",
-    "lastVerified": "December 7, 2026",
+    "lastVerified": "December 26, 2026",
     "readTime": "9 min read",
     "coverImage": "/images/guides/jump-festa-2027-hero.png",
     "tags": [
@@ -102,10 +102,10 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     },
     "sections": [
       {
-        "heading": "Quick Answer: Jump Festa 2027 Dates, Stream & Key Panels",
+        "heading": "Quick Answer: Jump Festa 2027 Event Recap & Panels",
         "body": [
-          "Jump Festa 2027 is Shueisha's annual celebration of its Shonen Jump franchises, and it is where new anime seasons, movie dates and manga news usually get announced. This year it runs **December 19–20, 2026**, and anyone can watch the main stages online for free.",
-          "This guide has the full stage schedule converted to your time zone, how to watch, and what announcements to expect."
+          "Jump Festa 2027—Shueisha's 28th annual Shonen Jump fan showcase—took place **December 19–20, 2026** at Makuhari Messe in Chiba, Japan, streaming the main stages free via Jump Channel on YouTube.",
+          "Below is the full stage archive, where to watch official trailers and replays, and chapter catch-up guides for every headlining series."
         ],
         "table": {
           "headers": [

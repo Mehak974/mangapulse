@@ -16,6 +16,7 @@ export interface VerifiedSchedule {
   dropHourUTC: number; // usually 15:00 UTC (00:00 JST next day)
   monthlyDay?: number; // e.g. 20 for Boruto, 25 for Apothecary Diaries
   publisher: string;
+  nextReleaseDate?: string;
   isFinished?: boolean;
   isHiatus?: boolean;
   totalChapters?: number;
@@ -99,12 +100,13 @@ export const VERIFIED_SCHEDULES: VerifiedSchedule[] = [
   {
     id: 30013,
     titleMatch: ["one piece"],
-    latestChapter: 1200,
-    nextChapter: 1201,
+    latestChapter: 1202,
+    nextChapter: 1203,
     cadence: "weekly",
     magazine: "Weekly Shonen Jump",
     dropDayOfWeek: 0, // Sunday
     dropHourUTC: 15,
+    nextReleaseDate: "2027-01-03T15:00:00Z", // WSJ Issue #5-6 after year-end break
     publisher: "MANGA Plus by Shueisha & Viz Media",
   },
   {
@@ -123,12 +125,13 @@ export const VERIFIED_SCHEDULES: VerifiedSchedule[] = [
   {
     id: 169355,
     titleMatch: ["kagurabachi"],
-    latestChapter: 141,
-    nextChapter: 142,
+    latestChapter: 143,
+    nextChapter: 144,
     cadence: "weekly",
     magazine: "Weekly Shonen Jump",
     dropDayOfWeek: 0,
     dropHourUTC: 15,
+    nextReleaseDate: "2027-01-03T15:00:00Z",
     publisher: "MANGA Plus by Shueisha & Viz Media",
   },
   {
@@ -147,12 +150,13 @@ export const VERIFIED_SCHEDULES: VerifiedSchedule[] = [
   {
     id: 144866,
     titleMatch: ["akane-banashi", "akane banashi"],
-    latestChapter: 232,
-    nextChapter: 233,
+    latestChapter: 235,
+    nextChapter: 236,
     cadence: "weekly",
     magazine: "Weekly Shonen Jump",
     dropDayOfWeek: 0,
     dropHourUTC: 15,
+    nextReleaseDate: "2027-01-03T15:00:00Z",
     publisher: "MANGA Plus by Shueisha & Viz Media",
   },
   {
@@ -1232,6 +1236,20 @@ export const VERIFIED_SCHEDULES: VerifiedSchedule[] = [
     dropHourUTC: 15,
     publisher: "Ablaze Publishing",
   },
+  {
+    id: 97553,
+    slugMatch: ["three-days-of-happiness", "three-days-of-happiness-97553"],
+    titleMatch: ["three days of happiness", "i sold my life for ten thousand yen per year"],
+    latestChapter: 18,
+    nextChapter: 18,
+    totalChapters: 18,
+    isFinished: true,
+    cadence: "finished",
+    magazine: "Shonen Jump+",
+    dropDayOfWeek: 0,
+    dropHourUTC: 15,
+    publisher: "Shonen Jump+ / Yen Press (Novel)",
+  },
 ];
 
 /**
@@ -1314,7 +1332,22 @@ export function getScheduledDropsForDate(date: Date = new Date()): ScheduledDrop
     }
 
     let isDroppingToday = false;
-    if (item.cadence === "monthly" && item.monthlyDay) {
+    if (item.nextReleaseDate) {
+      const overrideDate = new Date(item.nextReleaseDate);
+      if (!Number.isNaN(overrideDate.getTime()) && overrideDate.getTime() > date.getTime()) {
+        isDroppingToday =
+          overrideDate.getUTCFullYear() === date.getUTCFullYear() &&
+          overrideDate.getUTCMonth() === date.getUTCMonth() &&
+          overrideDate.getUTCDate() === currentUTCDate;
+      } else if (item.cadence === "monthly" && item.monthlyDay) {
+        isDroppingToday = item.monthlyDay === currentUTCDate;
+      } else if (item.cadence === "weekly") {
+        isDroppingToday = item.dropDayOfWeek === currentUTCDay;
+      } else if (item.cadence === "biweekly" && item.dropDayOfWeek === currentUTCDay) {
+        const weeksElapsed = Math.floor(Math.max(0, date.getTime() - referenceEpoch) / (7 * 24 * 60 * 60 * 1000));
+        isDroppingToday = weeksElapsed % 2 === 0;
+      }
+    } else if (item.cadence === "monthly" && item.monthlyDay) {
       if (item.monthlyDay === currentUTCDate) {
         isDroppingToday = true;
       }
@@ -1366,7 +1399,8 @@ export function getVerifiedSchedule(
   id?: number | null,
   title?: string | null,
   mediaStatus?: string | null,
-  totalChapters?: number | null
+  totalChapters?: number | null,
+  slug?: string | null
 ): {
   isFinished: boolean;
   isHiatus: boolean;
@@ -1385,11 +1419,9 @@ export function getVerifiedSchedule(
   // 1. Direct ID match
   let found = cleanId > 0 ? VERIFIED_SCHEDULES.find((s) => s.id === cleanId) : undefined;
 
-  // 2. Title matching
+  // 2. Title or slug matching
   if (!found) {
-    found = VERIFIED_SCHEDULES.find((s) =>
-      s.titleMatch?.some((t) => titleLower.includes(t))
-    );
+    found = getVerifiedScheduleItem(null, title, slug) ?? undefined;
   }
 
   // If found in verified DB
@@ -1433,7 +1465,10 @@ export function getVerifiedSchedule(
 
     const { latestChapter, nextChapter } = calculateProgressedChapters(found, now);
 
-    if (found.cadence === "monthly" && found.monthlyDay) {
+    const overrideMs = found.nextReleaseDate ? Date.parse(found.nextReleaseDate) : NaN;
+    if (!Number.isNaN(overrideMs) && overrideMs > now.getTime()) {
+      targetDate = new Date(overrideMs);
+    } else if (found.cadence === "monthly" && found.monthlyDay) {
       // Monthly drop (e.g. 20th of the month)
       const currentUTCDate = now.getUTCDate();
       if (currentUTCDate < found.monthlyDay || (currentUTCDate === found.monthlyDay && currentUTCHour < found.dropHourUTC)) {
@@ -1501,7 +1536,7 @@ export function getVerifiedSchedule(
       targetTimestamp: null,
       magazine: "Official Serialization",
       cadenceText: "Completed Series",
-      publisher: "Official Publisher",
+      publisher: "Authorized Digital & Print Retailers",
     };
   }
 

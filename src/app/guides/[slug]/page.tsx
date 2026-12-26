@@ -165,7 +165,8 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
     })),
   } : null;
 
-  const eventSchema = guide.event ? {
+  const isUpcomingEvent = Boolean(guide.event && Date.parse(guide.event.endDate) > Date.now());
+  const eventSchema = guide.event && isUpcomingEvent ? {
     "@context": "https://schema.org",
     "@type": "Event",
     "name": guide.event.name,

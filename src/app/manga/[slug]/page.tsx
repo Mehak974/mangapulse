@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Metadata } from "next";
 import { fetchMangaDetails } from "@/lib/anilist";
 import { isMangaDelisted } from "@/lib/mangaOverrides";
@@ -80,7 +80,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const approvedDescription = await getApprovedDescriptionOverride(manga.slug);
   const isIndexableSeries = Boolean(curated || approvedDescription);
 
-  const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters);
+  const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters, manga.slug);
   const isFinished = verified.isVerifiedInDb ? verified.isFinished : manga.status === "FINISHED";
   const nextChapter = verified.nextChapter || manga.nextAiringChapter?.episodeOrChapter;
   const total = (verified.isVerifiedInDb && (verified.totalChapters || verified.latestChapter)) ? (verified.totalChapters || verified.latestChapter) : manga.chapters;
@@ -126,6 +126,9 @@ export default async function MangaDetailPage({ params }: PageProps) {
 
   if (!manga) notFound();
   if (await isMangaDelisted(manga.slug) || await isMangaDelisted(manga.displayTitle)) notFound();
+  if (manga.slug && slug.toLowerCase() !== manga.slug.toLowerCase()) {
+    permanentRedirect(`/manga/${manga.slug}`);
+  }
 
   // Auto-index canonical manga path to IndexNow & Sitemap
   recordVisitedPage(`/manga/${manga.slug}`, { title: manga.displayTitle });
@@ -149,7 +152,7 @@ export default async function MangaDetailPage({ params }: PageProps) {
     description: approvedDescription || curated?.premise || null,
   };
 
-  const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters);
+  const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters, manga.slug);
   const effectiveChapters =
     verified.isVerifiedInDb && (verified.totalChapters || verified.latestChapter)
       ? verified.totalChapters || verified.latestChapter

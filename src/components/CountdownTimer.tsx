@@ -9,6 +9,7 @@ interface CountdownProps {
   compact?: boolean;
   cadenceLabel?: string;
   sourcePublisher?: string;
+  isVerified?: boolean;
 }
 
 function getCountdownState(targetTimestamp: number) {
@@ -32,7 +33,8 @@ export default function CountdownTimer({
   chapterNumber,
   compact = false,
   cadenceLabel = "Weekly Simulpub",
-  sourcePublisher = "Official Publisher",
+  sourcePublisher = "Authorized Publisher",
+  isVerified = false,
 }: CountdownProps) {
   const [timeLeft, setTimeLeft] = useState(() => getCountdownState(targetTimestamp));
 
@@ -108,7 +110,7 @@ export default function CountdownTimer({
 
         <div className="flex items-center gap-1.5 text-[11px] font-mono text-emerald-400">
           <ShieldCheck className="w-3.5 h-3.5" />
-          <span>Verified Publisher Schedule</span>
+          <span>{isVerified ? "Verified Publisher Schedule" : "Estimated Release Cadence"}</span>
         </div>
       </div>
 

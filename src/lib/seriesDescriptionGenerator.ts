@@ -44,10 +44,11 @@ export function generateEditorialSeriesDescription(
 ): GeneratedSeriesEditorial {
   const title = manga.displayTitle || manga.title?.english || manga.title?.romaji || "This series";
   const isKorean = manga.countryOfOrigin === "KR";
-  const originText = isKorean ? "Korean Webtoon / Manhwa" : "Japanese Manga";
+  const isChinese = manga.countryOfOrigin === "CN";
+  const originText = isKorean ? "Korean Webtoon / Manhwa" : isChinese ? "Chinese Manhua" : "Japanese Manga";
   const genres = manga.genres && manga.genres.length > 0 ? manga.genres : ["Action", "Drama"];
   const genreList = genres.slice(0, 3).join(", ");
-  const verified = getVerifiedSchedule(manga.id, title, manga.status, manga.chapters);
+  const verified = getVerifiedSchedule(manga.id, title, manga.status, manga.chapters, manga.slug);
   const totalChapters =
     verified.isVerifiedInDb && (verified.totalChapters || verified.latestChapter)
       ? verified.totalChapters || verified.latestChapter
@@ -71,7 +72,7 @@ export function generateEditorialSeriesDescription(
     { label: "Reader Rating", value: score ? `${score} / 5.0` : "Community Rated" },
     {
       label: "Legal Access",
-      value: verified.publisher || (isKorean ? "LINE Webtoon / Tapas / Retailers" : "MANGA Plus / Viz / Kodansha"),
+      value: verified.publisher || (isKorean ? "LINE Webtoon / Tapas / Retailers" : isChinese ? "Webnovel / Tapas / Retailers" : "Authorized Publisher Retailers"),
     },
   ];
 
