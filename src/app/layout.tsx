@@ -22,9 +22,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   ...buildMetadata({
-    title: "MangaPulse — Manga Release Schedule, Chapter Countdown & Official Directory",
+    title: "MangaPulse — Manga Release Schedules, Reviews & Reading Guides",
     description:
-      "Real-time countdown timers for upcoming chapters of One Piece, Chainsaw Man, Solo Leveling, and Jujutsu Kaisen. Official Where to Read directory with personal reading library tracking and custom collections.",
+      "Live manga & manhwa chapter countdowns, human-written series reviews, arc roadmaps, and legal simulpub schedules across MANGA Plus, Viz, and WEBTOON.",
     path: "/",
   }),
   manifest: "/manifest.json",

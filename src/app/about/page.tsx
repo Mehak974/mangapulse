@@ -15,9 +15,9 @@ import {
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "About Us — Manga Release Tracker & Official Reading Directory",
+  title: "About MangaPulse — Editorial Team & Standards",
   description:
-    "Learn about MangaPulse's mission: providing real-time worldwide simulpub countdowns, official publisher directories, and personal library tracking with zero piracy or image hosting.",
+    "Learn how MangaPulse verifies official worldwide simulpub calendars, writes spoiler-free manga reviews, and links strictly to legal publishers.",
   path: "/about",
 });
 

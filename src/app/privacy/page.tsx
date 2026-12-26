@@ -5,7 +5,8 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Privacy Policy",
-  description: "MangaPulse Privacy Policy and data protection standards.",
+  description:
+    "MangaPulse Privacy Policy covering account security, local library tracker storage, third-party APIs, and Google AdSense cookie opt-out disclosures.",
   path: "/privacy",
 });
 

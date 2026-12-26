@@ -8,9 +8,9 @@ import GuidesExplorer from "@/components/GuidesExplorer";
 export const revalidate = 3600;
 
 export const metadata = buildMetadata({
-  title: "Manga & Manhwa Editorial Guides, Reading Orders & Publisher Breakdown",
+  title: "Manga & Manhwa Reading Guides & Arc Maps",
   description:
-    "Comprehensive, human-written editorial guides for manga and manhwa readers: simulpub schedules, legal platform comparisons, reading orders, and industry analysis.",
+    "Original human-written manga and manhwa guides: official simulpub schedules, legal app comparisons, arc reading orders, and anime transition cutoffs.",
   path: "/guides",
 });
 

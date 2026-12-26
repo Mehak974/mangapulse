@@ -191,6 +191,14 @@ for (const m of guidesSrc.matchAll(/"slug": "([^"]+)",\r?\n\s+"title": "([^"]+)"
   assert.ok(m[2].length <= 55, `Guide ${m[1]} title exceeds 55 chars (${m[2].length})`);
   assert.ok(m[3].length <= 155, `Guide ${m[1]} summary exceeds 155 chars (${m[3].length})`);
 }
+const layoutSrc = fs.readFileSync("src/app/layout.tsx", "utf8");
+const homeTitleMatch = layoutSrc.match(/title:\s*"([^"]+)"/);
+const homeDescMatch = layoutSrc.match(/description:\s*\r?\n\s*"([^"]+)"/);
+assert.ok(homeTitleMatch && homeTitleMatch[1].length <= 65, "Homepage title must stay <= 65 chars for Bing/Google SERPs");
+assert.ok(
+  homeDescMatch && homeDescMatch[1].length >= 80 && homeDescMatch[1].length <= 158,
+  "Homepage meta description must stay within 80-158 chars"
+);
 console.log("✔ SEO/AEO/GEO structural invariants passed.");
 
 console.log("\n All 9 test invariant suites passed successfully (0 errors).");

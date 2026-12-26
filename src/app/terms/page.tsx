@@ -5,7 +5,8 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Terms of Service",
-  description: "MangaPulse Terms of Service, Acceptable Use, and Directory Standards.",
+  description:
+    "MangaPulse Terms of Service covering acceptable use, zero-piracy official directory standards, user accounts, and intellectual property guidelines.",
   path: "/terms",
 });
 
