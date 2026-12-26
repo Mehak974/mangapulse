@@ -5,7 +5,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "that-time-i-got-reincarnated-as-a-slime",
     displayTitle: "That Time I Got Reincarnated as a Slime",
     anilistIds: [86399],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Taiki Kawakami (Story & Art), Fuse (Original Story), Mitz Vah (Character Design)",
     publication: "Monthly Shonen Sirius / Kodansha USA · Ongoing (2015–Present)",
     headline:
@@ -64,7 +64,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "girlfriend-girlfriend",
     displayTitle: "Girlfriend, Girlfriend",
     anilistIds: [116266],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Hiroyuki (Story & Art)",
     publication: "Weekly Shonen Magazine / Kodansha USA · Concluded (144 Chapters, 16 Volumes, 2020–2023)",
     headline:
@@ -122,7 +122,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "golden-kamuy",
     displayTitle: "Golden Kamuy",
     anilistIds: [86559],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Satoru Noda (Story & Art)",
     publication: "Weekly Young Jump / Viz Media · Concluded (314 Chapters, 31 Volumes, 2014–2022)",
     headline:
@@ -181,7 +181,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "saiki-kusuo-no-nan",
     displayTitle: "Saiki Kusuo no Ψ-nan",
     anilistIds: [67755],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Shuuichi Asou (Story & Art)",
     publication: "Weekly Shonen Jump · Concluded (290 Chapters, 26 Volumes, 2012–2018)",
     headline:
@@ -240,7 +240,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "kongou-banchou",
     displayTitle: "Kongou Banchou",
     anilistIds: [41336],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Nakaba Suzuki (Story & Art)",
     publication: "Weekly Shonen Sunday · Concluded (114 Chapters, 12 Volumes, 2007–2010)",
     headline:
@@ -298,7 +298,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "drifters",
     displayTitle: "Drifters",
     anilistIds: [43801],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Kouta Hirano (Story & Art)",
     publication: "Young King OURs / Dark Horse Manga · Ongoing (Slow Serialization, 2009–Present)",
     headline:
@@ -356,7 +356,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "knights-of-sidonia",
     displayTitle: "Knights of Sidonia",
     anilistIds: [43723],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Tsutomu Nihei (Story & Art)",
     publication: "Monthly Afternoon / Kodansha USA · Concluded (78 Chapters, 15 Volumes, 2009–2015)",
     headline:
@@ -414,7 +414,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "distant-sky",
     displayTitle: "Distant Sky",
     anilistIds: [85879],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "In-Wan Yun (Story), Seon-Hui Kim (Art)",
     publication: "WEBTOON · Concluded (117 Chapters, 10 Volumes, 2014–2018)",
     headline:
@@ -472,7 +472,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "parasyte",
     displayTitle: "Parasyte",
     anilistIds: [30401],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Hitoshi Iwaaki (Story & Art)",
     publication: "Monthly Afternoon / Kodansha USA · Concluded (64 Chapters, 10 Volumes, 1989–1995)",
     headline:
@@ -530,7 +530,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "astra-lost-in-space",
     displayTitle: "Astra Lost in Space",
     anilistIds: [87442],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Kenta Shinohara (Story & Art)",
     publication: "Shonen Jump+ / Viz Media · Concluded (53 Chapters, 5 Volumes, 2016–2017)",
     headline:
@@ -588,7 +588,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "the-return-of-the-8th-class-mage",
     displayTitle: "The Return of the 8th Class Mage",
     anilistIds: [136331],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Tess (Story & Art), Ryu-Song (Original Story)",
     publication: "Tapas / KakaoPage · Concluded (81 Chapters, 5 Volumes, 2021–2022)",
     headline:
@@ -646,7 +646,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "save-me",
     displayTitle: "Save Me",
     anilistIds: [99218],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "1230 (Story & Art)",
     publication: "Daum Webtoon · Concluded (63 Chapters, 2016–2017)",
     headline:
@@ -704,7 +704,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "the-slumbering-ranker",
     displayTitle: "The Slumbering Ranker",
     anilistIds: [146715],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Jin-Hui Cheon (Story & Art), Warlock (Original Story)",
     publication: "Tapas / KakaoPage · Concluded (154 Chapters, 2022–2025)",
     headline:
@@ -762,7 +762,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "whisper-me-a-love-song",
     displayTitle: "Whisper Me a Love Song",
     anilistIds: [107987],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Eku Takeshima (Story & Art)",
     publication: "Comic Yuri Hime / Kodansha USA · Ongoing (2019–Present)",
     headline:
@@ -820,7 +820,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "chronicles-of-the-demon-faction",
     displayTitle: "Chronicles of the Demon Faction",
     anilistIds: [164222],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "FORCE STUDIO (Story), codezero (Original Story)",
     publication: "WEBTOON / Naver Webtoon · Ongoing (2023–Present)",
     headline:
@@ -878,7 +878,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "jojos-bizarre-adventure-part-8jojolion",
     displayTitle: "JoJo’s Bizarre Adventure: Part 8—JoJolion",
     anilistIds: [55515],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Hirohiko Araki (Story & Art)",
     publication: "Ultra Jump / Shueisha · Concluded (110 Chapters, 27 Volumes, 2011–2021)",
     headline:
@@ -937,7 +937,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "bleach-short-story-edition",
     displayTitle: "Bleach Short Story Edition",
     anilistIds: [41330],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Tite Kubo (Story & Art)",
     publication: "Weekly Shonen Jump Special · Standalone One-Shot (1 Chapter, 2006)",
     headline:
@@ -985,7 +985,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "desert-eagle",
     displayTitle: "Desert Eagle",
     anilistIds: [123228],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Ken Wakui (Story & Art)",
     publication: "Weekly Shonen Magazine · Concluded (41 Chapters, 5 Volumes, 2015–2016)",
     headline:
@@ -1038,7 +1038,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "tsubasa-reservoir-chronicle",
     displayTitle: "Tsubasa RESERVoir CHRoNiCLE",
     anilistIds: [30009],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "CLAMP (Story & Art)",
     publication: "Weekly Shonen Magazine / Kodansha USA · Concluded (233 Chapters, 28 Volumes, 2003–2009)",
     headline:
@@ -1096,7 +1096,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "nichijou",
     displayTitle: "Nichijou",
     anilistIds: [33082],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Keiichi Arawi (Story & Art)",
     publication: "Monthly Shonen Ace / Vertical (Kodansha USA) · Ongoing (2006–Present)",
     headline:
@@ -1154,7 +1154,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "the-novels-extra",
     displayTitle: "The Novel's Extra",
     anilistIds: [152128],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Seul-Gi Park (Story), Ju-Hui O (Art), Gap-Song Ji (Original Story)",
     publication: "KakaoPage / Tapas · Ongoing (2022–Present)",
     headline:
@@ -1212,7 +1212,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "flawed-almighty",
     displayTitle: "Flawed Almighty",
     anilistIds: [141778],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Carnby Kim (Story), Rae-Hyeon Song (Art)",
     publication: "WEBTOON · Concluded (121 Chapters, 2021–2024)",
     headline:
@@ -1270,7 +1270,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "the-climber",
     displayTitle: "The Climber",
     anilistIds: [37375],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Shinichi Sakamoto (Story & Art), Jirou Nitta (Original Story)",
     publication: "Weekly Young Jump / Viz Media · Concluded (170 Chapters, 17 Volumes, 2007–2011)",
     headline:
@@ -1329,7 +1329,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "smoking-behind-the-supermarket-with-you",
     displayTitle: "Smoking Behind the Supermarket with You",
     anilistIds: [147149],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Jinushi (Story & Art)",
     publication: "Monthly Big Gangan / Square Enix · Ongoing (2022–Present)",
     headline:
@@ -1387,7 +1387,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "absolute-regression",
     displayTitle: "Absolute Regression",
     anilistIds: [180891],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "JP (Story), Jin-Hwan Park (Art), Yeong-Hun Jang (Original Story)",
     publication: "Naver Webtoon / WEBTOON · Ongoing (2024–Present)",
     headline:
@@ -1445,7 +1445,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "ao-haru-ride",
     displayTitle: "Ao Haru Ride",
     anilistIds: [54294],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Io Sakisaka (Story & Art)",
     publication: "Bessatsu Margaret / Viz Media · Concluded (53 Chapters, 13 Volumes, 2011–2015)",
     headline:
@@ -1503,7 +1503,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "grand-blue-dreaming",
     displayTitle: "Grand Blue Dreaming",
     anilistIds: [87395],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Kenji Inoue (Story), Kimitake Yoshioka (Art)",
     publication: "good! Afternoon / Kodansha USA · Ongoing (2014–Present)",
     headline:
@@ -1561,7 +1561,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "kaguya-sama-love-is-war",
     displayTitle: "Kaguya-sama: Love is War",
     anilistIds: [86635],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Aka Akasaka (Story & Art)",
     publication: "Weekly Young Jump / Viz Media · Concluded (281 Chapters, 28 Volumes, 2015–2022)",
     headline:
@@ -1619,7 +1619,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "three-days-of-happiness",
     displayTitle: "Three Days of Happiness",
     anilistIds: [97553],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Shouichi Taguchi (Story & Art), Sugaru Miaki (Original Story), E9L (Character Design)",
     publication: "Shonen Jump+ · Concluded (18 Chapters, 3 Volumes, 2016–2017)",
     headline:
@@ -1677,7 +1677,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "soul-eater",
     displayTitle: "Soul Eater",
     anilistIds: [30908],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Atsushi Ookubo (Story & Art)",
     publication: "Monthly Shonen Gangan / Yen Press · Concluded (117 Chapters, 25 Volumes, 2003–2013)",
     headline:
@@ -1735,7 +1735,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "cheolhyeol-ui-cheolgyeom-sanyanggae",
     displayTitle: "Revenge of the Baskerville Bloodhound",
     anilistIds: [163824],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "San-Chaek Lee (Story), Seol Arang (Art), Lego Balbasseo (Original Story)",
     publication: "KakaoPage / Tapas · Ongoing (2023–Present)",
     headline:
@@ -1793,7 +1793,7 @@ export const CRAWLED_EDITORIAL_PART_12: CuratedSeriesEntry[] = [
     slug: "rent-a-girlfriend",
     displayTitle: "Rent-A-Girlfriend",
     anilistIds: [99943],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Reiji Miyajima (Story & Art)",
     publication: "Weekly Shonen Magazine / Kodansha USA · Ongoing (2017–Present)",
     headline:

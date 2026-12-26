@@ -5,7 +5,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "precious-daughter-of-the-greatest-martial-arts-villain",
     displayTitle: "Precious Daughter of the Greatest Martial Arts Villain",
     anilistIds: [132113],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Dau (Story), Ssalguksu (Art), Solddam (Original Story)",
     publication: "Tapas · Concluded (165 Chapters, 2021–2026)",
     headline:
@@ -64,7 +64,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "belle-and-the-beasts-labor-contract",
     displayTitle: "Belle and the Beast's Labor Contract",
     anilistIds: [146032],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Umeo (Art), Doneonmeongneun Haedal (Original Story)",
     publication: "Tappytoon · Concluded (65 Chapters, 2021–2022)",
     headline:
@@ -122,7 +122,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "the-problematic-prince",
     displayTitle: "The Problematic Prince",
     anilistIds: [163484],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Seoninjang (Story & Art), Solche (Original Story)",
     publication: "Tappytoon · Ongoing (2022–Present)",
     headline:
@@ -181,7 +181,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "looking-for-my-one-night-villainess",
     displayTitle: "Looking for My One-Night Villainess",
     anilistIds: [178837],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Ra-Gyeom Eun (Story), Pulmo Kim (Art)",
     publication: "Tappytoon · Ongoing (2024–Present)",
     headline:
@@ -234,7 +234,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "my-villainous-family-wont-let-me-be",
     displayTitle: "My Villainous Family Won't Let Me Be",
     anilistIds: [170838],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Mitchyu (Story), Hearty (Art), Huin Lee (Original Story)",
     publication: "WEBTOON · Ongoing (2023–Present)",
     headline:
@@ -287,7 +287,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "a-marriage-contract-with-my-two-husbands",
     displayTitle: "A Marriage Contract With My Two Husbands",
     anilistIds: [170410],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Baeseu (Story), Su-In Bang (Art), Eun-Ha Geum (Original Story)",
     publication: "Manta · Concluded (65 Chapters, 2023–2025)",
     headline:
@@ -345,7 +345,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "the-white-lions-secret-bride",
     displayTitle: "The White Lion's Secret Bride",
     anilistIds: [155437],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "AO (Story), Bong-Bi (Art), Hye Im (Original Story)",
     publication: "Tappytoon · Concluded (70 Chapters, 2022–2024)",
     headline:
@@ -403,7 +403,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "into-the-light-once-again",
     displayTitle: "Into the Light, Once Again",
     anilistIds: [139339],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Yuya (Story & Art), Tikatika (Original Story), Spoon (Original Character Design)",
     publication: "Tapas · Concluded (114 Chapters, 2021–2025)",
     headline:
@@ -462,7 +462,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "surviving-as-the-illegitimate-princess",
     displayTitle: "Surviving as the Illegitimate Princess",
     anilistIds: [152437],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Seo-Gyeol (Story & Art)",
     publication: "Tapas · Ongoing (2022–Present)",
     headline:
@@ -515,7 +515,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "the-fake-lady-and-her-rabbit-duke",
     displayTitle: "The Fake Lady and Her Rabbit Duke",
     anilistIds: [129915],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Se-Ram Han (Story), Saesong (Art)",
     publication: "Tapas · Concluded (60 Chapters, 2021–2022)",
     headline:
@@ -573,7 +573,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "the-duchesss-contract-marriage",
     displayTitle: "The Duchess's Contract Marriage",
     anilistIds: [144765],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Dancheong (Story), Eun-O (Story), Noah Oh (Art), Syu-Aen Lee (Original Story)",
     publication: "Tapas · Concluded (92 Chapters, 2022–2024)",
     headline:
@@ -631,7 +631,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "the-villainess-makes-amends",
     displayTitle: "The Villainess Makes Amends",
     anilistIds: [187460],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Eddie (Story & Art), Na-Jin Yu (Original Story)",
     publication: "Tapas · Ongoing (2024–Present)",
     headline:
@@ -684,7 +684,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "your-majesty-please-spare-me-this-time",
     displayTitle: "Your Majesty, Please Spare Me This Time",
     anilistIds: [125485],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Hye-Yong (Story), Ha-Yeon (Art), Eclair (Original Story)",
     publication: "Tappytoon · Concluded (140 Chapters, 2020–2025)",
     headline:
@@ -743,7 +743,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "im-engaged-to-an-obsessive-male-lead",
     displayTitle: "I'm Engaged to an Obsessive Male Lead",
     anilistIds: [149932],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "MARUCOMICS (Art), Shuroop (Original Story)",
     publication: "Tappytoon · Concluded (88 Chapters, 2022–2023)",
     headline:
@@ -801,7 +801,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "daughter-of-the-spirit-king",
     displayTitle: "Daughter of the Spirit King",
     anilistIds: [120821],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Gureumbit (Story), Kkulcha (Art), Sin-Ae Park (Original Story)",
     publication: "Digital Webtoon · Concluded (170 Chapters, 2020–2023)",
     headline:
@@ -860,7 +860,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "the-beau-and-the-beast",
     displayTitle: "The Beau and the Beast",
     anilistIds: [130861],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "LB (Story), Eun-Yu (Art), Willbright (Original Story)",
     publication: "Manta · Concluded (80 Chapters, 2021–2022)",
     headline:
@@ -918,7 +918,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "not-sew-wicked-stepmom",
     displayTitle: "Not-Sew-Wicked Stepmom",
     anilistIds: [132359],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Gu-Raeng Mo (Art), ILU (Original Story)",
     publication: "Tapas / Ize Press · Ongoing (2021–Present)",
     headline:
@@ -977,7 +977,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "fiance-in-crisis",
     displayTitle: "Fiance in Crisis",
     anilistIds: [145607],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Jem Yu (Story & Art), I-Rim So (Original Story)",
     publication: "Pocket Comics · Concluded (40 Chapters, 2022)",
     headline:
@@ -1035,7 +1035,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "the-grand-dukes-fox-princess",
     displayTitle: "The Grand Duke's Fox Princess",
     anilistIds: [171935],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "King Gamja (Story), Harmonia (Art), Yulji (Original Story)",
     publication: "Tapas · Concluded (83 Chapters, 2023–2025)",
     headline:
@@ -1093,7 +1093,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "a-dream-escape",
     displayTitle: "A Dream Escape",
     anilistIds: [157487],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Gorilla Maid (Story & Art), I-Su Seol (Original Story)",
     publication: "Tapas · Concluded (78 Chapters, 2022–2025)",
     headline:
@@ -1151,7 +1151,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "im-the-tyrants-secretary",
     displayTitle: "I'm the Tyrant's Secretary",
     anilistIds: [134671],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Jay (Story), Giho (Art), In-Hye Lee (Original Story)",
     publication: "Tapas · Concluded (118 Chapters, 2021–2024)",
     headline:
@@ -1210,7 +1210,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "not-a-peep",
     displayTitle: "Not a Peep!",
     anilistIds: [177766],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Jangta (Story), Ruga (Art), Wijeudeomhauseu (Original Story)",
     publication: "Lezhin US · Concluded (65 Chapters, 2024–2025)",
     headline:
@@ -1268,7 +1268,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "i-choose-the-emperor-ending",
     displayTitle: "I Choose the Emperor Ending",
     anilistIds: [113309],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Su-O Kim (Story), Jaradog (Art)",
     publication: "Tappytoon · Concluded (115 Chapters, 2019–2021)",
     headline:
@@ -1326,7 +1326,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "reporting-for-duty-duchess",
     displayTitle: "Reporting for Duty, Duchess!",
     anilistIds: [160178],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Bosal (Story, Chs. 45–101), Bitterber (Art), Rim-Yo (Original Story)",
     publication: "WEBTOON · Concluded (101 Chapters, 2022–2024)",
     headline:
@@ -1384,7 +1384,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "revolutionary-princess-eve",
     displayTitle: "Revolutionary Princess Eve",
     anilistIds: [131263],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Su-Ri (Story), Sa-Gong (Art), Rin-Bi Lee (Original Story)",
     publication: "Tapas · Ongoing (2021–Present)",
     headline:
@@ -1443,7 +1443,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "lord-baby-runs-a-romance-fantasy-with-cash",
     displayTitle: "Lord Baby Runs a Romance Fantasy With Cash",
     anilistIds: [170541],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Girin (Story & Art), Hae-On Ju (Original Story)",
     publication: "Tapas · Ongoing (2023–Present)",
     headline:
@@ -1496,7 +1496,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "master-villainess-the-invincible",
     displayTitle: "Master Villainess the Invincible!",
     anilistIds: [128273],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Bi-Nam Ga (Story), A-Ni Yu (Art), Willbright (Original Story)",
     publication: "Tapas · Concluded (130 Chapters, 2020–2025)",
     headline:
@@ -1555,7 +1555,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "the-golden-haired-summoner",
     displayTitle: "The Golden-Haired Summoner",
     anilistIds: [113060],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Geulbi (Story), Domac (Art)",
     publication: "Tappytoon · Concluded (108 Chapters, 2019–2022)",
     headline:
@@ -1614,7 +1614,7 @@ export const CRAWLED_EDITORIAL_PART_6: CuratedSeriesEntry[] = [
     slug: "the-heros-savior",
     displayTitle: "The Hero's Savior",
     anilistIds: [150825],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Dodam (Story), Tim Happygary (Art), So-Ro Eun (Original Story)",
     publication: "Tapas · Concluded (181 Chapters, 2022–2026)",
     headline:

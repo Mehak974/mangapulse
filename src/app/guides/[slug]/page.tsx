@@ -133,7 +133,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
     "dateModified": toIsoDate(guide.lastVerified || guide.publishedAt, "2026-11-28T12:00:00+00:00"),
     "author": {
       "@type": "Person",
-      "name": guide.author || "Admin",
+      "name": guide.author || "Mahir Tariq",
       "url": `${SITE_URL}/about`,
     },
     "publisher": {
@@ -308,11 +308,16 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
 
         <div className="flex items-center gap-3 pt-2 text-xs font-mono text-[#5e6b82]">
           <div className="w-8 h-8 rounded-full bg-[#13171f] border border-[#2a3344] flex items-center justify-center text-white font-bold text-xs">
-            MP
+            MT
           </div>
           <div>
             <div className="text-white font-semibold">{guide.author}</div>
-            <div className="text-[11px] text-[#5e6b82]">MangaPulse Media Editorial Department</div>
+            <div className="text-[11px] text-[#5e6b82]">
+              Fan-Run Editorial &amp; Release Desk ·{" "}
+              <Link href="/about" className="text-blue-400 hover:underline">
+                Editor Bio
+              </Link>
+            </div>
           </div>
         </div>
       </header>

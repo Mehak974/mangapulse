@@ -163,8 +163,19 @@ export default function AboutPage() {
           Editorial Standards &amp; Authorship
         </h2>
         <p className="text-xs sm:text-sm leading-relaxed text-[#94a1b5]">
-          MangaPulse&apos;s curated catalog (515+ series reviews) and long-form reading guides are overseen by Managing Editor <strong className="text-white">Admin</strong> and our editorial team. Every reviewed series page is written from scratch with a spoiler-free premise, an original critique highlighting strengths and pacing trade-offs, a verified arc/chapter map, anime-to-manga cutoff notes, and links strictly to authorized publishers rather than copied third-party blurbs.
+          MangaPulse&apos;s curated catalog (518+ series reviews) and long-form reading guides are overseen by <strong className="text-white">Mahir Tariq</strong> as part of a fan-made independent publishing effort. Every reviewed series page is written from scratch with a spoiler-free premise, an original critique highlighting strengths and pacing trade-offs, a verified arc/chapter map, anime-to-manga cutoff notes, and links strictly to authorized publishers rather than copied third-party blurbs.
         </p>
+        <div className="p-4 rounded-xl bg-[#0c0e12] border border-[#1e2430] space-y-1.5">
+          <div className="text-xs font-bold text-white flex items-center gap-2">
+            <span>Editor Bio: Mahir Tariq</span>
+            <span className="text-[10px] font-mono font-normal px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              Fan-Made Project
+            </span>
+          </div>
+          <p className="text-xs leading-relaxed text-[#94a1b5]">
+            A longtime manga, manhwa, and seinen reader who started MangaPulse as a fan-made release tracker after getting frustrated with inaccurate countdown clocks and intrusive scanlation mirrors. Built around weekly Shonen Jump drops, Korean webtoon schedules, and physical volume collecting, every guide focuses on accurate timezone math, honest read-or-skip pacing notes, and pointing readers straight to licensed creators and publishers.
+          </p>
+        </div>
         <p className="text-xs leading-relaxed text-[#94a1b5]">
           Catalog entries without human-written reviews or admin-approved community descriptions remain excluded from search indexing (<code className="text-slate-300 bg-[#0c0e12] px-1 py-0.5 rounded">noindex</code>) and do not display advertisements.
         </p>

@@ -5,7 +5,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "the-legend-of-enxue",
     displayTitle: "The Legend of Enxue",
     anilistIds: [198931],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Next Level Studio (Story & Art), Eungeom (Original Story)",
     publication: "KakaoPage / Tapas · Ongoing (2025–)",
     headline:
@@ -64,7 +64,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "weak-hero",
     displayTitle: "Weak Hero",
     anilistIds: [113488],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Seopass (Story), Jin-Seok Kim (Art)",
     publication: "WEBTOON · Concluded (268 Chapters, 19 Volumes, 2018–2023)",
     headline:
@@ -123,7 +123,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "happy",
     displayTitle: "Happy!",
     anilistIds: [30845],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Naoki Urasawa (Story & Art)",
     publication: "Weekly Big Comic Spirits · Concluded (254 Chapters, 23 Volumes, 1993–1999)",
     headline:
@@ -181,7 +181,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "baki-the-search-of-our-strongest-hero",
     displayTitle: "Baki: The Search of our Strongest Hero",
     anilistIds: [35157],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Keisuke Itagaki (Story & Art)",
     publication: "Weekly Shōnen Champion / Kodama Tales · Concluded (276 Chapters, 31 Volumes, 1999–2005)",
     headline:
@@ -240,7 +240,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "please-go-home-miss-akutsu",
     displayTitle: "Please Go Home, Miss Akutsu!",
     anilistIds: [113501],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Taichi Nagaoka (Story & Art)",
     publication: "Young Ace UP / Seven Seas Entertainment · Ongoing (2019–)",
     headline:
@@ -298,7 +298,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "mushoku-tensei-jobless-reincarnation",
     displayTitle: "Mushoku Tensei: Jobless Reincarnation",
     anilistIds: [85564],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Yuka Fujikawa (Story & Art), Rifujin na Magonote (Original Story), Sirotaka (Character Design)",
     publication: "Monthly Comic Flapper / Seven Seas Entertainment · Ongoing (2014–)",
     headline:
@@ -357,7 +357,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "gin-tama",
     displayTitle: "Gin Tama",
     anilistIds: [30044],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Hideaki Sorachi (Story & Art)",
     publication: "Weekly Shonen Jump / Viz Media · Concluded (709 Chapters, 77 Volumes, 2003–2019)",
     headline:
@@ -421,7 +421,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "akira",
     displayTitle: "Akira",
     anilistIds: [30664],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Katsuhiro Ootomo (Story & Art)",
     publication: "Young Magazine / Kodansha USA · Concluded (120 Chapters, 6 Volumes, 1982–1990)",
     headline:
@@ -480,7 +480,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "maid-sama",
     displayTitle: "Maid-sama!",
     anilistIds: [32921],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Hiro Fujiwara (Story & Art)",
     publication: "LaLa / Viz Media · Concluded (99 Chapters, 18 Volumes, 2005–2013)",
     headline:
@@ -538,7 +538,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "steinsgate",
     displayTitle: "Steins;Gate",
     anilistIds: [47517],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Yomi Sarachi (Story & Art), Nitroplus & MAGES. (Original Creators), huke (Character Design)",
     publication: "Monthly Comic Alive / Udon Entertainment · Concluded (23 Chapters, 3 Volumes, 2009–2013)",
     headline:
@@ -596,7 +596,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "kasane",
     displayTitle: "Kasane",
     anilistIds: [85198],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Daruma Matsuura (Story & Art)",
     publication: "Evening / Kodansha USA · Concluded (126 Chapters, 14 Volumes, 2013–2018)",
     headline:
@@ -655,7 +655,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "two-souls-tsunagi-au-kokoro",
     displayTitle: "Two Souls: Tsunagi au Kokoro",
     anilistIds: [110960],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "tama (Story & Art)",
     publication: "comico · Concluded (130 Chapters, 2015–2018)",
     headline:
@@ -713,7 +713,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "prison-school",
     displayTitle: "Prison School",
     anilistIds: [55297],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Akira Hiramoto (Story & Art)",
     publication: "Weekly Young Magazine / Yen Press · Concluded (279 Chapters, 28 Volumes, 2011–2017)",
     headline:
@@ -772,7 +772,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "im-in-love-with-the-villainess",
     displayTitle: "I’m in Love with the Villainess",
     anilistIds: [118695],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Shimo Aono (Story & Art), Inori. (Original Story), Hanagata (Character Design)",
     publication: "Comic Yuri Hime / Seven Seas Entertainment · Ongoing (2020–)",
     headline:
@@ -831,7 +831,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "the-color-of-the-end-mission-in-the-apocalypse",
     displayTitle: "The Color of the End: Mission in the Apocalypse",
     anilistIds: [145531],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Haruo Iwamune (Story & Art)",
     publication: "Harta / Yen Press · Ongoing (2022–)",
     headline:
@@ -889,7 +889,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "girl-friends",
     displayTitle: "GIRL FRIENDS",
     anilistIds: [33102],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Milk Morinaga (Story & Art)",
     publication: "Comic High! / Seven Seas Entertainment · Concluded (44 Chapters, 5 Volumes, 2006–2010)",
     headline:
@@ -947,7 +947,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "old-boy",
     displayTitle: "Old Boy",
     anilistIds: [31929],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Marley Caribu (Story), Nobuaki Minegishi (Art)",
     publication: "Manga Action / Dark Horse · Concluded (80 Chapters, 8 Volumes, 1996–1998)",
     headline:
@@ -1005,7 +1005,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "the-ancient-magus-bride",
     displayTitle: "The Ancient Magus' Bride",
     anilistIds: [85435],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Kore Yamazaki (Story & Art)",
     publication: "Comic Growl / Seven Seas Entertainment · Ongoing (2013–)",
     headline:
@@ -1064,7 +1064,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "burn-the-witch",
     displayTitle: "Burn the Witch",
     anilistIds: [116827],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Tite Kubo (Story & Art)",
     publication: "Weekly Shonen Jump / Viz Media · Concluded Season 1 (5 Chapters, 1 Volume, 2020)",
     headline:
@@ -1117,7 +1117,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "we-never-learn",
     displayTitle: "We Never Learn",
     anilistIds: [98235],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Taishi Tsutsui (Story & Art)",
     publication: "Weekly Shonen Jump / Viz Media · Concluded (187 Chapters, 21 Volumes, 2017–2020)",
     headline:
@@ -1175,7 +1175,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "about-death",
     displayTitle: "About Death",
     anilistIds: [80027],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Sini (Story), Heon-Ho Jung (Art)",
     publication: "WEBTOON · Concluded (32 Chapters, 3 Volumes, 2012–2013)",
     headline:
@@ -1228,7 +1228,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "black-butler",
     displayTitle: "Black Butler",
     anilistIds: [33866],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Yana Toboso (Story & Art)",
     publication: "Monthly GFantasy / Yen Press · Ongoing (2006–)",
     headline:
@@ -1292,7 +1292,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "dasei-67-percent",
     displayTitle: "Dasei 67 Percent",
     anilistIds: [86647],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Shimimaru (Story & Art)",
     publication: "Ultra Jump · Concluded (99 Chapters, 9 Volumes, 2014–2022)",
     headline:
@@ -1345,7 +1345,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "hinamatsuri",
     displayTitle: "Hinamatsuri",
     anilistIds: [66413],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Masao Ootake (Story & Art)",
     publication: "Harta / One Peace Books · Concluded (132 Chapters, 19 Volumes, 2010–2020)",
     headline:
@@ -1404,7 +1404,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "inu-to-kuzu",
     displayTitle: "Inu to Kuzu",
     anilistIds: [135930],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Iori Asaga (Story & Art)",
     publication: "Weekly Young Magazine · Concluded (43 Chapters, 5 Volumes, 2021–2022)",
     headline:
@@ -1457,7 +1457,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "zom-100-bucket-list-of-the-dead",
     displayTitle: "Zom 100: Bucket List of the Dead",
     anilistIds: [104660],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Haro Aso (Story), Koutarou Takata (Art)",
     publication: "Monthly Sunday Gene-X / Viz Media · Ongoing (2018–)",
     headline:
@@ -1515,7 +1515,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "dead-dead-demons-dededede-destruction",
     displayTitle: "Dead Dead Demon's Dededede Destruction",
     anilistIds: [85316],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Inio Asano (Story & Art)",
     publication: "Big Comic Spirits / Viz Signature · Concluded (101 Chapters, 12 Volumes, 2014–2022)",
     headline:
@@ -1573,7 +1573,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "abara",
     displayTitle: "Abara",
     anilistIds: [31400],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Tsutomu Nihei (Story & Art)",
     publication: "Ultra Jump / Viz Media · Concluded (13 Chapters, 2 Volumes, 2005–2006)",
     headline:
@@ -1626,7 +1626,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "lucky-unlucky",
     displayTitle: "Lucky Unlucky",
     anilistIds: [178939],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Cheon-Ga Ga (Story & Art)",
     publication: "Naver Webtoon · Concluded (86 Chapters, 2019–2021)",
     headline:
@@ -1679,7 +1679,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "shikimoris-not-just-a-cutie",
     displayTitle: "Shikimori's Not Just a Cutie",
     anilistIds: [107282],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Keigo Maki (Story & Art)",
     publication: "Magazine Pocket / Kodansha USA · Concluded (203 Chapters, 20 Volumes, 2018–2023)",
     headline:
@@ -1738,7 +1738,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "ryuushika-ryuushika",
     displayTitle: "Ryuushika Ryuushika",
     anilistIds: [51676],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Yoshitoshi ABe (Story & Art)",
     publication: "Monthly Gangan Joker / Gangan Online · Concluded (71 Chapters, 10 Volumes, 2009–2015)",
     headline:
@@ -1791,7 +1791,7 @@ export const CRAWLED_EDITORIAL_PART_11: CuratedSeriesEntry[] = [
     slug: "gto-the-early-years-shonan-junai-gumi",
     displayTitle: "GTO: The Early Years - Shonan Junai Gumi",
     anilistIds: [30445],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Tooru Fujisawa (Story & Art)",
     publication: "Weekly Shonen Magazine / TOKYOPOP & Vertical · Concluded (267 Chapters, 31 Volumes, 1990–1996)",
     headline:

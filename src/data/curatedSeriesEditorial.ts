@@ -47,7 +47,7 @@ export interface CuratedSeriesEntry {
   tier: 1 | 2 | 3;
 }
 
-const DEFAULT_AUTHOR = "Admin";
+const DEFAULT_AUTHOR = "Mahir Tariq";
 
 export const CURATED_SERIES_LIST: CuratedSeriesEntry[] = [
   // =========================================================================

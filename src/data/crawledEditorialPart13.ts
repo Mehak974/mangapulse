@@ -5,7 +5,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "the-exiled-heavy-knight-knows-how-to-game-the-system",
     displayTitle: "The Exiled Heavy Knight Knows How to Game the System",
     anilistIds: [150193],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Lee Brocco (Story & Art), Nekoko (Original Story), Jaian (Character Design)",
     publication: "Weekly Young Magazine / K MANGA & Seven Seas · Ongoing (2022–Present)",
     headline:
@@ -63,7 +63,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "the-crown-ill-claim",
     displayTitle: "The Crown I'll Claim",
     anilistIds: [207170],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Studio Inus (Story & Art), Willbright (Original Story)",
     publication: "KakaoPage / Tapas · Ongoing (2026–Present)",
     headline:
@@ -121,7 +121,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "ahiru-no-sora",
     displayTitle: "Ahiru no Sora",
     anilistIds: [33367],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Takeshi Hinata (Story & Art)",
     publication: "Weekly Shonen Magazine · On Extended Hiatus (51+ Volumes, 2003–Present)",
     headline:
@@ -179,7 +179,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "touch-my-little-brother-and-youre-dead",
     displayTitle: "Touch My Little Brother and You're Dead",
     anilistIds: [136355],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Cheolmujangmi (Story), Web Jaktunga (Art), Molpo (Original Story)",
     publication: "KakaoPage / Tappytoon · CANCELLED (74 Chapters, 2021–2023)",
     headline:
@@ -232,7 +232,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "fujiyama-san-wa-shishunki",
     displayTitle: "Fujiyama-san wa Shishunki",
     anilistIds: [85567],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Makoto Ojiro (Story & Art)",
     publication: "Manga Action (Futabasha) · Concluded (67 Chapters, 8 Volumes, 2012–2015)",
     headline:
@@ -290,7 +290,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "reborn-rich",
     displayTitle: "Reborn Rich",
     anilistIds: [158766],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "JP (Story), Byeong-Gwan Kim (Art), San-Gyeong (Original Story)",
     publication: "Naver Webtoon / WEBTOON & Seven Seas · Ongoing (2022–Present)",
     headline:
@@ -348,7 +348,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "kubera",
     displayTitle: "Kubera",
     anilistIds: [72579],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Currygom (Story & Art)",
     publication: "Naver Webtoon / WEBTOON · Ongoing (2010–Present)",
     headline:
@@ -406,7 +406,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "gyeouljam",
     displayTitle: "Gyeouljam",
     anilistIds: [193423],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Imrace (Story & Art)",
     publication: "Naver Webtoon · Ongoing (2025–Present)",
     headline:
@@ -459,7 +459,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "streaming-my-second-life",
     displayTitle: "Streaming My Second Life",
     anilistIds: [203593],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Next Level Studio (Story & Art), Heugain (Original Story)",
     publication: "Tapas · Ongoing (2025–Present)",
     headline:
@@ -512,7 +512,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "cryptid",
     displayTitle: "Cryptid",
     anilistIds: [189704],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "247 (Story & Art)",
     publication: "Naver Webtoon / WEBTOON · Ongoing (2024–Present)",
     headline:
@@ -565,7 +565,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "kamichama-karin-chu",
     displayTitle: "Kamichama Karin Chu",
     anilistIds: [32575],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Koge-Donbo* (Story & Art)",
     publication: "Nakayoshi / Del Rey & Kodansha USA · Concluded (27 Chapters, 7 Volumes, 2006–2008)",
     headline:
@@ -623,7 +623,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "joshi-shougakusei-hajimemashita",
     displayTitle: "Joshi Shougakusei Hajimemashita",
     anilistIds: [101444],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Nomio Gyuunyuu (Story & Art)",
     publication: "Young Animal / Manga Park (Hakusensha) · Concluded (63 Chapters, 2012–2019)",
     headline:
@@ -676,7 +676,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "beck",
     displayTitle: "BECK",
     anilistIds: [30145],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Harold Sakuishi (Story & Art)",
     publication: "Monthly Shonen Magazine / Kodansha USA & K MANGA · Concluded (103 Chapters, 34 Volumes, 2000–2008)",
     headline:
@@ -734,7 +734,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "burning-effect",
     displayTitle: "Burning Effect",
     anilistIds: [109664],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Tae-Hyeon Park (Story & Art)",
     publication: "Kakao Webtoon / Tapas · Concluded (211 Chapters, 2017–2021)",
     headline:
@@ -792,7 +792,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "the-summit-of-the-gods",
     displayTitle: "The Summit of the Gods",
     anilistIds: [34625],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Jirou Taniguchi (Story & Art), Baku Yumemakura (Original Story)",
     publication: "Business Jump / Ponent Mon & Fanfare · Concluded (47 Chapters, 5 Volumes, 2000–2003)",
     headline:
@@ -850,7 +850,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "demon-king-of-the-royal-class",
     displayTitle: "Demon King of the Royal Class",
     anilistIds: [160750],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Daon Studio (Story), RONOPU (Art), Geul Jengi S (Original Story)",
     publication: "KakaoPage / Tapas · Concluded (80 Chapters, 2023–2024)",
     headline:
@@ -903,7 +903,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "rrr",
     displayTitle: "Rrr",
     anilistIds: [201976],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Uparam (Story & Art)",
     publication: "Naver Webtoon · Ongoing (2025–Present)",
     headline:
@@ -956,7 +956,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "real",
     displayTitle: "Real",
     anilistIds: [30657],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Takehiko Inoue (Story & Art)",
     publication: "Weekly Young Jump / Viz Media · Ongoing Irregularly (16+ Volumes, 1999–Present)",
     headline:
@@ -1014,7 +1014,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "king-of-the-arena",
     displayTitle: "King of the Arena",
     anilistIds: [178331],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "LICO (Story), Gyeong-Chan Han (Art)",
     publication: "Naver Webtoon / WEBTOON · Ongoing (2024–Present)",
     headline:
@@ -1067,7 +1067,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "smile-down-the-runway",
     displayTitle: "Smile Down the Runway",
     anilistIds: [99757],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Kotoba Inoya (Story & Art)",
     publication: "Weekly Shonen Magazine / Kodansha USA · Concluded (194 Chapters, 22 Volumes, 2017–2021)",
     headline:
@@ -1125,7 +1125,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "sindeurui-dantokbange-kimchi-sabalmyeoneul-bachyeotda",
     displayTitle: "Sindeurui Dantokbange Kimchi-sabalmyeoneul Bachyeotda",
     anilistIds: [217229],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Jin-Hyeon Hong (Story), Yeonji & TEA (Art), Noma (Original Story)",
     publication: "Naver Webtoon · Ongoing (2026–Present)",
     headline:
@@ -1178,7 +1178,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "the-genius-spirited-streamer",
     displayTitle: "The Genius Spirited Streamer",
     anilistIds: [178296],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "LICO (Story), Cheol-Ho Park (Art), Mitgoboneun (Original Story)",
     publication: "Naver Webtoon / WEBTOON · Ongoing (2024–Present)",
     headline:
@@ -1231,7 +1231,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "bless",
     displayTitle: "Bless",
     anilistIds: [143817],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Yukino Sonoyama (Story & Art)",
     publication: "Monthly Shonen Sirius / Kodansha USA & K MANGA · Ongoing (2022–Present)",
     headline:
@@ -1289,7 +1289,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "bakemonogatari",
     displayTitle: "Bakemonogatari",
     anilistIds: [101311],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Ito Oogure / Oh! great (Story & Art), NISIOISIN (Original Story), VOFAN (Character Design)",
     publication: "Weekly Shonen Magazine / Kodansha USA (Vertical) · Concluded (193 Chapters, 22 Volumes, 2018–2023)",
     headline:
@@ -1347,7 +1347,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "ookami-shounen-wa-kyou-mo-uso-wo-kasaneru",
     displayTitle: "Ookami Shounen wa Kyou mo Uso wo Kasaneru",
     anilistIds: [85887],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "namo (Story & Art)",
     publication: "Famitsu Comic Clear (Enterbrain / Kadokawa) · Concluded (34 Chapters, 5 Volumes, 2014–2017)",
     headline:
@@ -1400,7 +1400,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "gongpo-jjeukkureu-saengjongi",
     displayTitle: "Gongpo Jjeukkureu Saengjongi",
     anilistIds: [215901],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Jorim (Story), Mia (Art), Pageupyogwa (Original Story)",
     publication: "Naver Webtoon · Ongoing (2026–Present)",
     headline:
@@ -1453,7 +1453,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "act-like-a-boss-monster-mr-swallow",
     displayTitle: "Act Like a Boss Monster, Mr. Swallow!",
     anilistIds: [172623],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Wookjakga (Story & Art), Relteuri (Original Story)",
     publication: "KakaoPage / Tapas · Ongoing (2023–Present)",
     headline:
@@ -1506,7 +1506,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "the-saga-of-tanya-the-evil",
     displayTitle: "The Saga of Tanya the Evil",
     anilistIds: [97216],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Chika Toujou (Story & Art), Carlo Zen (Original Story), Shinobu Shinotsuki (Character Design)",
     publication: "Monthly Comp Ace / Yen Press · Ongoing (30+ Volumes, 2016–Present)",
     headline:
@@ -1564,7 +1564,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "the-human-table",
     displayTitle: "The Human Table",
     anilistIds: [214363],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Gyu-Sam Kim (Story & Art)",
     publication: "Naver Webtoon / WEBTOON · Ongoing (2026–Present)",
     headline:
@@ -1617,7 +1617,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "ill",
     displayTitle: "I'll",
     anilistIds: [31293],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Hiroyuki Asada (Story & Art)",
     publication: "Monthly Shonen Jump · Concluded (88 Chapters, 14 Volumes, 1995–2004)",
     headline:
@@ -1675,7 +1675,7 @@ export const CRAWLED_EDITORIAL_PART_13: CuratedSeriesEntry[] = [
     slug: "unhinged",
     displayTitle: "Unhinged",
     anilistIds: [100524],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "KimBiva (Story & Art)",
     publication: "Lezhin Comics / Lezhin US · Concluded (149 Chapters, 2015–2023)",
     headline:

@@ -5,7 +5,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "a-wicked-husband",
     displayTitle: "A Wicked Husband",
     anilistIds: [198625],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Bo-Gyeong Gong (Story), Oz (Story), SPI (Art), Saha (Original Story)",
     publication: "Manta · Ongoing (2025–Present)",
     headline:
@@ -59,7 +59,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "high-school-dxd",
     displayTitle: "High School DxD",
     anilistIds: [60859],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Ichiei Ishibumi (Original Story), Hiroji Mishima (Story & Art), Miyama-Zero (Character Design)",
     publication: "Monthly Dragon Age / Yen Press · Concluded (78 Chapters, 11 Volumes, 2010–2018)",
     headline:
@@ -118,7 +118,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "the-villainesss-stationery-shop",
     displayTitle: "The Villainess's Stationery Shop",
     anilistIds: [147278],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Jecheolmu (Story), Minjeolmi (Art), Ro-Eun Yeo (Original Story)",
     publication: "KakaoPage / Tapas · Concluded (120 Chapters, 2022–2025)",
     headline:
@@ -177,7 +177,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "my-secretly-hot-husband",
     displayTitle: "My Secretly Hot Husband",
     anilistIds: [124056],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Bi-Nam Ga (Story), Harara (Art), Jeong-Yeon (Original Story)",
     publication: "KakaoPage / Tapas · Concluded (110 Chapters, 2020–2023)",
     headline:
@@ -236,7 +236,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "flirting-with-the-villains-dad",
     displayTitle: "Flirting with The Villain's Dad",
     anilistIds: [117581],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Dalseul (Story), Via (Art)",
     publication: "KakaoPage / Tapas · Concluded (159 Chapters, 13 Volumes, 2020–2024)",
     headline:
@@ -295,7 +295,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "why-ophelia-couldnt-leave",
     displayTitle: "Why Ophelia Couldn't Leave",
     anilistIds: [138096],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "A-Ri Joo (Story), Samo (Art)",
     publication: "Tappytoon / Tapas · Concluded (50 Chapters, 2021–2022)",
     headline:
@@ -354,7 +354,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "i-tamed-my-ex-husbands-mad-dog",
     displayTitle: "I Tamed My Ex-husband's Mad Dog",
     anilistIds: [159399],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Cheolmujangmi (Story), Jagae (Art), Jaegyeom (Original Story)",
     publication: "Tappytoon · Concluded (112 Chapters, 8 Volumes, 2022–2025)",
     headline:
@@ -413,7 +413,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "yuuna-and-the-haunted-hot-springs",
     displayTitle: "Yuuna and the Haunted Hot Springs",
     anilistIds: [87213],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Tadahiro Miura (Story & Art)",
     publication: "Weekly Shonen Jump / Seven Seas · Concluded (222 Chapters, 24 Volumes, 2016–2020)",
     headline:
@@ -472,7 +472,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "darling-why-cant-we-divorce",
     displayTitle: "Darling, Why Can't We Divorce?",
     anilistIds: [184476],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Studio Inus (Story & Art), So-Hui Cha (Original Story)",
     publication: "Tapas · Ongoing (2024–Present)",
     headline:
@@ -525,7 +525,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "the-villainess-tames-the-beast",
     displayTitle: "The Villainess Tames The Beast",
     anilistIds: [152130],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Nakdongori (Story), Norae (Art), Seol-Yeong (Original Story)",
     publication: "KakaoPage / Tapas · Concluded (124 Chapters, 2022–2026)",
     headline:
@@ -584,7 +584,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "the-perks-of-being-an-s-class-heroine",
     displayTitle: "The Perks of Being an S-Class Heroine",
     anilistIds: [147586],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Guru (Art), Rin-Bi Lee (Original Story)",
     publication: "KakaoPage / Tapas · Ongoing (2022–Present)",
     headline:
@@ -643,7 +643,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "the-princesss-jewels",
     displayTitle: "The Princess's Jewels",
     anilistIds: [131798],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Jyun (Story), Hongcha (Art)",
     publication: "Naver Webtoon / WEBTOON · Ongoing (2021–Present)",
     headline:
@@ -696,7 +696,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "a-villainess-for-the-tyrant",
     displayTitle: "A Villainess for the Tyrant",
     anilistIds: [120806],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Na-Jeon (Story), Jagae (Art), Yu I-Ran (Original Story)",
     publication: "Tappytoon · Concluded (104 Chapters, 6 Volumes, 2020–2022)",
     headline:
@@ -754,7 +754,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "the-elegant-sea-of-savagery",
     displayTitle: "The Elegant Sea of Savagery",
     anilistIds: [140042],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "MINIM (Story & Art), Tilda Kim (Original Story)",
     publication: "Tapas · Concluded (84 Chapters, 2021–2024)",
     headline:
@@ -813,7 +813,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "anything-but-marriage-mr-villain",
     displayTitle: "Anything But Marriage, Mr. Villain!",
     anilistIds: [188072],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Kkatte (Story), Sami (Art), Chan-A Seo (Original Story)",
     publication: "Tappytoon · Ongoing (2025–Present)",
     headline:
@@ -866,7 +866,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "chitra",
     displayTitle: "Chitra",
     anilistIds: [109230],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Leffe (Story & Art), Tae-Seon (Original Story)",
     publication: "KakaoPage · Ongoing (2018–Present, Unlicensed in English)",
     headline:
@@ -925,7 +925,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "it-was-all-a-mistake",
     displayTitle: "It Was All a Mistake",
     anilistIds: [126295],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "MIM (Story & Art), G-ANNE (Original Story), Harara (Character Design)",
     publication: "Tappytoon · Concluded (130 Chapters, 2020–2024)",
     headline:
@@ -983,7 +983,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "miss-not-so-sidekick",
     displayTitle: "Miss Not-So Sidekick",
     anilistIds: [106098],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Ellianyang (Story), YumYum (Art)",
     publication: "KakaoPage / Tappytoon · Ongoing (2017–Present)",
     headline:
@@ -1042,7 +1042,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "i-failed-to-oust-the-villain",
     displayTitle: "I Failed to Oust the Villain!",
     anilistIds: [145664],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "ASSAM (Story), Ssyung-Nyung (Art), Eun-Hyang Ja (Original Story)",
     publication: "KakaoPage / Tapas · Concluded (150 Chapters, 2022–2026)",
     headline:
@@ -1101,7 +1101,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "i-thought-my-time-was-up",
     displayTitle: "I Thought My Time Was Up!",
     anilistIds: [156601],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Hye-Yong (Story), Essi (Art), A-Ri Choi (Original Story)",
     publication: "Naver Webtoon / WEBTOON · Concluded (110 Chapters, 2022–2025)",
     headline:
@@ -1159,7 +1159,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "the-villainesss-maker",
     displayTitle: "The Villainess's Maker",
     anilistIds: [128403],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Jeongu (Story & Art), I-Su Seol (Original Story)",
     publication: "Tappytoon · Concluded (72 Chapters, 2021–2022)",
     headline:
@@ -1217,7 +1217,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "when-the-villainess-is-in-love",
     displayTitle: "When the Villainess is in Love",
     anilistIds: [124474],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "HJ (Story), Redgu (Story), Seo-Chi (Story), Daechi-dong Geonmulju (Art)",
     publication: "KakaoPage / Tapas · Concluded (106 Chapters, 2020–2023)",
     headline:
@@ -1275,7 +1275,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "a-match-made-in-mana",
     displayTitle: "A Match Made in Mana",
     anilistIds: [141345],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Nagyeom (Art), Yu-Hye Na (Original Story)",
     publication: "KakaoPage / Tapas · Ongoing (2021–Present)",
     headline:
@@ -1328,7 +1328,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "mob-psycho-100",
     displayTitle: "Mob Psycho 100",
     anilistIds: [85189],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "ONE (Story & Art)",
     publication: "Ura Sunday / Dark Horse · Concluded (201 Chapters, 16 Volumes, 2012–2017)",
     headline:
@@ -1387,7 +1387,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "blue-period",
     displayTitle: "Blue Period",
     anilistIds: [107237],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Tsubasa Yamaguchi (Story & Art)",
     publication: "Monthly Afternoon / Kodansha USA · Ongoing (2017–Present)",
     headline:
@@ -1446,7 +1446,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "chained-soldier",
     displayTitle: "Chained Soldier",
     anilistIds: [106064],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Takahiro (Story), Youhei Takemura (Art)",
     publication: "Shonen Jump+ / Yen Press · Ongoing (2019–Present)",
     headline:
@@ -1505,7 +1505,7 @@ export const CRAWLED_EDITORIAL_PART_8: CuratedSeriesEntry[] = [
     slug: "dorohedoro",
     displayTitle: "Dorohedoro",
     anilistIds: [31133],
-    authorName: "Admin",
+    authorName: "Mahir Tariq",
     creators: "Q Hayashida (Story & Art)",
     publication: "IKKI / Monthly Shonen Sunday / Viz Media · Concluded (191 Chapters, 23 Volumes, 2000–2018)",
     headline:
