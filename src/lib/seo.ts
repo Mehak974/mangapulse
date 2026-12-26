@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { MangaItem } from "@/types/manga";
 
 export const SITE_NAME = "MangaPulse";
-export const SITE_TAGLINE = "Manga Release Schedules, Reviews & Reading Guides";
+export const SITE_TAGLINE = "Manga Release Dates, Reviews and Guides";
 
 function resolveSiteUrl(): string {
   const envUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.mangapulse.co";

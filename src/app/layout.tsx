@@ -22,9 +22,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   ...buildMetadata({
-    title: "MangaPulse — Manga Release Schedules, Reviews & Reading Guides",
+    title: "MangaPulse: Manga Release Dates, Reviews and Guides",
     description:
-      "Live manga & manhwa chapter countdowns, human-written series reviews, arc roadmaps, and legal simulpub schedules across MANGA Plus, Viz, and WEBTOON.",
+      "Live manga and manhwa chapter countdowns, human-written series reviews, arc roadmaps, and legal simulpub schedules across MANGA Plus and Viz.",
     path: "/",
   }),
   manifest: "/manifest.json",
