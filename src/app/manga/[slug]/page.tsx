@@ -89,19 +89,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   let description = "";
 
   if (isFinished) {
-    title = `${manga.displayTitle} Manga: All ${total ? `${total} ` : ""}Chapters & Where to Read`;
+    title = `${manga.displayTitle} Manga: All ${total ? `${total} ` : ""}Chapters${manga.volumes ? ` (${manga.volumes} Vols)` : ""} & Where to Read`;
     description =
       curated?.metaDescription ||
       `Complete official reading directory for ${manga.displayTitle} (${total ? `${total} chapters, ` : ""}concluded). Find licensed publishers, volumes, and legal reading links.`;
   } else {
-    title = nextChapter
-      ? `${manga.displayTitle} Manga: Read Legally & Chapter ${nextChapter} Schedule`
-      : `${manga.displayTitle} Manga: Official Reading Guide & Schedule`;
+    title = `${manga.displayTitle} Manga: Chapters, Story Review & Where to Read`;
     description =
       curated?.metaDescription ||
-      (nextChapter
-        ? `Where to read ${manga.displayTitle} legally on ${verified.publisher || "authorized platforms"}, plus Chapter ${nextChapter} release schedule and series guide.`
-        : `Where to read ${manga.displayTitle} legally, complete chapter directory, volume release dates, and verified publisher links with zero scanlations.`);
+      `Where to read ${manga.displayTitle} legally on ${verified.publisher || "authorized platforms"}, plus story review, arc map, and complete chapter directory with zero scanlations.`;
   }
 
   const pageKeywords = buildSeriesKeywords(

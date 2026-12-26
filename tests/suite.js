@@ -186,6 +186,11 @@ const schedSrc = fs.readFileSync("src/lib/mangaScheduleDb.ts", "utf8");
 for (const reqId of ["86123", "107098", "117460"]) {
   assert.ok(schedSrc.includes(`id: ${reqId}`), `Verified schedule DB must contain AniList ID ${reqId}`);
 }
+const guidesSrc = fs.readFileSync("src/data/guidesData.ts", "utf8");
+for (const m of guidesSrc.matchAll(/"slug": "([^"]+)",\r?\n\s+"title": "([^"]+)",\r?\n\s+"summary": "([^"]+)"/g)) {
+  assert.ok(m[2].length <= 55, `Guide ${m[1]} title exceeds 55 chars (${m[2].length})`);
+  assert.ok(m[3].length <= 155, `Guide ${m[1]} summary exceeds 155 chars (${m[3].length})`);
+}
 console.log("✔ SEO/AEO/GEO structural invariants passed.");
 
 console.log("\n All 9 test invariant suites passed successfully (0 errors).");

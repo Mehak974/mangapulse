@@ -3,12 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { fetchMangaDetails } from "@/lib/anilist";
+import { fetchMangaDetails, getFallbackMangaList } from "@/lib/anilist";
 import { isMangaDelisted } from "@/lib/mangaOverrides";
 import { buildMetadata, formatCountdownSnippetTimes, generateCountdownSchema, SITE_URL } from "@/lib/seo";
 import CountdownTimer from "@/components/CountdownTimer";
 import OfficialActions from "@/components/OfficialActions";
 import MangaDetailActions from "@/components/MangaDetailActions";
+import MangaCard from "@/components/MangaCard";
 import { getVerifiedSchedule, getFlagshipStaticParams } from "@/lib/mangaScheduleDb";
 import { getGuideForManga } from "@/lib/guideMapping";
 import { findCuratedSeries } from "@/data/curatedSeriesEditorial";
@@ -68,11 +69,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title = `${manga.displayTitle} Hiatus Status & Next Chapter Updates`;
     description = `Current publication status and hiatus updates for ${manga.displayTitle}. Verified latest chapter ${verified.latestChapter || manga.chapters || ""} and official release updates.`;
   } else if (snippetTimes) {
-    title = `${manga.displayTitle} Chapter ${chapterNum} Release Date (${snippetTimes.shortDate}) & Time`;
-    description = `${manga.displayTitle} Chapter ${chapterNum} releases ${snippetTimes.shortDate} at ${snippetTimes.estTime} (${snippetTimes.utcTime}). Live countdown, ${verified.cadenceText} schedule & official ${verified.publisher || "simulpub"} links.`;
+    title = `${manga.displayTitle} Chapter ${chapterNum} Release Date & Countdown`;
+    description = `Live countdown and verified release schedule for ${manga.displayTitle} Chapter ${chapterNum}. Check your local drop time across EST, PST, UTC & JST, break status, and official reading links.`;
   } else {
     title = `${manga.displayTitle} Chapter ${chapterNum} Release Date & Countdown`;
-    description = `Confirmed release schedule and exact worldwide countdown for ${manga.displayTitle} Chapter ${chapterNum} (${verified.cadenceText}) on ${verified.publisher || "authorized platforms"}.`;
+    description = `Confirmed release schedule and live worldwide countdown for ${manga.displayTitle} Chapter ${chapterNum} (${verified.cadenceText}) on ${verified.publisher || "authorized platforms"}.`;
   }
 
   return buildMetadata({
@@ -120,6 +121,32 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
       hour: "2-digit",
       minute: "2-digit",
     });
+
+  const formatDateOnly = (tz: string) =>
+    releaseDateObj.toLocaleDateString("en-US", {
+      timeZone: tz,
+      weekday: "long",
+      month: "short",
+      day: "numeric",
+    });
+
+  const formatUtcClock = releaseDateObj.toLocaleTimeString("en-US", {
+    timeZone: "UTC",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+
+  const formatEstClock = releaseDateObj.toLocaleTimeString("en-US", {
+    timeZone: "America/New_York",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
+
+  const relatedTrackers = getFallbackMangaList()
+    .filter((m) => m.id !== manga.id && m.status === "RELEASING" && Boolean(findCuratedSeries(m.slug, m.id)))
+    .slice(0, 6);
 
   const timezones = [
     { zone: "Japan Standard Time (JST)", abbr: "Tokyo", time: formatZone("Asia/Tokyo") },
@@ -189,82 +216,11 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
             ? `Official serialization for ${manga.displayTitle} has completed. Read all released chapters legally on authorized publisher platforms.`
             : isHiatus
             ? `Official serialization for ${manga.displayTitle} is currently on hiatus. Read verified chapters and track status updates on official platforms.`
-            : manga.countryOfOrigin === "KR"
-            ? `The upcoming chapter of ${manga.displayTitle} is scheduled for official digital release on authorized webtoon platforms including ${verified.publisher || "LINE Webtoon, Tapas, and KakaoPage"}.`
-            : (verified.publisher.includes("MANGA Plus") || verified.publisher.includes("Shueisha"))
-            ? `The upcoming chapter of ${manga.displayTitle} is scheduled for simultaneous worldwide digital release on authorized publisher platforms including Shueisha MANGA Plus and Viz Media.`
-            : `The upcoming chapter of ${manga.displayTitle} is scheduled for official digital release on authorized publisher platforms including ${verified.publisher || "licensed publisher storefronts and K Manga"}.`}
+            : `${manga.displayTitle} Chapter ${chapterNum} (${verified.cadenceText}) official digital release countdown and local timezone guide for ${verified.publisher || "authorized platforms"}.`}
         </p>
       </div>
 
-      {/* High-Conversion Tracking Action Bar */}
-      <div className="surface-card rounded-xl p-4 sm:p-5 border border-[#2a3344] bg-[#10141d] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="text-sm font-bold text-white flex items-center gap-2">
-            <Bookmark className="w-4 h-4 text-blue-400" />
-            <span>Track {manga.displayTitle} in Your Library</span>
-          </div>
-          <p className="text-xs text-[#94a1b5] mt-1">
-            Save reading progress, get live chapter release countdowns, and organize into custom collections.
-          </p>
-        </div>
-        <MangaDetailActions manga={manga} />
-      </div>
-
-      {/* Direct Interactive Chapter Tracker Jump */}
-      <Link
-        href={`/manga/${manga.slug}#tracker`}
-        className="flex items-center justify-between p-4 rounded-xl bg-[#0c0e12] border border-[#1e2430] hover:border-blue-500/50 hover:bg-[#13171f] transition-all group"
-      >
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-105 transition-transform">
-            <BookOpen className="w-4 h-4" />
-          </div>
-          <div>
-            <div className="font-bold text-xs sm:text-sm text-white group-hover:text-blue-400 transition-colors">
-              Interactive Chapter Reading Tracker
-            </div>
-            <div className="text-[11px] text-[#94a1b5]">
-              Log read chapters, calculate unread backlog, and track reading streaks
-            </div>
-          </div>
-        </div>
-        <div className="px-3 py-1.5 rounded-lg bg-[#1a1f2a] group-hover:bg-blue-600 text-[#94a1b5] group-hover:text-white border border-[#2a3344] group-hover:border-blue-500 text-xs font-semibold font-mono transition-colors flex items-center gap-1.5">
-          <span>Open Tracker</span>
-          <ChevronRight className="w-3.5 h-3.5" />
-        </div>
-      </Link>
-
-      {/* Editorial Guide Deep-Dive Callout */}
-      {matchingGuide && (
-        <div className="surface-card rounded-xl p-4 sm:p-5 border border-blue-500/30 bg-gradient-to-r from-blue-950/30 via-[#10141d] to-[#0c0e12] flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
-          <div className="space-y-1.5 flex-1">
-            <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30 uppercase">
-                Editorial Guide
-              </span>
-              <span className="text-xs font-mono text-[#5e6b82]">{matchingGuide.readTime}</span>
-            </div>
-            <Link href={`/guides/${matchingGuide.slug}`} className="block group-hover:text-blue-400 transition-colors">
-              <h3 className="font-bold text-sm sm:text-base text-white">
-                {matchingGuide.title}
-              </h3>
-            </Link>
-            <p className="text-xs text-[#94a1b5] line-clamp-2 leading-relaxed">
-              {matchingGuide.summary}
-            </p>
-          </div>
-          <Link
-            href={`/guides/${matchingGuide.slug}`}
-            className="self-start sm:self-center shrink-0 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-colors flex items-center gap-1.5 shadow-md shadow-blue-500/20"
-          >
-            <span>Read Guide</span>
-            <ChevronRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-      )}
-
-      {/* AEO / GEO Direct Answer Card (Answer Engine Optimization for Google AI & Perplexity) */}
+      {/* AEO / GEO Direct Answer Card (First thing users see above the fold) */}
       <div className="surface-card rounded-xl p-4 sm:p-5 border border-blue-500/30 bg-gradient-to-r from-blue-950/25 via-[#10141d] to-[#0c0e12] space-y-2.5">
         <div className="flex items-center justify-between pb-2 border-b border-[#1e2430]">
           <div className="flex items-center gap-2">
@@ -289,7 +245,7 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
             </>
           ) : (
             <>
-              <strong>{manga.displayTitle} Chapter {chapterNum}</strong> is scheduled for simultaneous worldwide release on <strong>{formatZone("UTC")}</strong> at <strong>15:00 UTC</strong> (10:00 AM EST / {manga.countryOfOrigin === "KR" ? "00:00 KST" : "00:00 JST"} next day). The official digital simulpub is licensed and distributed by <strong>{verified.publisher || (manga.countryOfOrigin === "KR" ? "LINE Webtoon / Tapas" : "authorized publisher platforms")}</strong> with verified translations and zero scanlations.
+              <strong>{manga.displayTitle} Chapter {chapterNum}</strong> is scheduled for simultaneous worldwide release on <strong>{formatDateOnly("UTC")}</strong> at <strong>{formatUtcClock} UTC</strong> ({formatEstClock} EST / {manga.countryOfOrigin === "KR" ? "00:00 KST" : "00:00 JST"} next day). The official digital simulpub is distributed by <strong>{verified.publisher || (manga.countryOfOrigin === "KR" ? "LINE Webtoon / Tapas" : "authorized publisher platforms")}</strong>.
             </>
           )}
         </p>
@@ -351,6 +307,35 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
               </div>
             ))}
           </div>
+        </div>
+      )}
+
+      {/* Editorial Guide Deep-Dive Callout */}
+      {matchingGuide && (
+        <div className="surface-card rounded-xl p-4 sm:p-5 border border-blue-500/30 bg-gradient-to-r from-blue-950/30 via-[#10141d] to-[#0c0e12] flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+          <div className="space-y-1.5 flex-1">
+            <div className="flex items-center gap-2">
+              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30 uppercase">
+                Editorial Guide
+              </span>
+              <span className="text-xs font-mono text-[#5e6b82]">{matchingGuide.readTime}</span>
+            </div>
+            <Link href={`/guides/${matchingGuide.slug}`} className="block group-hover:text-blue-400 transition-colors">
+              <h3 className="font-bold text-sm sm:text-base text-white">
+                {matchingGuide.title}
+              </h3>
+            </Link>
+            <p className="text-xs text-[#94a1b5] line-clamp-2 leading-relaxed">
+              {matchingGuide.summary}
+            </p>
+          </div>
+          <Link
+            href={`/guides/${matchingGuide.slug}`}
+            className="self-start sm:self-center shrink-0 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-colors flex items-center gap-1.5 shadow-md shadow-blue-500/20"
+          >
+            <span>Read Guide</span>
+            <ChevronRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
       )}
 
@@ -446,6 +431,67 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
           </div>
         </div>
       </div>
+
+      {/* Personal Library & Tracker Actions (placed below release schedule) */}
+      <div className="surface-card rounded-xl p-4 sm:p-5 border border-[#2a3344] bg-[#10141d] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div className="text-sm font-bold text-white flex items-center gap-2">
+            <Bookmark className="w-4 h-4 text-blue-400" />
+            <span>Track {manga.displayTitle} in Your Library</span>
+          </div>
+          <p className="text-xs text-[#94a1b5] mt-1">
+            Save reading progress, get live chapter release countdowns, and organize into custom collections.
+          </p>
+        </div>
+        <MangaDetailActions manga={manga} />
+      </div>
+
+      <Link
+        href={`/manga/${manga.slug}#tracker`}
+        className="flex items-center justify-between p-4 rounded-xl bg-[#0c0e12] border border-[#1e2430] hover:border-blue-500/50 hover:bg-[#13171f] transition-all group"
+      >
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-105 transition-transform">
+            <BookOpen className="w-4 h-4" />
+          </div>
+          <div>
+            <div className="font-bold text-xs sm:text-sm text-white group-hover:text-blue-400 transition-colors">
+              Interactive Chapter Reading Tracker
+            </div>
+            <div className="text-[11px] text-[#94a1b5]">
+              Log read chapters, calculate unread backlog, and track reading streaks
+            </div>
+          </div>
+        </div>
+        <div className="px-3 py-1.5 rounded-lg bg-[#1a1f2a] group-hover:bg-blue-600 text-[#94a1b5] group-hover:text-white border border-[#2a3344] group-hover:border-blue-500 text-xs font-semibold font-mono transition-colors flex items-center gap-1.5">
+          <span>Open Tracker</span>
+          <ChevronRight className="w-3.5 h-3.5" />
+        </div>
+      </Link>
+
+      {/* Related Ongoing Series (reduces bounce rate by inviting next-series clicks) */}
+      {relatedTrackers.length > 0 && (
+        <section className="space-y-4 pt-2">
+          <div className="flex items-center justify-between pb-2 border-b border-[#1e2430]">
+            <div>
+              <h2 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+                Readers Also Track
+              </h2>
+              <p className="text-[11px] text-[#94a1b5] mt-0.5">
+                Explore active weekly &amp; monthly countdowns and full editorial reviews
+              </p>
+            </div>
+            <Link href="/trending" className="text-xs font-semibold text-blue-400 hover:underline">
+              Browse Directory →
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+            {relatedTrackers.map((rec) => (
+              <MangaCard key={rec.id} manga={rec} showCountdown={false} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

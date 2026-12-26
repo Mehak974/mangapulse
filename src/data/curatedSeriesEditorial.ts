@@ -300,11 +300,11 @@ export const CURATED_SERIES_LIST: CuratedSeriesEntry[] = [
     arcs: [
       { name: "First & Second Selections", chapters: "Ch. 1–93", note: "Three hundred strikers fight through cramped elimination buildings and brutal 3v3/4v4 player-stealing matches to survive." },
       { name: "U-20 Match Arc", chapters: "Ch. 112–149", note: "Blue Lock's survivors clash against Japan's official U-20 squad in a packed stadium battle for the program's survival." },
-      { name: "Neo Egoist League", chapters: "Ch. 150–295", note: "European pro clubs host Blue Lock strikers as live salary bids spike after every flashy goal and clash." },
-      { name: "U-20 World Cup Saga", chapters: "Ch. 296–Ongoing", note: "Isagi and Japan's freshly forged squad step onto the global stage as the U-20 World Cup begins in Volume 37." },
+      { name: "Neo Egoist League", chapters: "Ch. 152–302", note: "European pro clubs host Blue Lock strikers as live salary bids spike after every flashy goal and clash." },
+      { name: "U-20 World Cup Saga", chapters: "Ch. 303–Ongoing", note: "Isagi and Japan's freshly forged 23-man squad step onto the global stage in the U-20 World Cup." },
     ],
     startHere:
-      "Anime Season 2 ends cleanly at Chapter 149 after the U-20 victory; start reading at Chapter 150 (Volume 18) to enter the Neo Egoist League.",
+      "Anime Season 2 concludes the U-20 match at Chapter 149 (with brief epilogue scenes in 150–151); start reading at Chapter 152 (Volume 18) for the Neo Egoist League.",
     statusHistory:
       "Ongoing weekly in Kodansha's Weekly Shonen Magazine since August 2018. English digital releases stay current while print volumes catch up (Volume 37 launches December 15, 2026).",
     simulpubGuide:
@@ -314,7 +314,7 @@ export const CURATED_SERIES_LIST: CuratedSeriesEntry[] = [
       { title: "Crunchyroll Manga & Dec 2026 Print Drops", slug: "/guides/crunchyroll-manga-december-2026-expansion-print-releases" },
       { title: "Akane-banashi", slug: "/manga/akane-banashi-144866" },
     ],
-    metaDescription: "Blue Lock manga review, Season 2 cutoff (Chapter 150), and Neo Egoist League guide by Kaneshiro & Nomura. Where to read legally on K Manga.",
+    metaDescription: "Blue Lock manga review, Season 2 cutoff (Chapter 152), and Neo Egoist League guide by Kaneshiro & Nomura. Where to read legally on K Manga.",
     shortBlurb: "Three hundred young strikers compete to become the ego-driven forward who can win Japan a World Cup.",
     keywords: [
       "Blue Lock manga",

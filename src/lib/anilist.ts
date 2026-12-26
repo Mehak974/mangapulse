@@ -132,13 +132,13 @@ interface CacheEntry<T> {
   expiresAt: number;
 }
 const anilistCache = new Map<string, CacheEntry<any>>();
-const CACHE_MAX_SIZE = 300;
-const DEFAULT_TTL_MS = 10 * 60 * 1000; // 10 minutes cache
+const CACHE_MAX_SIZE = 2500;
+const DEFAULT_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours in-memory cache to protect AniList 90 req/min limit
 
 export async function fetchAnilistGraphQL<T>(
   query: string,
   variables: Record<string, any> = {},
-  revalidate: number = 3600
+  revalidate: number = 21600
 ): Promise<T | null> {
   const cacheKey = `${query}::${JSON.stringify(variables)}`;
   const now = Date.now();
@@ -157,15 +157,24 @@ export async function fetchAnilistGraphQL<T>(
 
   const promise = (async () => {
     try {
-      const res = await fetch(ANILIST_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({ query, variables }),
-        next: { revalidate },
-      });
+      const requestOnce = () =>
+        fetch(ANILIST_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ query, variables }),
+          next: { revalidate },
+        });
+
+      let res = await requestOnce();
+      if (res.status === 429 && !cached?.data) {
+        const retrySec = Number(res.headers.get("retry-after") || "1");
+        const delayMs = Math.min(1500, Math.max(400, retrySec * 1000));
+        await new Promise((r) => setTimeout(r, delayMs));
+        res = await requestOnce();
+      }
 
       if (!res.ok) {
         console.warn(`AniList API returned ${res.status}`);
