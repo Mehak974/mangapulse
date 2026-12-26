@@ -7,7 +7,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       118408
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Story: Gwon Gyeoeul · Art: SUOL",
     publication: "KakaoPage / Tappytoon · Main Story Concluded (215 Chapters, 2020–2026)",
     headline: "Villains Are Destined to Die Review: Hard Mode",
@@ -77,7 +77,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       117460
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Original novel: Saenal · Adaptation: Monohumbug · Art: Team Argo",
     publication: "KakaoPage / WEBTOON · Ongoing (345+ Korean Episodes, April 2020–Present)",
     headline: "Overgeared Manhwa Review: Grid Earns His Gear",
@@ -137,7 +137,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       215524
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Story: Toy · Art: Singsing",
     publication: "Naver Webtoon / WEBTOON · Ongoing (August 2026–Present)",
     headline: "Survivalism Webtoon Preview: A Phone AI vs Monsters",
@@ -183,7 +183,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       203425
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Original: Gomgom · Adaptation: Jinkyo · Art: Duk",
     publication: "KakaoPage · Ongoing (77+ Korean Chapters, 2025–Present)",
     headline: "Dawn of Vengeance Preview: A Fourth Life Fights Back",
@@ -229,7 +229,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       219135
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Story and art: Ōmameda",
     publication: "Shōnen Jump+ · Ongoing (7+ chapters by mid-December, no volume confirmed, 30 October 2026–Present)",
     headline: "Evershifting Girlfriends Review Preview: Love Math",
@@ -275,7 +275,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       212619
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Story: Jeon Songgi · Art: Studio Inus (MangaUpdates also credits Telautograph)",
     publication: "KakaoPage / Tapas · Ongoing (50+ Chapters, 2026–Present)",
     headline: "Sword God's Livestream Review Preview: VR Return",
@@ -321,7 +321,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       199496
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Story and art: POGO",
     publication: "Naver Webtoon / WEBTOON · Ongoing (69+ Korean Episodes, Sept 2025–Present)",
     headline: "FOG LAND Webtoon Review Preview: Class in Hell",
@@ -367,7 +367,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       142894
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Original: Han Yoon Seol · Art and adaptation: Seungu",
     publication: "Naver Webtoon · Hiatus since 2024, return reported for 2 January 2027 (2021–Present)",
     headline: "My In-Laws Are Obsessed With Me: Return Guide",
@@ -422,7 +422,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       86551
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Story and art: Akihito Tsukushi",
     publication: "Takeshobo Web Comic Gamma / Takecomic · Ongoing (74 chapters, 15 volumes, 2012–Present)",
     headline: "Made in Abyss Manga Review: Beautiful and Cruel",
@@ -483,7 +483,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       107327
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Story and art: 2hakkk",
     publication: "Champ D / Comic Champ, then Naver Webtoon · Hiatus (259 episodes, 2016–Present)",
     headline: "Fight Class 3 Review: Jiu-Jitsu Against Power",
@@ -534,7 +534,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       129210
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Original novel: Kin · Art: Yeoreumbit (Juniljus)",
     publication: "KakaoPage, now Ridibooks · Ongoing after a 2022–2026 hiatus (50 episodes listed, 2021–Present)",
     headline: "Roxana Manhwa Review: Chapter 49 and the Return",
@@ -590,7 +590,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       151512
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Original novel: Mokma · Adaptation: Kiki · Art: Park Jeong-yeol",
     publication: "KakaoPage · Ongoing in Korean; English paused (81 episodes + 20 on the new Korean page, 2022–Present)",
     headline: "Damn Reincarnation: 81 Chapters and Not Cancelled",
@@ -641,7 +641,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       127102
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Story: Lego Babasseo · Art: Boniee",
     publication: "KakaoPage · Completed (243 chapters, 30 November 2020 – 25 October 2025)",
     headline: "Worn and Torn Newbie Review: Veteran at Level 1",
@@ -691,7 +691,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       119276
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Story: Bangguseok Kim-ssi · Art: Omagam",
     publication: "Naver Webtoon · Completed (223 chapters, 28 April 2020 – 24 September 2024)",
     headline: "Tutorial Tower Manhwa Review: A Long Head Start",
@@ -741,7 +741,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       119523
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Original story: Han Mint · Art: Peachberry",
     publication: "KakaoPage / WEBTOON · Completed (230 Chapters, 2020–2025)",
     headline: "The Villainess Lives Again Review: Politics First",
@@ -802,7 +802,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       114198
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Original novel: Ro Yu-jin · Art: An Jong-hyeok (Akeo Studio)",
     publication: "KakaoPage · Discontinued Adaptation (109 Chapters, 2019–2022)",
     headline: "Second Coming of Gluttony: Manhwa vs the Novel",
@@ -852,7 +852,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       119521
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Story: Woo-Gak · Art: Hae-Min",
     publication: "KakaoPage · Completed (202 chapters, December 2019 – 19 November 2024)",
     headline: "Legend of the Northern Blade Review: 202 Chapters",
@@ -903,7 +903,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       86082
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Story and art: Ryoko Kui",
     publication: "Harta (Enterbrain) · Completed (97 chapters, 14 volumes, 2014–2023)",
     headline: "Delicious in Dungeon Review: A Feast With Teeth",
@@ -954,7 +954,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       30011
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Story and art: Masashi Kishimoto",
     publication: "Weekly Shōnen Jump · Completed (700 chapters, 72 volumes, 1999–2014)",
     headline: "Naruto Manga Review: 700 Chapters Without Filler",
@@ -1010,7 +1010,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       37482
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Story: George Abe · Art: Masasumi Kakizaki",
     publication: "Weekly Young Sunday, then Big Comic Spirits · Completed (235 chapters, 22 volumes, 2002–2010)",
     headline: "Rainbow Manga Review: Seven Lives Inside One Cell",
@@ -1066,7 +1066,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       30017
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Story and art: Masami Tsuda",
     publication: "LaLa (Hakusensha) · Completed (101 acts, 21 volumes, 1996–2005)",
     headline: "Kare Kano Review: Perfect Students, Real Cracks",
@@ -1117,7 +1117,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       30756
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Story and art: Akimi Yoshida",
     publication: "Bessatsu Shojo Comic · Completed (110 Chapters, 19 Volumes, 1985–1994)",
     headline: "Banana Fish Manga Review: A Thriller That Hurts",
@@ -1173,7 +1173,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       87347
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Story and art: Natsuki Kizu",
     publication: "Cheri+ (Shinshokan) · Main Series Completed (51 Chapters, 9 Volumes, 2013–2023)",
     headline: "Given Manga Review: Grief, Love and One Guitar",
@@ -1229,7 +1229,7 @@ export const CRAWLED_EDITORIAL_PART_15: CuratedSeriesEntry[] = [
     anilistIds: [
       115790
     ],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Story and art: NON",
     publication: "Grand Jump (Shueisha) · Completed (28 Chapters, 3 Volumes, 2020–2021)",
     headline: "Adabana Manga Review Preview: A Dark Confession",

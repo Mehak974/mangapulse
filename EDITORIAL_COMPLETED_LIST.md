@@ -55,42 +55,42 @@
 | 44 | Covenant | `covenant` | 900003 | 385 | `curatedSeriesEditorial.ts` |
 | 45 | Steel Covenant | `steel-covenant` | 900004 | 384 | `curatedSeriesEditorial.ts` |
 | 46 | Ordeal | `ordeal` | 900005 | 388 | `curatedSeriesEditorial.ts` |
-| 47 | 20th Century Boys | `20th-century-boys` | 30003 | 467 | `crawledEditorialPart1.ts` |
-| 48 | Gantz | `gantz` | 30564 | 450 | `crawledEditorialPart1.ts` |
-| 49 | BLAME! | `blame` | 30149 | 427 | `crawledEditorialPart1.ts` |
-| 50 | The Flowers of Evil | `the-flowers-of-evil` | 54705 | 437 | `crawledEditorialPart1.ts` |
-| 51 | Slam Dunk | `slam-dunk` | 30051 | 444 | `crawledEditorialPart1.ts` |
-| 52 | Shaman King | `shaman-king` | 30050 | 443 | `crawledEditorialPart1.ts` |
-| 53 | Magi: The Labyrinth of Magic | `magi-the-labyrinth-of-magic` | 44790 | 459 | `crawledEditorialPart1.ts` |
-| 54 | Silver Spoon | `silver-spoon` | 55096 | 426 | `crawledEditorialPart1.ts` |
-| 55 | March Comes in Like a Lion | `march-comes-in-like-a-lion` | 31224 | 445 | `crawledEditorialPart1.ts` |
-| 56 | D.Gray-man | `dgray-man` | 30024 | 445 | `crawledEditorialPart1.ts` |
-| 57 | A Silent Voice | `a-silent-voice` | 85135 | 418 | `crawledEditorialPart1.ts` |
-| 58 | [Oshi no Ko] | `oshi-no-ko` | 117195 | 462 | `crawledEditorialPart1.ts` |
-| 59 | Jujutsu Kaisen 0 | `jujutsu-kaisen-0` | 105469 | 423 | `crawledEditorialPart1.ts` |
-| 60 | Witch Hat Atelier | `witch-hat-atelier` | 98263 | 433 | `crawledEditorialPart1.ts` |
-| 61 | Daemons of the Shadow Realm | `daemons-of-the-shadow-realm` | 136899 | 417 | `crawledEditorialPart1.ts` |
-| 62 | Wistoria: Wand and Sword | `wistoria-wand-and-sword` | 125116 | 421 | `crawledEditorialPart1.ts` |
-| 63 | Ichi the Witch | `ichi-the-witch` | 180752 | 417 | `crawledEditorialPart1.ts` |
-| 64 | WITCHRIV | `witchriv` | 199999 | 400 | `crawledEditorialPart1.ts` |
-| 65 | Tomodachi Game | `tomodachi-game` | 85911 | 446 | `crawledEditorialPart1.ts` |
-| 66 | LIAR GAME | `liar-game` | 31649 | 451 | `crawledEditorialPart1.ts` |
-| 67 | Ron Kamonohashi: Deranged Detective | `ron-kamonohashi-deranged-detective` | 124895 | 424 | `crawledEditorialPart1.ts` |
-| 68 | In/Spectre | `inspectre` | 86199 | 410 | `crawledEditorialPart1.ts` |
-| 69 | Classroom of the Elite (Manga) | `classroom-of-the-elite` | 96798 | 438 | `crawledEditorialPart1.ts` |
-| 70 | No Game, No Life (Manga) | `no-game-no-life` | 78397 | 412 | `crawledEditorialPart1.ts` |
-| 71 | Skip Beat! | `skip-beat` | 30610 | 451 | `crawledEditorialPart1.ts` |
-| 72 | Full Moon o Sagashite | `full-moon` | 30008 | 432 | `crawledEditorialPart1.ts` |
-| 73 | Phantom Thief Jeanne | `phantom-thief-jeanne` | 30036 | 416 | `crawledEditorialPart1.ts` |
-| 74 | Sakura Hime: The Legend of Princess Sakura | `sakura-hime-the-legend-of-princess-sakura` | 41107 | 421 | `crawledEditorialPart1.ts` |
-| 75 | Hero Tales (Juushin Enbu) | `hero-tales` | 32033 | 401 | `crawledEditorialPart1.ts` |
-| 76 | SoreMachi: And Yet the Town Moves | `soremachi-and-yet-the-town-moves` | 33042 | 401 | `crawledEditorialPart1.ts` |
-| 77 | Kakegurui Yorozu | `kakegurui-yorozu` | 104888 | 395 | `crawledEditorialPart1.ts` |
-| 78 | Ichiba Kurogane Wants to Earn Money | `ichiba-kurogane-wants-to-earn-money` | 86340 | 400 | `crawledEditorialPart1.ts` |
-| 79 | Let This Grieving Soul Retire! (Nageki no Bourei) | `let-this-grieving-soul-retire` | 125579 | 405 | `crawledEditorialPart1.ts` |
-| 80 | Gods' Games We Play | `gods-games-we-play` | 138477 | 400 | `crawledEditorialPart1.ts` |
-| 81 | My Death Flags Show No Sign of Ending | `my-death-flags-show-no-sign-of-ending` | 123181 | 404 | `crawledEditorialPart1.ts` |
-| 82 | The Bottom-Tier Baron's Accidental Rise to the Top | `the-bottom-tier-barons-accidental-rise-to-the-top` | 130048 | 402 | `crawledEditorialPart1.ts` |
+| 47 | 20th Century Boys | `20th-century-boys` | 30003 | 466 | `crawledEditorialPart1.ts` |
+| 48 | Gantz | `gantz` | 30564 | 449 | `crawledEditorialPart1.ts` |
+| 49 | BLAME! | `blame` | 30149 | 426 | `crawledEditorialPart1.ts` |
+| 50 | The Flowers of Evil | `the-flowers-of-evil` | 54705 | 436 | `crawledEditorialPart1.ts` |
+| 51 | Slam Dunk | `slam-dunk` | 30051 | 443 | `crawledEditorialPart1.ts` |
+| 52 | Shaman King | `shaman-king` | 30050 | 442 | `crawledEditorialPart1.ts` |
+| 53 | Magi: The Labyrinth of Magic | `magi-the-labyrinth-of-magic` | 44790 | 458 | `crawledEditorialPart1.ts` |
+| 54 | Silver Spoon | `silver-spoon` | 55096 | 425 | `crawledEditorialPart1.ts` |
+| 55 | March Comes in Like a Lion | `march-comes-in-like-a-lion` | 31224 | 444 | `crawledEditorialPart1.ts` |
+| 56 | D.Gray-man | `dgray-man` | 30024 | 444 | `crawledEditorialPart1.ts` |
+| 57 | A Silent Voice | `a-silent-voice` | 85135 | 417 | `crawledEditorialPart1.ts` |
+| 58 | [Oshi no Ko] | `oshi-no-ko` | 117195 | 461 | `crawledEditorialPart1.ts` |
+| 59 | Jujutsu Kaisen 0 | `jujutsu-kaisen-0` | 105469 | 422 | `crawledEditorialPart1.ts` |
+| 60 | Witch Hat Atelier | `witch-hat-atelier` | 98263 | 432 | `crawledEditorialPart1.ts` |
+| 61 | Daemons of the Shadow Realm | `daemons-of-the-shadow-realm` | 136899 | 416 | `crawledEditorialPart1.ts` |
+| 62 | Wistoria: Wand and Sword | `wistoria-wand-and-sword` | 125116 | 420 | `crawledEditorialPart1.ts` |
+| 63 | Ichi the Witch | `ichi-the-witch` | 180752 | 416 | `crawledEditorialPart1.ts` |
+| 64 | WITCHRIV | `witchriv` | 199999 | 399 | `crawledEditorialPart1.ts` |
+| 65 | Tomodachi Game | `tomodachi-game` | 85911 | 445 | `crawledEditorialPart1.ts` |
+| 66 | LIAR GAME | `liar-game` | 31649 | 450 | `crawledEditorialPart1.ts` |
+| 67 | Ron Kamonohashi: Deranged Detective | `ron-kamonohashi-deranged-detective` | 124895 | 423 | `crawledEditorialPart1.ts` |
+| 68 | In/Spectre | `inspectre` | 86199 | 409 | `crawledEditorialPart1.ts` |
+| 69 | Classroom of the Elite (Manga) | `classroom-of-the-elite` | 96798 | 437 | `crawledEditorialPart1.ts` |
+| 70 | No Game, No Life (Manga) | `no-game-no-life` | 78397 | 411 | `crawledEditorialPart1.ts` |
+| 71 | Skip Beat! | `skip-beat` | 30610 | 450 | `crawledEditorialPart1.ts` |
+| 72 | Full Moon o Sagashite | `full-moon` | 30008 | 431 | `crawledEditorialPart1.ts` |
+| 73 | Phantom Thief Jeanne | `phantom-thief-jeanne` | 30036 | 415 | `crawledEditorialPart1.ts` |
+| 74 | Sakura Hime: The Legend of Princess Sakura | `sakura-hime-the-legend-of-princess-sakura` | 41107 | 420 | `crawledEditorialPart1.ts` |
+| 75 | Hero Tales (Juushin Enbu) | `hero-tales` | 32033 | 400 | `crawledEditorialPart1.ts` |
+| 76 | SoreMachi: And Yet the Town Moves | `soremachi-and-yet-the-town-moves` | 33042 | 400 | `crawledEditorialPart1.ts` |
+| 77 | Kakegurui Yorozu | `kakegurui-yorozu` | 104888 | 394 | `crawledEditorialPart1.ts` |
+| 78 | Ichiba Kurogane Wants to Earn Money | `ichiba-kurogane-wants-to-earn-money` | 86340 | 399 | `crawledEditorialPart1.ts` |
+| 79 | Let This Grieving Soul Retire! (Nageki no Bourei) | `let-this-grieving-soul-retire` | 125579 | 404 | `crawledEditorialPart1.ts` |
+| 80 | Gods' Games We Play | `gods-games-we-play` | 138477 | 399 | `crawledEditorialPart1.ts` |
+| 81 | My Death Flags Show No Sign of Ending | `my-death-flags-show-no-sign-of-ending` | 123181 | 403 | `crawledEditorialPart1.ts` |
+| 82 | The Bottom-Tier Baron's Accidental Rise to the Top | `the-bottom-tier-barons-accidental-rise-to-the-top` | 130048 | 401 | `crawledEditorialPart1.ts` |
 | 83 | The Quintessential Quintuplets | `the-quintessential-quintuplets` | 100230 | 450 | `crawledEditorialPart2.ts` |
 | 84 | A Sign of Affection | `a-sign-of-affection` | 111189 | 437 | `crawledEditorialPart2.ts` |
 | 85 | The Angel Next Door Spoils Me Rotten | `the-angel-next-door-spoils-me-rotten` | 122337 | 416 | `crawledEditorialPart2.ts` |

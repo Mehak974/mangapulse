@@ -6,7 +6,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "what-it-takes-to-be-a-villainess",
     displayTitle: "What It Takes to Be a Villainess",
     anilistIds: [109259],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Hae-On Ju (Story), Min (Art)",
     publication: "KakaoPage / Tappytoon · Concluded (164 Chapters, 2018–2021)",
     headline:
@@ -66,7 +66,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "a-regressors-tale-of-cultivation",
     displayTitle: "A Regressor's Tale of Cultivation",
     anilistIds: [194727],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Mu-Hyeon Kim (Story & Art), Eomcheongnan (Original Story)",
     publication: "Naver Webtoon / WEBTOON · Ongoing (2025–Present)",
     headline:
@@ -121,7 +121,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "boys-run-the-riot",
     displayTitle: "Boys Run the Riot",
     anilistIds: [114972],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Keito Gaku (Story & Art)",
     publication: "Weekly Young Magazine / Kodansha USA · Concluded (38 Chapters, 4 Volumes, 2020)",
     headline:
@@ -176,7 +176,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "superhuman-streamer",
     displayTitle: "Superhuman Streamer",
     anilistIds: [202499],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Modo (Story), Team The Jick (Story), TOGI (Art)",
     publication: "Naver Webtoon / WEBTOON · Ongoing (2025–Present)",
     headline:
@@ -231,7 +231,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "meiten-restaurant",
     displayTitle: "Meiten Restaurant",
     anilistIds: [168533],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Suke Suzuno (Story & Art)",
     publication: "Magazine Pocket / Kodansha · Concluded (36 Chapters, 5 Volumes, 2023–2025)",
     headline:
@@ -286,7 +286,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "the-patron-of-villains",
     displayTitle: "The Patron of Villains",
     anilistIds: [201009],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Namisa (Story), Jogen (Art), Bomhanbangul (Original Story)",
     publication: "Naver Webtoon / WEBTOON · Ongoing (2025–Present)",
     headline:
@@ -341,7 +341,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "how-to-get-my-husband-on-my-side",
     displayTitle: "How to Win My Husband Over",
     anilistIds: [141013],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Si-Ru (Story & Art), Spice&Kitty (Original Story)",
     publication: "KakaoPage / Tapas / Seven Seas · Ongoing (2021–Present)",
     headline:
@@ -401,7 +401,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "arelyn-is-sick-and-tired",
     displayTitle: "Arelyn Is Sick and Tired",
     anilistIds: [195582],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Super Comix Studio (Story & Art), Yunsul (Original Story)",
     publication: "KakaoPage / Tapas · Ongoing (2025–Present)",
     headline:
@@ -456,7 +456,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "jojos-bizarre-adventure-part-6-stone-ocean",
     displayTitle: "JoJo's Bizarre Adventure Part 6: Stone Ocean",
     anilistIds: [33009],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Hirohiko Araki (Story & Art)",
     publication: "Weekly Shonen Jump / Viz Media · Concluded (158 Chapters, 17 Volumes, 1999–2003)",
     headline:
@@ -516,7 +516,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "paradise-kiss",
     displayTitle: "Paradise Kiss",
     anilistIds: [30029],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Ai Yazawa (Story & Art)",
     publication: "Zipper / Vertical · Kodansha USA · Concluded (48 Chapters, 5 Volumes, 1999–2003)",
     headline:
@@ -571,7 +571,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "the-reincarnated-king-of-fists",
     displayTitle: "The Reincarnated King of Fists",
     anilistIds: [176812],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Pun-Dal Na (Story), Kyeong-Il Yang (Art), Gyeong-Bae Im (Original Story)",
     publication: "KakaoPage / Tapas · Ongoing (2024–Present)",
     headline:
@@ -626,7 +626,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "nodoka-no-niwa",
     displayTitle: "Nodoka no Niwa",
     anilistIds: [112955],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Kaori Akiyama (Story & Art)",
     publication: "Kiss / Kodansha · Concluded (34 Chapters, 7 Volumes, 2014–2019)",
     headline:
@@ -681,7 +681,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "meiji-kokonoko",
     displayTitle: "Meiji Kokonoko",
     anilistIds: [118622],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Mutsumi Banno (Story & Art)",
     publication: "Itan / Comic Days · Kodansha · Ongoing (2020–Present)",
     headline:
@@ -736,7 +736,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "sengoku-youko",
     displayTitle: "Sengoku Youko",
     anilistIds: [38070],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Satoshi Mizukami (Story & Art)",
     publication: "Monthly Comic Blade / TOKYOPOP · Concluded (100 Chapters, 17 Volumes, 2007–2016)",
     headline:
@@ -791,7 +791,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "joujuu-senjin-mushibugyou",
     displayTitle: "Joujuu Senjin!! Mushibugyou",
     anilistIds: [66717],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Hiroshi Fukuda (Story & Art)",
     publication: "Weekly Shonen Sunday / Shogakukan · Concluded (316 Chapters, 32 Volumes, 2011–2017)",
     headline:
@@ -851,7 +851,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "ayashiya",
     displayTitle: "Ayashiya",
     anilistIds: [86209],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Mutsumi Banno (Story & Art)",
     publication: "Monthly Shonen Sirius / Kodansha · Concluded (59 Chapters, 10 Volumes, 2012–2017)",
     headline:
@@ -906,7 +906,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "agnyeoneun-moraesigyereul-doedollinda",
     displayTitle: "The Villainess Turns the Hourglass",
     anilistIds: [116382],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Ttaelkkam (Story), BABARA (Art), Sansobi (Original Story)",
     publication: "KakaoPage / Tapas / Ize Press · Concluded (125 Chapters, 2020–2022)",
     headline:
@@ -966,7 +966,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "dorei-kara-no-kitai-to-hyouka-no-sei-de-sakushu-dekinai-no-da-ga",
     displayTitle: "Dorei Kara no Kitai to Hyouka no Sei de Sakushu Dekinai no da ga",
     anilistIds: [171164],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Sachi Nishioka (Story & Art), Maware Isokawa (Original Story), Heiro (Character Design)",
     publication: "Dengeki Daioh / Kadokawa · Ongoing (2023–Present)",
     headline:
@@ -1021,7 +1021,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "please-bully-me-miss-villainess",
     displayTitle: "Please Bully Me, Miss Villainess!",
     anilistIds: [141756],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Can Ye (Story), Duan S (Art), Chise (Original Story)",
     publication: "Bilibili Comics (Archive) · Ongoing (2021–Present)",
     headline:
@@ -1078,7 +1078,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "my-perfect-seniors-secret",
     displayTitle: "My Perfect Senior's Secret",
     anilistIds: [211511],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Duji (Story & Art)",
     publication: "Naver Webtoon / WEBTOON · Ongoing (2026–Present)",
     headline:
@@ -1133,7 +1133,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "eoreumgunju",
     displayTitle: "Eoreumgunju",
     anilistIds: [178208],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Team Croissant (Story), Sanjimseung (Art), Ballen (Original Story)",
     publication: "Naver Webtoon · Concluded (66 Chapters, 2024–2026)",
     headline:
@@ -1188,7 +1188,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "father-i-dont-want-this-marriage",
     displayTitle: "Father, I Don't Want This Marriage",
     anilistIds: [130300],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Yu-Ri (Story), Roal (Art), Hee-Su Hong (Original Story)",
     publication: "KakaoPage / Tappytoon / Ize Press · Concluded (131 Chapters, 8 Volumes, 2021–2024)",
     headline:
@@ -1248,7 +1248,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "queen-in-the-shadows",
     displayTitle: "Queen in the Shadows",
     anilistIds: [123366],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Ha-Yul (Story), Killip (Art)",
     publication: "KakaoPage / Tapas · Concluded (60 Chapters, 2020–2021)",
     headline:
@@ -1303,7 +1303,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "deonjeon-riseet",
     displayTitle: "Dungeon Reset",
     anilistIds: [116506],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Rio Skywalker (Art), Daul (Original Story)",
     publication: "KakaoPage / Tapas / Tappytoon · Concluded (266 Chapters, 2020–2025)",
     headline:
@@ -1363,7 +1363,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "log-in-murim",
     displayTitle: "Murim Login",
     anilistIds: [120385],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Cheol-byeok Jang (Art), Zero-BIG (Original Story)",
     publication: "KakaoPage / Tapas · Ongoing (2020–Present)",
     headline:
@@ -1423,7 +1423,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "the-horizon",
     displayTitle: "The Horizon",
     anilistIds: [100568],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Ji-Hun Jeong (Story & Art)",
     publication: "Comico / WEBTOON / Ize Press · Concluded (21 Chapters, 3 Volumes, 2016)",
     headline:
@@ -1483,7 +1483,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "regression-of-the-third-prince",
     displayTitle: "Regression of the Third Prince",
     anilistIds: [194672],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Studio Inus (Story & Art), Jeong-Min Lee (Original Story)",
     publication: "KakaoPage / Tapas · Ongoing (2025–Present)",
     headline:
@@ -1538,7 +1538,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "who-made-me-a-princess",
     displayTitle: "Who Made Me a Princess",
     anilistIds: [107521],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Plutus (Story), Spoon (Art)",
     publication: "Ridibooks / Tapas / Seven Seas · Concluded (135 Chapters, 9 Volumes, 2017–2025)",
     headline:
@@ -1598,7 +1598,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "a-flame-reborn",
     displayTitle: "A Flame Reborn",
     anilistIds: [173233],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Pyeong Yang (Story), Seonggu (Art), Painkiller (Original Story)",
     publication: "Naver Webtoon / WEBTOON · Ongoing (2024–Present)",
     headline:
@@ -1653,7 +1653,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "dogulwang",
     displayTitle: "Tomb Raider King",
     anilistIds: [110462],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Yoonz (Story), 3B2S (Art), Sanjijiksong (Original Story)",
     publication: "KakaoPage / Tapas / Ize Press · Concluded (411 Chapters, 2019–2023)",
     headline:
@@ -1713,7 +1713,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "gwaeseuteu-jisangjuui",
     displayTitle: "QUESTISM",
     anilistIds: [140837],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Nu-Ni Yoo (Story), Tae-Wan (Art)",
     publication: "Naver Webtoon / WEBTOON · Concluded (174 Chapters, 2021–2025)",
     headline:
@@ -1773,7 +1773,7 @@ export const CRAWLED_EDITORIAL_PART_14: CuratedSeriesEntry[] = [
     slug: "blame-one-shot",
     displayTitle: "BLAME (1995 Prototype One-Shot)",
     anilistIds: [141020],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Tsutomu Nihei (Story & Art)",
     publication: "Monthly Afternoon / Vertical · Concluded (1 Chapter, 1995)",
     headline:

@@ -132,9 +132,9 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
     "datePublished": toIsoDate(guide.publishedAt, "2026-11-20T08:00:00+00:00"),
     "dateModified": toIsoDate(guide.lastVerified || guide.publishedAt, "2026-11-28T12:00:00+00:00"),
     "author": {
-      "@type": "Organization",
-      "name": "MangaPulse Media",
-      "url": SITE_URL,
+      "@type": "Person",
+      "name": guide.author || "Admin",
+      "url": `${SITE_URL}/about`,
     },
     "publisher": {
       "@type": "Organization",

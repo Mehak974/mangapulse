@@ -108,7 +108,7 @@ export function generateBookSchema(manga: MangaItem, extra?: BookSchemaExtra) {
         ? {
             "@type": "Review",
             name: extra.reviewHeadline || `${manga.displayTitle} Manga Review`,
-            author: { "@type": "Person", name: extra.reviewerName || "Mehak Iqbal" },
+            author: { "@type": "Person", name: extra.reviewerName || "Admin" },
             reviewBody: extra.reviewBody,
           }
         : undefined,

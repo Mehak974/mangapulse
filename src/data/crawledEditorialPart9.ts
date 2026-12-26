@@ -5,7 +5,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "noragami-stray-god",
     displayTitle: "Noragami: Stray God",
     anilistIds: [54692],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Adachitoka (Story & Art), Alethea Nibley (English), Athena Nibley (English)",
     publication: "Monthly Shonen Magazine / Kodansha USA · Concluded (109 Chapters, 27 Volumes, 2010–2024)",
     headline:
@@ -64,7 +64,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "infatuation-unwanted",
     displayTitle: "Infatuation Unwanted",
     anilistIds: [133937],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Gliese (Story), Pareto (Art)",
     publication: "POCKET COMICS · Concluded (110 Chapters, 2021–2023)",
     headline:
@@ -122,7 +122,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "brother-knows-best",
     displayTitle: "Brother Knows Best",
     anilistIds: [149110],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Kidari Studio (Story & Art), Hyla (Original Story)",
     publication: "Tapas · Concluded (91 Chapters, 2022–2024)",
     headline:
@@ -180,7 +180,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "black-clover-one-shot",
     displayTitle: "Black Clover (2014 Prototype One-Shot)",
     anilistIds: [114652],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Yuuki Tabata (Story & Art)",
     publication: "Jump NEXT!! (2014 Vol. 2) · One-Shot Prototype (1 Chapter, 2014)",
     headline:
@@ -228,7 +228,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "lets-hide-my-little-brother",
     displayTitle: "Let's Hide My Little Brother",
     anilistIds: [139583],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Ja-Mok (Story), Ji Ho (Art), Ji-Hu Chae (Original Story)",
     publication: "Lezhin / KakaoPage · Concluded (107 Chapters, 2021–2025)",
     headline:
@@ -286,7 +286,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "taming-my-villainous-little-brother",
     displayTitle: "Taming My Villainous Little Brother",
     anilistIds: [151461],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Apple (Art), Tam-Mi An (Original Story)",
     publication: "Tapas · Concluded (92 Chapters, 2022–2024)",
     headline:
@@ -344,7 +344,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "the-academys-undercover-professor",
     displayTitle: "The Academy's Undercover Professor",
     anilistIds: [150836],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Tana (Story), WAG (Art), sayren (Original Story)",
     publication: "WEBTOON · Concluded (168 Chapters, 2022–2026)",
     headline:
@@ -402,7 +402,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "the-viridescent-tiara",
     displayTitle: "The Viridescent Tiara",
     anilistIds: [125658],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Sak (Story), Binu (Art), Siya (Original Story)",
     publication: "Tapas · Ongoing (2020–Present)",
     headline:
@@ -460,7 +460,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "devilman",
     displayTitle: "Devilman",
     anilistIds: [31474],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Go Nagai (Story & Art), Adrienne Beck (English), Zack Davisson (English)",
     publication: "Weekly Shonen Magazine / Seven Seas · Concluded (53 Chapters, 5 Volumes, 1972–1973)",
     headline:
@@ -518,7 +518,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "fire-punch",
     displayTitle: "Fire Punch",
     anilistIds: [87170],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Tatsuki Fujimoto (Story & Art)",
     publication: "Shonen Jump+ / Viz Media · Concluded (83 Chapters, 8 Volumes, 2016–2018)",
     headline:
@@ -576,7 +576,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "a-bitter-fruit",
     displayTitle: "A Bitter Fruit",
     anilistIds: [32310],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Shiuko Kano (Story & Art)",
     publication: "Japan Anthology Tankobon · Concluded (4 Chapters, 1 Volume, 2000)",
     headline:
@@ -629,7 +629,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "suteki-tantei-labyrinth",
     displayTitle: "Suteki Tantei Labyrinth",
     anilistIds: [46766],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Satoru Akahori (Story), Seiji Wakayama (Art)",
     publication: "Magazine Special (Kodansha) · Concluded (32 Chapters, 8 Volumes, 2006–2008)",
     headline:
@@ -687,7 +687,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "toilet-bound-hanako-kun",
     displayTitle: "Toilet-Bound Hanako-kun",
     anilistIds: [98842],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "AidaIro (Story & Art), Alethea Nibley (English)",
     publication: "Monthly GFantasy / Yen Press & Manga UP! · Ongoing (2014–Present)",
     headline:
@@ -745,7 +745,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "kill-the-dragon",
     displayTitle: "Kill the Dragon",
     anilistIds: [149624],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Hyeon-Ga (Story), Miss Ji-Su (Art), Baeksugwijok (Original Story)",
     publication: "WEBTOON · Concluded (171 Chapters, 2022–2025)",
     headline:
@@ -803,7 +803,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "reincarnated-as-a-sword",
     displayTitle: "Reincarnated as a Sword",
     anilistIds: [97466],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Yuu Tanaka (Story), Ruroo (Illustration), Michael Rachmat (English)",
     publication: "GC Novels / Seven Seas Entertainment (Airship) · Ongoing Light Novel (2016–Present)",
     headline:
@@ -861,7 +861,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "snow-white-with-the-red-hair",
     displayTitle: "Snow White with the Red Hair",
     anilistIds: [34571],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Sorata Akizuki (Story & Art), Caleb Cook (English)",
     publication: "LaLa / Viz Media (Shojo Beat) · Ongoing (2006–Present)",
     headline:
@@ -919,7 +919,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "joeui-papyeon",
     displayTitle: "Joeui Papyeon",
     anilistIds: [140410],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Seung-Chan Lee (Story & Art)",
     publication: "Naver Webtoon · Concluded (31 Chapters, 2013–2014)",
     headline:
@@ -972,7 +972,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "suzuka",
     displayTitle: "Suzuka",
     anilistIds: [30430],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Kouji Seo (Story & Art)",
     publication: "Weekly Shonen Magazine / Kodansha USA · Concluded (166 Chapters, 18 Volumes, 2004–2007)",
     headline:
@@ -1030,7 +1030,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "overlord",
     displayTitle: "Overlord",
     anilistIds: [85976],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Kugane Maruyama (Story), so-bin (Illustration), Andrew Cunningham (English)",
     publication: "Enterbrain / Yen Press · Ongoing Light Novel (18 Volumes Planned, 2012–Present)",
     headline:
@@ -1088,7 +1088,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "detective-conan",
     displayTitle: "Detective Conan",
     anilistIds: [31061],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Gosho Aoyama (Story & Art)",
     publication: "Weekly Shonen Sunday / Viz Media · Ongoing (1994–Present)",
     headline:
@@ -1146,7 +1146,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "daytime-shooting-star",
     displayTitle: "Daytime Shooting Star",
     anilistIds: [57231],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Mika Yamamori (Story & Art), JN Productions (English)",
     publication: "Margaret / Viz Media (Shojo Beat) · Concluded (86 Chapters, 12 Volumes, 2011–2014)",
     headline:
@@ -1204,7 +1204,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "level-up-with-the-gods",
     displayTitle: "Level Up with the Gods",
     anilistIds: [138222],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "O-Hyeon (Story & Art), Heugain (Original Story)",
     publication: "Tapas · Ongoing (2021–Present)",
     headline:
@@ -1262,7 +1262,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "medaka-box",
     displayTitle: "Medaka Box",
     anilistIds: [43949],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "NISIOISIN (Story), Akira Akatsuki (Art)",
     publication: "Weekly Shonen Jump · Concluded (194 Chapters, 22 Volumes, 2009–2013)",
     headline:
@@ -1320,7 +1320,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "akdang-daegongnimui-gwihadigwihan-yeodongsaeng",
     displayTitle: "Akdang Daegongnimui Gwihadigwihan Yeodongsaeng",
     anilistIds: [121332],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "LUNAHENG (Art), Dob (Art), Eclair (Original Story)",
     publication: "KakaoPage Promo One-Shot · Concluded (1 Chapter, 2020)",
     headline:
@@ -1368,7 +1368,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "aoku-somero",
     displayTitle: "Aoku Somero",
     anilistIds: [139488],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Miyato Sakurai (Story & Art)",
     publication: "Magazine Pocket (Kodansha) · Ongoing (2021–Present)",
     headline:
@@ -1426,7 +1426,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "i-want-to-end-this-love-game",
     displayTitle: "I Want to End This Love Game",
     anilistIds: [143031],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Yuuki Doumoto (Story & Art), Aleria Amaral (English)",
     publication: "Sunday Webry / Viz Media · Ongoing (2021–Present)",
     headline:
@@ -1484,7 +1484,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "takou-no-koori-hime-wo-tasuketara-otomodachi-kara-hajimeru-koto-ni-narimashita",
     displayTitle: "Takou no Koori-hime wo Tasuketara, Otomodachi kara Hajimeru Koto ni Narimashita",
     anilistIds: [183872],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Wanda Kuro (Story & Art), Hiryuu Satsuki (Original Story), Misumi (Character Design)",
     publication: "Alive+ (Kadokawa) · Ongoing (2024–Present)",
     headline:
@@ -1537,7 +1537,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "an-extra-stole-the-male-leads",
     displayTitle: "An Extra Stole the Male Leads",
     anilistIds: [176763],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Choelotte (Story), lattefoam (Art), Choam (Original Story)",
     publication: "Tapas · Ongoing (2023–Present)",
     headline:
@@ -1590,7 +1590,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "copycat",
     displayTitle: "COPYCAT",
     anilistIds: [205558],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Carnby Kim (Story), Yeong-Chan Hwang (Art)",
     publication: "WEBTOON · Ongoing (2026–Present)",
     headline:
@@ -1638,7 +1638,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "tyrant-of-the-tower-defense-game",
     displayTitle: "Tyrant of the Tower Defense Game",
     anilistIds: [153513],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Hajeong (Story), Gyong (Art), Eun-Garam Ryu (Original Story)",
     publication: "Tappytoon · Ongoing (2022–Present)",
     headline:
@@ -1696,7 +1696,7 @@ export const CRAWLED_EDITORIAL_PART_9: CuratedSeriesEntry[] = [
     slug: "dungeon-majesty",
     displayTitle: "Dungeon Majesty",
     anilistIds: [107087],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Studio Ramda (Story & Art), Jae-Hoo Park (Original Story)",
     publication: "Tappytoon · Concluded (151 Chapters, 2017–2023)",
     headline:

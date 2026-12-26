@@ -5,7 +5,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "a-good-day-to-be-a-dog",
     displayTitle: "A Good Day to be a Dog",
     anilistIds: [102259],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Hye Lee (Story & Art)",
     publication: "WEBTOON · Concluded (92 Chapters, 9 Volumes, 2017–2019)",
     headline:
@@ -64,7 +64,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "suppose-a-kid-from-the-last-dungeon-boonies-moved-to-a-starter-town",
     displayTitle: "Suppose a Kid from the Last Dungeon Boonies Moved to a Starter Town",
     anilistIds: [100311],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Hajime Fusemachi (Story & Art), Toshio Satou (Original Story), Nao Watanuki (Character Design)",
     publication: "Gangan Online / Square Enix Manga · Concluded (52 Chapters, 12 Volumes, 2017–2023)",
     headline:
@@ -123,7 +123,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "claymore",
     displayTitle: "Claymore",
     anilistIds: [30583],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Norihiro Yagi (Story & Art)",
     publication: "Monthly Shonen Jump / Jump SQ / Viz Media · Concluded (159 Chapters, 27 Volumes, 2001–2014)",
     headline:
@@ -187,7 +187,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "zodiac-pi",
     displayTitle: "Zodiac P.I.",
     anilistIds: [30190],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Natsumi Andou (Story & Art)",
     publication: "Nakayoshi / Tokyopop · Concluded (26 Chapters, 4 Volumes, 2001–2002)",
     headline:
@@ -241,7 +241,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "my-little-monster",
     displayTitle: "My Little Monster",
     anilistIds: [43702],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Robico (Story & Art)",
     publication: "Dessert / Kodansha USA · Concluded (69 Chapters, 13 Volumes, 2008–2013)",
     headline:
@@ -305,7 +305,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "downpour",
     displayTitle: "Downpour",
     anilistIds: [125866],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Pal-I Chae (Original Story), Joo-Ah Seo (Art S1), DSU (Art S2)",
     publication: "Ridibooks / Tapas · Concluded (58 Chapters, 2020–2022)",
     headline:
@@ -359,7 +359,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "study-group",
     displayTitle: "Study Group",
     anilistIds: [110472],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Hyeong-Uk Sin (Story), Seungyeon Ryu (Art)",
     publication: "WEBTOON · Ongoing (2019–Present)",
     headline:
@@ -418,7 +418,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "i-shall-master-this-family",
     displayTitle: "I Shall Master This Family!",
     anilistIds: [130429],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Mon (Story & Art), Roah Kim (Original Story)",
     publication: "KakaoPage / Tapas / Ize Press · Ongoing (2021–Present)",
     headline:
@@ -477,7 +477,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "the-world-after-the-fall",
     displayTitle: "The World After the Fall",
     anilistIds: [144957],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "S-Cynan (Story), Eondedeu Gamja (Art), Singsyong (Original Story)",
     publication: "WEBTOON / Ize Press · Ongoing (2022–Present)",
     headline:
@@ -536,7 +536,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "pick-me-up",
     displayTitle: "Pick Me Up",
     anilistIds: [159441],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "U-Ne Cho (Story), Wasakbasak (Art), Hermod (Original Story)",
     publication: "KakaoPage / Tapas · Ongoing (2022–Present)",
     headline:
@@ -595,7 +595,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "wind-breaker",
     displayTitle: "Wind Breaker",
     anilistIds: [86099],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Yong-Seok Jo (Story & Art)",
     publication: "WEBTOON · Cancelled at 554 Chapters (2013–2025)",
     headline:
@@ -654,7 +654,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "black-clover",
     displayTitle: "Black Clover",
     anilistIds: [86123],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Yuuki Tabata (Story & Art)",
     publication: "Weekly Shonen Jump / Jump GIGA / Viz Media · Concluded (392 Chapters, 38 Volumes, 2015–2026)",
     headline:
@@ -713,7 +713,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "the-summer-you-were-there",
     displayTitle: "The Summer You Were There",
     anilistIds: [117620],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Yuama (Story & Art)",
     publication: "Comic Yuri Hime / Seven Seas Entertainment · Concluded (32 Chapters, 6 Volumes, 2020–2024)",
     headline:
@@ -772,7 +772,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "blue-box",
     displayTitle: "Blue Box",
     anilistIds: [132182],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Kouji Miura (Story & Art)",
     publication: "Weekly Shonen Jump / Viz Media · Concluded (250 Chapters, 28 Volumes, 2021–2026)",
     headline:
@@ -836,7 +836,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "ajin-demi-human",
     displayTitle: "Ajin: Demi-Human",
     anilistIds: [79865],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Gamon Sakurai (Story & Art), Tsuina Miura (Story Vol. 1)",
     publication: "good! Afternoon / Kodansha USA · Concluded (99 Chapters, 17 Volumes, 2012–2021)",
     headline:
@@ -895,7 +895,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "pandora-hearts",
     displayTitle: "Pandora Hearts",
     anilistIds: [33031],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Jun Mochizuki (Story & Art)",
     publication: "Monthly GFantasy / Yen Press · Concluded (107 Chapters, 24 Volumes, 2006–2015)",
     headline:
@@ -959,7 +959,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "biomega",
     displayTitle: "Biomega",
     anilistIds: [31409],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Tsutomu Nihei (Story & Art)",
     publication: "Ultra Jump / Viz Media · Concluded (42 Chapters, 6 Volumes, 2004–2009)",
     headline:
@@ -1018,7 +1018,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "homunculus",
     displayTitle: "Homunculus",
     anilistIds: [30936],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Hideo Yamamoto (Story & Art)",
     publication: "Big Comic Spirits / Seven Seas Entertainment · Concluded (166 Chapters, 15 Volumes, 2003–2011)",
     headline:
@@ -1077,7 +1077,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "yotsuba",
     displayTitle: "Yotsuba&!",
     anilistIds: [30104],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Kiyohiko Azuma (Story & Art)",
     publication: "Monthly Comic Dengeki Daioh / Yen Press · Ongoing (2003–Present)",
     headline:
@@ -1136,7 +1136,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "nana",
     displayTitle: "Nana",
     anilistIds: [30028],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Ai Yazawa (Story & Art)",
     publication: "Cookie / Viz Media · Indefinite Hiatus Since 2009 (Vol. 21)",
     headline:
@@ -1195,7 +1195,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "the-case-study-of-vanitas",
     displayTitle: "The Case Study of Vanitas",
     anilistIds: [86568],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Jun Mochizuki (Story & Art)",
     publication: "Monthly Gangan Joker / Yen Press · Ongoing Irregularly (2015–Present)",
     headline:
@@ -1254,7 +1254,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "sss-class-revival-hunter",
     displayTitle: "SSS-Class Revival Hunter",
     anilistIds: [128067],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Neida (Story), Bill K (Art), No-A Sin (Original Story)",
     publication: "KakaoPage / Tapas / Ize Press · Ongoing (2020–Present)",
     headline:
@@ -1313,7 +1313,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "look-back",
     displayTitle: "Look Back",
     anilistIds: [136807],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Tatsuki Fujimoto (Story & Art)",
     publication: "Shonen Jump+ / Viz Media / MANGA Plus · 1-Chapter One-Shot (143 Pages, 2021)",
     headline:
@@ -1372,7 +1372,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "haikyu",
     displayTitle: "Haikyu!!",
     anilistIds: [65243],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Haruichi Furudate (Story & Art)",
     publication: "Weekly Shonen Jump / Viz Media · Concluded (404 Chapters, 45 Volumes, 2012–2020)",
     headline:
@@ -1436,7 +1436,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "the-fragrant-flower-blooms-with-dignity",
     displayTitle: "The Fragrant Flower Blooms With Dignity",
     anilistIds: [140475],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Saka Mikami (Story & Art)",
     publication: "Magazine Pocket / Kodansha USA / K Manga · Ongoing (2021–Present)",
     headline:
@@ -1495,7 +1495,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "bleach",
     displayTitle: "Bleach",
     anilistIds: [30012],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Tite Kubo (Story & Art)",
     publication: "Weekly Shonen Jump / Viz Media · Concluded (706 Chapters, 74 Volumes, 2001–2016)",
     headline:
@@ -1559,7 +1559,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "nisekoi-false-love",
     displayTitle: "Nisekoi: False Love",
     anilistIds: [61499],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Naoshi Komi (Story & Art)",
     publication: "Weekly Shonen Jump / Viz Media · Concluded (240 Chapters, 25 Volumes, 2011–2016)",
     headline:
@@ -1618,7 +1618,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "witch-watch",
     displayTitle: "WITCH WATCH",
     anilistIds: [128896],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Kenta Shinohara (Story & Art)",
     publication: "Weekly Shonen Jump / Viz Media · Concluded (270 Chapters, 30 Volumes, 2021–2026)",
     headline:
@@ -1677,7 +1677,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "record-of-ragnarok",
     displayTitle: "Record of Ragnarok",
     anilistIds: [107098],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Shinya Umemura (Story), Takumi Fukui (Story), Azychika (Art)",
     publication: "Monthly Comic Zenon / Viz Media · Ongoing (2017–Present)",
     headline:
@@ -1736,7 +1736,7 @@ export const CRAWLED_EDITORIAL_PART_10: CuratedSeriesEntry[] = [
     slug: "deo-bokseo",
     displayTitle: "The Boxer",
     anilistIds: [119174],
-    authorName: "Mehak Iqbal",
+    authorName: "Admin",
     creators: "Ji-Hun Jeong (Story & Art)",
     publication: "WEBTOON / Ize Press · Concluded (133 Chapters, 13 Volumes, 2019–2022)",
     headline:

@@ -163,7 +163,7 @@ export default function AboutPage() {
           Editorial Standards &amp; Authorship
         </h2>
         <p className="text-xs sm:text-sm leading-relaxed text-[#94a1b5]">
-          MangaPulse&apos;s curated catalog (490+ series reviews) and long-form reading guides are overseen by Managing Editor <strong className="text-white">Mehak Iqbal</strong> and our editorial team. Every reviewed series page is written from scratch with a spoiler-free premise, an original critique highlighting strengths and pacing trade-offs, a verified arc/chapter map, anime-to-manga cutoff notes, and links strictly to authorized publishers rather than copied third-party blurbs.
+          MangaPulse&apos;s curated catalog (515+ series reviews) and long-form reading guides are overseen by Managing Editor <strong className="text-white">Admin</strong> and our editorial team. Every reviewed series page is written from scratch with a spoiler-free premise, an original critique highlighting strengths and pacing trade-offs, a verified arc/chapter map, anime-to-manga cutoff notes, and links strictly to authorized publishers rather than copied third-party blurbs.
         </p>
         <p className="text-xs leading-relaxed text-[#94a1b5]">
           Catalog entries without human-written reviews or admin-approved community descriptions remain excluded from search indexing (<code className="text-slate-300 bg-[#0c0e12] px-1 py-0.5 rounded">noindex</code>) and do not display advertisements.
