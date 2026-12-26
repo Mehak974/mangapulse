@@ -72,8 +72,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title = `${manga.displayTitle} Chapter ${chapterNum} Release Date & Countdown`;
     description = `Live countdown and verified release schedule for ${manga.displayTitle} Chapter ${chapterNum}. Check your local drop time across EST, PST, UTC & JST, break status, and official reading links.`;
   } else {
-    title = `${manga.displayTitle} Chapter ${chapterNum} Release Date & Countdown`;
-    description = `Confirmed release schedule and live worldwide countdown for ${manga.displayTitle} Chapter ${chapterNum} (${verified.cadenceText}) on ${verified.publisher || "authorized platforms"}.`;
+    title = `${manga.displayTitle} Serialization Status & Official Links`;
+    description = `Current publication status (${verified.cadenceText}) and authorized official reading links for ${manga.displayTitle} on ${verified.publisher || "licensed platforms"}.`;
   }
 
   return buildMetadata({
@@ -111,41 +111,50 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
   const airingTimestamp =
     verified.targetTimestamp ||
     manga.nextAiringChapter?.airingAt ||
-    Math.floor(Date.now() / 1000) + 86400 * 3;
+    null;
 
-  const releaseDateObj = new Date(airingTimestamp * 1000);
+  const hasConfirmedSchedule = Boolean(!isFinished && !isHiatus && airingTimestamp);
+  const releaseDateObj = airingTimestamp ? new Date(airingTimestamp * 1000) : null;
 
   const formatZone = (tz: string) =>
-    releaseDateObj.toLocaleString("en-US", {
-      timeZone: tz,
-      weekday: "long",
-      month: "short",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    releaseDateObj
+      ? releaseDateObj.toLocaleString("en-US", {
+          timeZone: tz,
+          weekday: "long",
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        })
+      : "";
 
   const formatDateOnly = (tz: string) =>
-    releaseDateObj.toLocaleDateString("en-US", {
-      timeZone: tz,
-      weekday: "long",
-      month: "short",
-      day: "numeric",
-    });
+    releaseDateObj
+      ? releaseDateObj.toLocaleDateString("en-US", {
+          timeZone: tz,
+          weekday: "long",
+          month: "short",
+          day: "numeric",
+        })
+      : "";
 
-  const formatUtcClock = releaseDateObj.toLocaleTimeString("en-US", {
-    timeZone: "UTC",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  });
+  const formatUtcClock = releaseDateObj
+    ? releaseDateObj.toLocaleTimeString("en-US", {
+        timeZone: "UTC",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      })
+    : "";
 
-  const formatEstClock = releaseDateObj.toLocaleTimeString("en-US", {
-    timeZone: "America/New_York",
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-  });
+  const formatEstClock = releaseDateObj
+    ? releaseDateObj.toLocaleTimeString("en-US", {
+        timeZone: "America/New_York",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      })
+    : "";
 
   const relatedTrackers = getFallbackMangaList()
     .filter((m) => m.id !== manga.id && m.status === "RELEASING" && Boolean(findCuratedSeries(m.slug, m.id)))
@@ -196,13 +205,15 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
       {/* Page Header */}
       <div className="space-y-2 border-b border-[#1e2430] pb-6">
         <div className="flex items-center gap-2">
-          <span className={`w-2 h-2 rounded-full ${isFinished ? "bg-emerald-500" : isHiatus ? "bg-amber-500" : "bg-blue-500"}`}></span>
+          <span className={`w-2 h-2 rounded-full ${isFinished ? "bg-emerald-500" : isHiatus ? "bg-amber-500" : hasConfirmedSchedule ? "bg-blue-500" : "bg-slate-400"}`}></span>
           <span className="font-mono text-[11px] uppercase tracking-wider text-[#94a1b5]">
             {isFinished
               ? "Series Completed & Concluded"
               : isHiatus
               ? "Official Publication Hiatus"
-              : "Confirmed Worldwide Simulpub Schedule"}
+              : hasConfirmedSchedule && verified.isVerifiedInDb
+              ? "Confirmed Worldwide Simulpub Schedule"
+              : "Ongoing Serialization Status"}
           </span>
         </div>
 
@@ -211,15 +222,19 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
             ? `${manga.displayTitle} — All Chapters Released`
             : isHiatus
             ? `${manga.displayTitle} — Publication Hiatus & Status`
-            : `${manga.displayTitle} Chapter ${chapterNum} Release Date & Countdown`}
+            : hasConfirmedSchedule
+            ? `${manga.displayTitle} Chapter ${chapterNum} Release Date & Countdown`
+            : `${manga.displayTitle} — Serialization Status & Reading Links`}
         </h1>
 
         <p className="text-xs sm:text-sm text-[#94a1b5] leading-relaxed">
           {isFinished
             ? `Official serialization for ${manga.displayTitle} has completed. Read all released chapters legally on authorized publisher platforms.`
             : isHiatus
-            ? `Official serialization for ${manga.displayTitle} is currently on hiatus. Read verified chapters and track status updates on official platforms.`
-            : `${manga.displayTitle} Chapter ${chapterNum} (${verified.cadenceText}) official digital release countdown and local timezone guide for ${verified.publisher || "authorized platforms"}.`}
+            ? `Official serialization for ${manga.displayTitle} is currently on hiatus. Read official chapters and track status updates on licensed platforms.`
+            : hasConfirmedSchedule
+            ? `${manga.displayTitle} Chapter ${chapterNum} (${verified.cadenceText}) digital release countdown and local timezone guide for ${verified.publisher || "authorized platforms"}.`
+            : `Current publication status and authorized legal reading directory for ${manga.displayTitle} (${verified.publisher || "authorized platforms"}).`}
         </p>
       </div>
 
@@ -248,11 +263,15 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
             </>
           ) : isHiatus ? (
             <>
-              <strong>{manga.displayTitle}</strong> is currently on a verified publication hiatus. Existing canon chapters up to <strong>Chapter {verified.latestChapter || manga.chapters || "latest"}</strong> remain available on authorized platforms including <strong>{verified.publisher || "licensed publisher storefronts"}</strong> while the publisher prepares the next release schedule.
+              <strong>{manga.displayTitle}</strong> is currently on a publication hiatus. Existing canon chapters up to <strong>Chapter {verified.latestChapter || manga.chapters || "latest"}</strong> remain available on authorized platforms including <strong>{verified.publisher || "licensed publisher storefronts"}</strong> while the publisher prepares the next release schedule.
+            </>
+          ) : hasConfirmedSchedule ? (
+            <>
+              <strong>{manga.displayTitle} Chapter {chapterNum}</strong> is scheduled for simultaneous worldwide release on <strong>{formatDateOnly("UTC")}</strong> at <strong>{formatUtcClock} UTC</strong> ({formatEstClock} EST / {manga.countryOfOrigin === "KR" ? "00:00 KST" : "00:00 JST"} next day). The official digital simulpub is distributed by <strong>{verified.publisher || (manga.countryOfOrigin === "KR" ? "LINE Webtoon / Tapas" : "authorized publisher platforms")}</strong>.
             </>
           ) : (
             <>
-              <strong>{manga.displayTitle} Chapter {chapterNum}</strong> is scheduled for simultaneous worldwide release on <strong>{formatDateOnly("UTC")}</strong> at <strong>{formatUtcClock} UTC</strong> ({formatEstClock} EST / {manga.countryOfOrigin === "KR" ? "00:00 KST" : "00:00 JST"} next day). The official digital simulpub is distributed by <strong>{verified.publisher || (manga.countryOfOrigin === "KR" ? "LINE Webtoon / Tapas" : "authorized publisher platforms")}</strong>.
+              <strong>{manga.displayTitle}</strong> is currently listed as ongoing, and no confirmed publisher timestamp is available for the next chapter yet. Rather than displaying an unverified countdown clock, check the licensed publishers listed below for official release updates.
             </>
           )}
         </p>
@@ -274,10 +293,10 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
             Official Publication Hiatus
           </div>
           <p className="text-xs text-[#94a1b5] max-w-lg mx-auto">
-            {manga.displayTitle} is currently on an official publication hiatus. Verified chapters up to Chapter {manga.chapters || "latest"} are available on authorized platforms below. The next release date will be updated once officially confirmed by the publisher.
+            {manga.displayTitle} is currently on an official publication hiatus. Published chapters up to Chapter {manga.chapters || "latest"} are available on authorized platforms below. The next release date will be updated once officially confirmed by the publisher.
           </p>
         </div>
-      ) : (
+      ) : hasConfirmedSchedule && airingTimestamp ? (
         <CountdownTimer
           targetTimestamp={airingTimestamp}
           chapterNumber={typeof chapterNum === "number" ? chapterNum : undefined}
@@ -285,10 +304,19 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
           sourcePublisher={verified.publisher}
           isVerified={verified.isVerifiedInDb}
         />
+      ) : (
+        <div className="surface-card rounded-xl p-6 border border-[#2a3344] bg-[#13171f] text-center space-y-2">
+          <div className="inline-block px-3 py-1 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 font-bold text-sm">
+            Ongoing Series — Next Date Pending
+          </div>
+          <p className="text-xs text-[#94a1b5] max-w-lg mx-auto">
+            MangaPulse only displays countdown timers backed by confirmed publisher schedules. Use the official links below to follow {manga.displayTitle} directly on licensed platforms.
+          </p>
+        </div>
       )}
 
-      {/* Complete Worldwide Timezone Schedule Table (Releasing series only) */}
-      {!isFinished && !isHiatus && (
+      {/* Complete Worldwide Timezone Schedule Table (Confirmed ongoing schedules only) */}
+      {hasConfirmedSchedule && (
         <div className="surface-card rounded-xl p-5 border border-[#2a3344] space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-[#1e2430]">
             <div className="flex items-center gap-2">

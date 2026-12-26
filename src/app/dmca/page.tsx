@@ -62,8 +62,7 @@ export default function DmcaPage() {
         <ul className="list-disc pl-5 space-y-1 text-xs">
           <li><strong>Entity:</strong> MangaPulse Media</li>
           <li><strong>Designated Agent:</strong> Copyright Compliance Department</li>
-          <li><strong>Primary Email:</strong> <a href="mailto:legal@mangapulse.co" className="text-blue-400 hover:underline">legal@mangapulse.co</a></li>
-          <li><strong>Secondary Notices:</strong> <a href="mailto:dmca@mangapulse.co" className="text-blue-400 hover:underline">dmca@mangapulse.co</a></li>
+          <li><strong>Primary Contact Email:</strong> <a href="mailto:contact@mangapulse.co" className="text-blue-400 hover:underline">contact@mangapulse.co</a></li>
           <li><strong>Web Inquiry:</strong> <Link href="/contact" className="text-blue-400 hover:underline">mangapulse.co/contact</Link></li>
         </ul>
 
@@ -76,15 +75,15 @@ export default function DmcaPage() {
           <div className="flex items-center gap-3">
             <Mail className="w-5 h-5 text-blue-400 shrink-0" />
             <div>
-              <p className="text-xs font-mono uppercase text-[#5e6b82]">Designated DMCA Agent Email</p>
-              <p className="text-sm font-bold text-white">legal@mangapulse.co</p>
+              <p className="text-xs font-mono uppercase text-[#5e6b82]">Designated DMCA &amp; Contact Email</p>
+              <p className="text-sm font-bold text-white">contact@mangapulse.co</p>
             </div>
           </div>
           <div className="flex items-center gap-3 sm:border-l sm:border-[#1e2430] sm:pl-4">
             <Mail className="w-5 h-5 text-emerald-400 shrink-0" />
             <div>
-              <p className="text-xs font-mono uppercase text-[#5e6b82]">Automated Notices & Inquiries</p>
-              <p className="text-sm font-bold text-white">dmca@mangapulse.co</p>
+              <p className="text-xs font-mono uppercase text-[#5e6b82]">Direct Inquiries</p>
+              <Link href="/contact" className="text-sm font-bold text-blue-400 hover:underline">mangapulse.co/contact</Link>
             </div>
           </div>
         </div>

@@ -227,14 +227,24 @@ export default async function MangaDetailPage({ params }: PageProps) {
               <div className="flex justify-between">
                 <span className="text-[#94a1b5]">Format</span>
                 <span className="font-semibold text-white">
-                  {manga.countryOfOrigin === "KR" ? "Manhwa (Webtoon)" : "Manga (Print & Digital)"}
+                  {manga.countryOfOrigin === "KR"
+                    ? "Manhwa (Webtoon)"
+                    : manga.countryOfOrigin === "CN" || manga.countryOfOrigin === "TW"
+                    ? "Manhua (Digital Comics)"
+                    : "Manga (Print & Digital)"}
                 </span>
               </div>
 
               <div className="flex justify-between">
                 <span className="text-[#94a1b5]">Country</span>
                 <span className="font-semibold text-white">
-                  {manga.countryOfOrigin === "KR" ? "South Korea" : "Japan"}
+                  {manga.countryOfOrigin === "KR"
+                    ? "South Korea"
+                    : manga.countryOfOrigin === "CN"
+                    ? "China"
+                    : manga.countryOfOrigin === "TW"
+                    ? "Taiwan"
+                    : "Japan"}
                 </span>
               </div>
 

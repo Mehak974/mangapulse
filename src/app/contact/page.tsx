@@ -101,10 +101,10 @@ export default function ContactPage() {
             Account assistance, bug reports, countdown discrepancies, and tracker sync support.
           </p>
           <a
-            href="mailto:support@mangapulse.co"
+            href="mailto:contact@mangapulse.co"
             className="text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 block pt-1 break-all"
           >
-            support@mangapulse.co
+            contact@mangapulse.co
           </a>
         </div>
 
@@ -118,10 +118,10 @@ export default function ContactPage() {
             Formal rights holder takedown notices, publisher verification, and licensing queries.
           </p>
           <a
-            href="mailto:dmca@mangapulse.co"
+            href="mailto:contact@mangapulse.co"
             className="text-xs font-mono font-semibold text-amber-400 hover:text-amber-300 block pt-1 break-all"
           >
-            dmca@mangapulse.co
+            contact@mangapulse.co
           </a>
         </div>
       </div>

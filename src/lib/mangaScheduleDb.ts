@@ -1540,24 +1540,7 @@ export function getVerifiedSchedule(
     };
   }
 
-  // For releasing series, calculate deterministic schedule
-  const dropDay = (id || 0) % 7;
-  const now = new Date();
-  const currentUTCDay = now.getUTCDay();
-  const currentUTCHour = now.getUTCHours();
-  let daysUntil = (dropDay - currentUTCDay + 7) % 7;
-  if (daysUntil === 0 && currentUTCHour >= 15) {
-    daysUntil = 7;
-  }
-
-  const targetDate = new Date(now);
-  targetDate.setUTCDate(targetDate.getUTCDate() + daysUntil);
-  targetDate.setUTCHours(15, 0, 0, 0);
-
-  if (targetDate.getTime() <= now.getTime()) {
-    targetDate.setUTCDate(targetDate.getUTCDate() + 7);
-  }
-
+  // No verified drop schedule yet — do not fabricate an id % 7 countdown date
   const estimatedCurrent = totalChapters || 0;
 
   return {
@@ -1566,9 +1549,9 @@ export function getVerifiedSchedule(
     isVerifiedInDb: false,
     latestChapter: estimatedCurrent,
     nextChapter: estimatedCurrent > 0 ? estimatedCurrent + 1 : 0,
-    targetTimestamp: Math.floor(targetDate.getTime() / 1000),
-    magazine: "Weekly Serialization",
-    cadenceText: "Weekly Simulpub",
-    publisher: "Official Licensed Platform",
+    targetTimestamp: null,
+    magazine: "Official Serialization",
+    cadenceText: "Ongoing Serialization",
+    publisher: "Authorized Digital & Print Retailers",
   };
 }

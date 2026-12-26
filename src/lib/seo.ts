@@ -99,7 +99,14 @@ export function generateBookSchema(manga: MangaItem, extra?: BookSchemaExtra) {
       alternateName: manga.title.romaji || manga.title.native || undefined,
       description: manga.description || `Official release tracker and publisher directory for ${manga.displayTitle}.`,
       image: manga.coverImage.extraLarge || manga.coverImage.large,
-      inLanguage: manga.countryOfOrigin === "JP" ? "ja" : manga.countryOfOrigin === "KR" ? "ko" : "en",
+      inLanguage:
+        manga.countryOfOrigin === "JP"
+          ? "ja"
+          : manga.countryOfOrigin === "KR"
+          ? "ko"
+          : manga.countryOfOrigin === "CN" || manga.countryOfOrigin === "TW"
+          ? "zh"
+          : "en",
       numberOfPages: manga.chapters ? `${manga.chapters} chapters` : undefined,
       genre: manga.genres,
       author: extra?.creators ? { "@type": "Person", name: extra.creators } : undefined,
@@ -295,7 +302,7 @@ export function generateFaqSchema(manga: MangaItem, options?: CountdownSchemaOpt
         },
         {
           question: `Where can I read all chapters of ${manga.displayTitle} legally?`,
-          answer: `You can read ${manga.displayTitle} legally across authorized publishing partners including ${pub}, book retailers, and verified digital manga storefronts with zero scans or piracy.`,
+          answer: `You can read ${manga.displayTitle} legally across authorized publishing partners including ${pub} and licensed digital or print retailers with zero scans or piracy.`,
         },
         {
           question: `Will there be any sequel or side stories for ${manga.displayTitle}?`,
@@ -306,33 +313,35 @@ export function generateFaqSchema(manga: MangaItem, options?: CountdownSchemaOpt
     ? [
         {
           question: `Is ${manga.displayTitle} on hiatus or delayed?`,
-          answer: `Yes, official serialization for ${manga.displayTitle} is currently on a scheduled publication hiatus. Verified chapters up to Chapter ${manga.chapters || "latest"} remain available on licensed platforms.`,
+          answer: `Yes, official serialization for ${manga.displayTitle} is currently on a publication hiatus. Published chapters up to Chapter ${manga.chapters || "latest"} remain available on licensed platforms.`,
         },
         {
           question: `When will ${manga.displayTitle} resume publication?`,
-          answer: `The publisher has not yet announced a definitive resumption date. MangaPulse tracks official editorial announcements and updates the countdown clock immediately upon publisher confirmation.`,
+          answer: `The publisher has not yet announced a definitive resumption date. MangaPulse tracks official publisher announcements and updates the schedule once confirmed.`,
         },
         {
-          question: `Where can I read verified chapters of ${manga.displayTitle}?`,
-          answer: `Verified canon chapters are officially distributed through authorized platforms including ${pub}.`,
+          question: `Where can I read official chapters of ${manga.displayTitle}?`,
+          answer: `Official canon chapters are distributed through authorized platforms including ${pub}.`,
         },
       ]
     : [
         {
           question: `When does ${manga.displayTitle} Chapter ${ch} release?`,
-          answer: `${manga.displayTitle} Chapter ${ch} is scheduled for simultaneous worldwide release on ${releaseDateText} at ${releaseClockText} via ${pub}.`,
+          answer: formatted
+            ? `${manga.displayTitle} Chapter ${ch} is scheduled for release on ${releaseDateText} at ${releaseClockText} via ${pub}.`
+            : `No exact publisher release date is confirmed yet for the next chapter of ${manga.displayTitle}. Check authorized platforms including ${pub} for updates.`,
         },
         {
-          question: `Where can I read ${manga.displayTitle} Chapter ${ch} legally for free?`,
-          answer: `Official simulpub platforms such as Shueisha's MANGA Plus, Viz Media, and authorized digital partners make the latest new chapters available for free reading with zero subscription required.`,
+          question: `Where can I read ${manga.displayTitle} Chapter ${ch} legally?`,
+          answer: `Authorized publisher apps and digital portals including ${pub} distribute official chapters directly from the rights holders.`,
         },
         {
           question: `What is the release schedule cadence for ${manga.displayTitle}?`,
-          answer: `${manga.displayTitle} follows a verified ${options?.cadenceText || "weekly"} release cadence on ${pub}. Any announced creative breaks or holiday delays update automatically on the MangaPulse live countdown.`,
+          answer: `${manga.displayTitle} follows a ${options?.cadenceText || "scheduled"} release cadence on ${pub}. Announced creative breaks or holiday delays update on MangaPulse when confirmed by the publisher.`,
         },
         {
           question: `Why should readers choose official simulpubs over fan scanlations?`,
-          answer: `Official simulpubs on licensed platforms guarantee high-resolution original digital raster artwork, verified professional translations, zero malware/popunder advertisements, and direct royalties to the original creators.`,
+          answer: `Official simulpubs on licensed platforms guarantee high-resolution artwork, professional translations, clean reading interfaces, and direct support for original creators.`,
         },
       ];
 

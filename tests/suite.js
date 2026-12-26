@@ -188,6 +188,7 @@ for (const reqId of ["86123", "107098", "117460", "97553"]) {
 }
 assert.ok(schedSrc.includes("nextChapter: 1203"), "One Piece schedule must point to Ch. 1203");
 assert.ok(!schedSrc.includes('"Official Publisher"'), "Fallback must not emit placeholder 'Official Publisher'");
+assert.ok(!schedSrc.includes("(id || 0) % 7"), "Uncatalogued fallback must not fabricate id % 7 countdowns");
 const officialLinksSrc = fs.readFileSync("src/lib/officialLinks.ts", "utf8");
 assert.ok(officialLinksSrc.includes("isChinese"), "officialLinks must distinguish CN manhua from JP manga");
 const actionsSrc = fs.readFileSync("src/components/OfficialActions.tsx", "utf8");

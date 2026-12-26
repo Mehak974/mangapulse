@@ -56,12 +56,7 @@ export async function POST(req: NextRequest) {
     }
 
     // 2. Direct email forwarding via Resend (if configured)
-    let toEmail = "contact@mangapulse.co";
-    if (category.includes("dmca") || category.includes("legal") || category.includes("copyright")) {
-      toEmail = "dmca@mangapulse.co";
-    } else if (category.includes("support") || category.includes("tech") || category.includes("bug")) {
-      toEmail = "support@mangapulse.co";
-    }
+    const toEmail = "contact@mangapulse.co";
 
     const apiKey = process.env.RESEND_API_KEY;
     if (apiKey) {
