@@ -135,8 +135,8 @@ export function generateBookSchema(manga: MangaItem, extra?: BookSchemaExtra) {
         {
           "@type": "ListItem",
           position: 2,
-          name: "Browse Directory",
-          item: `${SITE_URL}/browse`,
+          name: "Trending Directory",
+          item: `${SITE_URL}/trending`,
         },
         {
           "@type": "ListItem",
@@ -190,6 +190,85 @@ export function formatCountdownSnippetTimes(timestampSec?: number | null) {
         minute: "2-digit",
         hour12: true,
       }) + " ET",
+  };
+}
+
+export interface SeriesFaqItem {
+  question: string;
+  answer: string;
+}
+
+/**
+ * Builds factual, series-specific Q&A items for both visible AEO blocks and FAQPage JSON-LD
+ * on curated /manga/[slug] pages so search engines and AI systems extract matching answers.
+ */
+export function buildSeriesFaqItems(params: {
+  title: string;
+  chapters?: number | null;
+  volumes?: number | null;
+  statusHistory?: string | null;
+  startHere?: string | null;
+  simulpubGuide?: string | null;
+  isFinished?: boolean;
+  isHiatus?: boolean;
+  publisher?: string | null;
+}): SeriesFaqItem[] {
+  const { title, chapters, volumes, statusHistory, startHere, simulpubGuide, isFinished, isHiatus, publisher } = params;
+  const countParts: string[] = [];
+  if (chapters) countParts.push(`${chapters} chapters`);
+  if (volumes) countParts.push(`${volumes} volumes`);
+  const countText = countParts.length > 0 ? countParts.join(" across ") : null;
+
+  const faqs: SeriesFaqItem[] = [];
+
+  if (statusHistory || countText) {
+    const statusLabel = isFinished
+      ? "is officially completed"
+      : isHiatus
+        ? "is currently on publication hiatus"
+        : "is ongoing";
+    const baseAnswer = countText
+      ? `${title} ${statusLabel} with ${countText}.`
+      : `${title} ${statusLabel}.`;
+    const answer = statusHistory
+      ? (countText && !statusHistory.includes(String(chapters)) ? `${baseAnswer} ${statusHistory}` : statusHistory)
+      : baseAnswer;
+    faqs.push({
+      question: `How many chapters does ${title} have?`,
+      answer: answer.trim(),
+    });
+  }
+
+  if (startHere) {
+    faqs.push({
+      question: `Where should you start reading ${title} after the anime?`,
+      answer: startHere.trim(),
+    });
+  }
+
+  if (simulpubGuide || publisher) {
+    faqs.push({
+      question: `Where can you read ${title} legally?`,
+      answer: (simulpubGuide || `Official English releases for ${title} are available via ${publisher}.`).trim(),
+    });
+  }
+
+  return faqs;
+}
+
+export function generateSeriesFaqJsonLd(faqs: SeriesFaqItem[]) {
+  if (!faqs || faqs.length === 0) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.answer,
+      },
+    })),
   };
 }
 

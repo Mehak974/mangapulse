@@ -177,4 +177,15 @@ assert.strictEqual(VALID_MOD_ACTIONS.has("decline"), true);
 assert.strictEqual(VALID_MOD_ACTIONS.has("publish_without_review"), false);
 console.log("✔ Community description submission & moderation invariants passed.");
 
-console.log("\n All 8 test invariant suites passed successfully (0 errors).");
+// 9. SEO/AEO/GEO Structural Invariants
+const fs = require("fs");
+const seoSrc = fs.readFileSync("src/lib/seo.ts", "utf8");
+assert.ok(!seoSrc.includes('`${SITE_URL}/browse`'), "BreadcrumbList must not point to noindexed /browse");
+assert.ok(seoSrc.includes("buildSeriesFaqItems"), "AEO buildSeriesFaqItems helper must exist");
+const schedSrc = fs.readFileSync("src/lib/mangaScheduleDb.ts", "utf8");
+for (const reqId of ["86123", "107098", "117460"]) {
+  assert.ok(schedSrc.includes(`id: ${reqId}`), `Verified schedule DB must contain AniList ID ${reqId}`);
+}
+console.log("✔ SEO/AEO/GEO structural invariants passed.");
+
+console.log("\n All 9 test invariant suites passed successfully (0 errors).");

@@ -11,6 +11,7 @@ import MangaStats from "@/components/MangaStats";
 import MangaReviews from "@/components/MangaReviews";
 import MangaCard from "@/components/MangaCard";
 import { MangaItem } from "@/types/manga";
+import type { SeriesFaqItem } from "@/lib/seo";
 import { generateEditorialSeriesDescription } from "@/lib/seriesDescriptionGenerator";
 import { getGuideForManga } from "@/lib/guideMapping";
 
@@ -19,6 +20,7 @@ interface MangaDetailTabsProps {
   coverUrl: string;
   recommendations: MangaItem[];
   hasCommunityDescription?: boolean;
+  seriesFaqs?: SeriesFaqItem[];
 }
 
 export default function MangaDetailTabs({
@@ -26,6 +28,7 @@ export default function MangaDetailTabs({
   coverUrl,
   recommendations,
   hasCommunityDescription = false,
+  seriesFaqs = [],
 }: MangaDetailTabsProps) {
   const [activeTab, setActiveTab] = useState<"overview" | "stats" | "reviews">("overview");
   const editorial = generateEditorialSeriesDescription(manga, {
@@ -478,6 +481,26 @@ export default function MangaDetailTabs({
                 </div>
               ))}
             </div>
+
+            {/* Visible AEO Reader FAQ (1-to-1 match with FAQPage JSON-LD) */}
+            {seriesFaqs.length > 0 && (
+              <div className="space-y-2.5 pt-3 border-t border-[#1e2430]">
+                <h3 className="font-bold text-xs uppercase font-mono tracking-wider text-blue-400">
+                  Quick Answers &amp; Series FAQ
+                </h3>
+                <div className="space-y-2">
+                  {seriesFaqs.map((faq, idx) => (
+                    <div
+                      key={idx}
+                      className="p-3 rounded-lg bg-[#0c0e12] border border-[#1e2430] space-y-1 text-xs"
+                    >
+                      <h4 className="font-bold text-white">{faq.question}</h4>
+                      <p className="text-[#94a1b5] leading-relaxed">{faq.answer}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Personal Note Feature */}

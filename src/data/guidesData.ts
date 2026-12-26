@@ -3213,10 +3213,12 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
       {
         "heading": "Where to Read Blue Lock Officially & FAQ",
         "body": [
-          "**Where does Season 2 of the anime end?** Around chapter 151. Pick up at Chapter 152.",
-          "**Is Blue Lock finished?** No, it is an ongoing weekly manga.",
-          "**What chapters does Season 3 cover?** Season 3 will adapt the Neo Egoist League (Chapters 152 to 302).",
-          "**Is the Neo Egoist League still ongoing in the manga?** No. It wrapped up at Chapter 302, and the manga has advanced to the U-20 World Cup."
+          "**Where does Season 2 of the anime end?** Around Chapter 151. Pick up at Chapter 152 (Volume 18).",
+          "**What chapter does the Neo Egoist League start?** The Neo Egoist League starts at Chapter 152 (Volume 18), immediately after the Japan U-20 exhibition match.",
+          "**What chapter and volume does the Neo Egoist League end?** The Neo Egoist League concludes at Chapter 302 (Volume 35), right as the final club salary bids lock in the 23-player national roster.",
+          "**What arc comes after the Neo Egoist League?** Chapter 303 transitions into the U-20 World Cup Saga, where Japan's finalized 23-man Blue Lock squad competes on the international stage.",
+          "**What chapters does Season 3 cover?** Season 3 adapts the Neo Egoist League (Chapters 152 to 302).",
+          "**Is Blue Lock finished?** No, it is an ongoing weekly manga releasing Wednesdays on Kodansha's K Manga platform."
         ],
         "table": {
           "headers": [

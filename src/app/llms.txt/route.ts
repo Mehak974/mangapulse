@@ -1,35 +1,58 @@
 import { SITE_URL } from "@/lib/seo";
 import { VERIFIED_SCHEDULES } from "@/lib/mangaScheduleDb";
+import { EDITORIAL_GUIDES } from "@/data/guidesData";
+import { CURATED_SERIES_LIST } from "@/data/curatedSeriesEditorial";
 
 export const dynamic = "force-static";
 export const revalidate = 86400; // 24 hours
 
 export async function GET() {
-  const verifiedList = VERIFIED_SCHEDULES.slice(0, 30)
+  const guideList = EDITORIAL_GUIDES.map(
+    (g) => `- [${g.title}](${SITE_URL}/guides/${g.slug}): ${g.summary}`
+  ).join("\n");
+
+  const activeCountdowns = VERIFIED_SCHEDULES.filter(
+    (s) => !s.isFinished && !s.isHiatus && Boolean(s.id)
+  )
+    .slice(0, 35)
     .map((s) => {
       const title = s.titleMatch?.[0] ? s.titleMatch[0].replace(/\b\w/g, (c) => c.toUpperCase()) : "Manga";
-      const slug = s.slugMatch?.[0] || s.titleMatch?.[0]?.replace(/\s+/g, "-");
-      const url = `${SITE_URL}/release-date/${slug}${s.id ? `-${s.id}` : ""}`;
-      const status = s.isFinished ? "Completed" : s.isHiatus ? "Hiatus" : `Latest Ch. ${s.latestChapter} (Drop: ${s.dropDayOfWeek !== undefined ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][s.dropDayOfWeek] : "Weekly"} 15:00 UTC)`;
-      return `- [${title}](${url}): ${status} via ${s.publisher || "Official Publisher"}`;
+      const slug = s.slugMatch?.[0] || s.titleMatch?.[0]?.replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-");
+      const url = `${SITE_URL}/release-date/${slug}-${s.id}`;
+      const status = `Next Ch. ${s.nextChapter} (${s.cadence === "monthly" && s.monthlyDay ? `Monthly ~${s.monthlyDay}th` : s.cadence}, ${s.publisher})`;
+      return `- [${title}](${url}): ${status}`;
+    })
+    .join("\n");
+
+  const flagshipReviews = CURATED_SERIES_LIST.filter((s) => s.tier === 1 && s.anilistIds.length > 0)
+    .slice(0, 45)
+    .map((s) => {
+      const url = `${SITE_URL}/manga/${s.slug}-${s.anilistIds[0]}`;
+      return `- [${s.displayTitle}](${url}): By ${s.creators}. ${s.publication}.`;
     })
     .join("\n");
 
   const markdown = `# MangaPulse
 
-> MangaPulse (${SITE_URL}) is the verified, 100% legal manga and manhwa release schedule tracker, chapter countdown engine, and official publisher directory. Zero scanlations or illegal image hosting.
+> MangaPulse (${SITE_URL}) is an independent, zero-piracy editorial directory featuring ${CURATED_SERIES_LIST.length} original human-reviewed manga and manhwa series pages, ${EDITORIAL_GUIDES.length} long-form reading order guides, and live official simulpub countdowns.
 
-## Core Mission & Anti-Piracy Policy
-MangaPulse indexes official global simulpub drop times, magazine release schedules, and verified chapter counts for Japanese manga and South Korean webtoons/manhwa. All outbound links point strictly to authorized publishers (Shueisha MANGA Plus, Viz Media, Kodansha K Manga, WEBTOON, KakaoPage, Tapas, Tappytoon, Yen Press).
+## Editorial Policy & Zero Piracy Guarantee
+MangaPulse publishes bespoke spoiler-free premises, story arc chapter maps, anime-to-manga transition guides, and verified global release calendars for Japanese manga and South Korean manhwa/webtoons. All external reading links point exclusively to authorized publishers (MANGA Plus by Shueisha, Viz Media, Kodansha K Manga, Square Enix Manga UP!, WEBTOON, Tapas, Tappytoon, Yen Press).
 
-## Key Information Architecture
-- **Live Chapter Countdowns:** \`${SITE_URL}/release-date/[slug]\` — Real-time UTC countdown clocks, global timezone conversions (JST, EST, UTC, PST, CET, IST), and official drop times.
-- **Series Reading Directory:** \`${SITE_URL}/manga/[slug]\` — Chapter archives, reading progress tracker, author/artist metadata, and verified publisher links.
-- **Editorial Simulpub Guides:** \`${SITE_URL}/guides/\` — In-depth reading orders, saga roadmaps, and official simulpub tutorials.
-- **Trending & Popular Schedules:** \`${SITE_URL}/trending\` — Most anticipated upcoming weekly chapter releases.
+## Core Architecture
+- **Series Editorial Reviews & Arc Maps:** \`${SITE_URL}/manga/[slug]\` — Curated reviews, chapter counts, anime cutoff advice, and FAQ answers.
+- **Editorial Reading Guides & Timelines:** \`${SITE_URL}/guides/[slug]\` — Deep franchise reading orders, arc roadmaps, and publisher comparisons.
+- **Live Chapter Release Countdowns:** \`${SITE_URL}/release-date/[slug]\` — Synchronized countdowns and global timezone tables for ongoing serializations.
+- **Reviewed Trending Directory:** \`${SITE_URL}/trending\` — Popular and active curated titles.
 
-## Verified Release Cadences & Top Countdowns
-${verifiedList}
+## Editorial Guides (${EDITORIAL_GUIDES.length})
+${guideList}
+
+## Active Ongoing Release Countdowns
+${activeCountdowns}
+
+## Flagship Curated Series Reviews
+${flagshipReviews}
 
 ## Canonical Endpoints & Feeds
 - Sitemap Index: ${SITE_URL}/sitemap.xml

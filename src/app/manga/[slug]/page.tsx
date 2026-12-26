@@ -8,7 +8,7 @@ import { isMangaDelisted } from "@/lib/mangaOverrides";
 import { getApprovedDescriptionOverride } from "@/lib/descriptionSubmissionsDb";
 import { findCuratedSeries } from "@/data/curatedSeriesEditorial";
 import AdSenseScript from "@/components/AdSenseScript";
-import { buildMetadata, generateBookSchema, generateCountdownSchema, SITE_URL } from "@/lib/seo";
+import { buildMetadata, buildSeriesFaqItems, generateBookSchema, generateSeriesFaqJsonLd, SITE_URL } from "@/lib/seo";
 import { indexDiscoveredPages } from "@/lib/indexnow";
 import { recordVisitedPage } from "@/lib/visitedPages";
 import MangaDetailActions from "@/components/MangaDetailActions";
@@ -154,6 +154,10 @@ export default async function MangaDetailPage({ params }: PageProps) {
   };
 
   const verified = getVerifiedSchedule(manga.id, manga.displayTitle, manga.status, manga.chapters);
+  const effectiveChapters =
+    verified.isVerifiedInDb && (verified.totalChapters || verified.latestChapter)
+      ? verified.totalChapters || verified.latestChapter
+      : manga.chapters;
   const pageKeywords = buildSeriesKeywords(
     manga.displayTitle,
     manga.title.romaji,
@@ -168,13 +172,20 @@ export default async function MangaDetailPage({ params }: PageProps) {
     reviewBody: curated ? `${curated.editorialTake}\n\n${curated.personalNote}` : undefined,
     keywords: pageKeywords,
   });
-  const countdownSchema = generateCountdownSchema(manga, {
-    targetTimestamp: verified.targetTimestamp,
-    nextChapter: verified.nextChapter,
-    publisher: verified.publisher,
-    isFinished: verified.isFinished,
-    isHiatus: verified.isHiatus,
-  });
+  const seriesFaqs = isIndexableSeries
+    ? buildSeriesFaqItems({
+        title: manga.displayTitle,
+        chapters: effectiveChapters,
+        volumes: manga.volumes,
+        statusHistory: curated?.statusHistory,
+        startHere: curated?.startHere,
+        simulpubGuide: curated?.simulpubGuide,
+        isFinished: verified.isFinished,
+        isHiatus: verified.isHiatus,
+        publisher: verified.publisher,
+      })
+    : [];
+  const faqSchema = generateSeriesFaqJsonLd(seriesFaqs);
   const officialLinks = getOfficialLinksForManga(manga);
 
   return (
@@ -185,10 +196,10 @@ export default async function MangaDetailPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(bookSchema) }}
       />
-      {countdownSchema && (
+      {faqSchema && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(countdownSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       )}
 
@@ -380,6 +391,7 @@ export default async function MangaDetailPage({ params }: PageProps) {
               coverUrl={coverUrl}
               recommendations={recommendations}
               hasCommunityDescription={Boolean(approvedDescription)}
+              seriesFaqs={seriesFaqs}
             />
           </div>
         </div>
