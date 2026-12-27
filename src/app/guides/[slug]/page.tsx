@@ -4,7 +4,10 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Clock, Calendar, User, Tag, Share2, BookOpen, ExternalLink, ShieldCheck } from "lucide-react";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { EDITORIAL_GUIDES, GuideArticle } from "@/data/guidesData";
+import { getAllPublishedGuides } from "@/lib/guideSubmissionsDb";
 import AdSenseScript from "@/components/AdSenseScript";
+
+export const revalidate = 600;
 
 export async function generateStaticParams() {
   return EDITORIAL_GUIDES.map((g) => ({
@@ -14,7 +17,8 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const guide = EDITORIAL_GUIDES.find((g) => g.slug === slug);
+  const allGuides = await getAllPublishedGuides();
+  const guide = allGuides.find((g) => g.slug === slug);
   if (!guide) return notFound();
 
   return buildMetadata({
@@ -111,13 +115,14 @@ function extractFaqs(guide: GuideArticle): { question: string; answer: string }[
 
 export default async function GuideDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const guide = EDITORIAL_GUIDES.find((g) => g.slug === slug);
+  const allGuides = await getAllPublishedGuides();
+  const guide = allGuides.find((g) => g.slug === slug);
   if (!guide) notFound();
 
   // Related guides: prefer explicitly configured relatedSlugs, fallback to same category
   const related = guide.relatedSlugs && guide.relatedSlugs.length > 0
-    ? EDITORIAL_GUIDES.filter((g) => guide.relatedSlugs?.includes(g.slug))
-    : EDITORIAL_GUIDES.filter((g) => g.slug !== guide.slug && g.category === guide.category).slice(0, 3);
+    ? allGuides.filter((g) => guide.relatedSlugs?.includes(g.slug))
+    : allGuides.filter((g) => g.slug !== guide.slug && g.category === guide.category).slice(0, 3);
 
   const fullImageUrl = guide.coverImage.startsWith("http")
     ? guide.coverImage

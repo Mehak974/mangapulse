@@ -3,7 +3,7 @@ import { fetchPopular, fetchTrending, getFallbackMangaList, slugify } from "@/li
 import { MangaItem } from "@/types/manga";
 import { SITE_URL } from "@/lib/seo";
 import { getAllDelistedSlugs } from "@/lib/mangaOverrides";
-import { EDITORIAL_GUIDES } from "@/data/guidesData";
+import { getAllPublishedGuides } from "@/lib/guideSubmissionsDb";
 import { getVerifiedSchedule, VERIFIED_SCHEDULES } from "@/lib/mangaScheduleDb";
 import { CURATED_SERIES_LIST, findCuratedSeries } from "@/data/curatedSeriesEditorial";
 
@@ -20,6 +20,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       urlMap.set(route.url, route);
     }
   };
+
+  const publishedGuides = await getAllPublishedGuides();
 
   // 1. Static Core Pages
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -71,7 +73,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.8,
     },
-    ...EDITORIAL_GUIDES.map((g) => ({
+    ...publishedGuides.map((g) => ({
       url: `${baseUrl}/guides/${g.slug}`,
       lastModified: new Date(g.publishedAt),
       changeFrequency: "weekly" as const,

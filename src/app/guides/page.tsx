@@ -2,10 +2,10 @@ import React from "react";
 import Link from "next/link";
 import { BookOpen, Clock, Calendar, ArrowRight, ShieldCheck, Tag, Sparkles } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
-import { EDITORIAL_GUIDES } from "@/data/guidesData";
+import { getAllPublishedGuides } from "@/lib/guideSubmissionsDb";
 import GuidesExplorer from "@/components/GuidesExplorer";
 
-export const revalidate = 3600;
+export const revalidate = 600;
 
 export const metadata = buildMetadata({
   title: "Manga & Manhwa Reading Guides & Arc Maps",
@@ -14,8 +14,9 @@ export const metadata = buildMetadata({
   path: "/guides",
 });
 
-export default function GuidesPage() {
-  const featured = EDITORIAL_GUIDES[0];
+export default async function GuidesPage() {
+  const allGuides = await getAllPublishedGuides();
+  const featured = allGuides[0];
 
   return (
     <div className="max-w-7xl mx-auto px-4 lg:px-8 py-10 space-y-12">
@@ -98,7 +99,7 @@ export default function GuidesPage() {
 
       {/* Interactive Guides Explorer & Category Navigation */}
       <section className="space-y-6">
-        <GuidesExplorer guides={EDITORIAL_GUIDES} />
+        <GuidesExplorer guides={allGuides} />
       </section>
 
       {/* Editorial Mission Statement Box */}

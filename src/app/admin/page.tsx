@@ -35,6 +35,7 @@ import {
   X,
   Pencil,
   Check,
+  BookOpen,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { ContactMessageItem, ContactStatus } from "@/lib/contactDb";
@@ -42,6 +43,10 @@ import {
   DescriptionSubmissionItem,
   DescriptionSubmissionStatus,
 } from "@/lib/descriptionSubmissionsDb";
+import type {
+  GuideSubmissionItem,
+  GuideSubmissionStatus,
+} from "@/lib/guideSubmissionsDb";
 import {
   AdminTelemetryUser,
   AuditLogItem,
@@ -50,7 +55,7 @@ import {
   UserRole,
 } from "@/types/manga";
 
-type AdminTab = "users" | "forum" | "contact" | "descriptions" | "countdowns" | "dmca" | "broadcast" | "audit";
+type AdminTab = "users" | "forum" | "contact" | "descriptions" | "guides" | "countdowns" | "dmca" | "broadcast" | "audit";
 
 interface MetricsState {
   totalUsers: number;
@@ -126,6 +131,18 @@ export default function AdminDashboardPage() {
   const [adminEditedDescText, setAdminEditedDescText] = useState("");
   const [adminReviewNote, setAdminReviewNote] = useState("");
   const [moderatingDescId, setModeratingDescId] = useState<string | null>(null);
+
+  // Pending Guides Queue Tab State
+  const [guideSubmissions, setGuideSubmissions] = useState<GuideSubmissionItem[]>([]);
+  const [pendingGuidesCount, setPendingGuidesCount] = useState<number>(0);
+  const [guideStatusFilter, setGuideStatusFilter] = useState<"all" | GuideSubmissionStatus>("pending");
+  const [guideSearch, setGuideSearch] = useState("");
+  const [selectedGuide, setSelectedGuide] = useState<GuideSubmissionItem | null>(null);
+  const [guideTitleEdit, setGuideTitleEdit] = useState("");
+  const [guideSummaryEdit, setGuideSummaryEdit] = useState("");
+  const [guideSectionsEdit, setGuideSectionsEdit] = useState("");
+  const [guideReviewNote, setGuideReviewNote] = useState("");
+  const [moderatingGuideId, setModeratingGuideId] = useState<string | null>(null);
 
   const showToast = (message: string, type: "success" | "error" = "success") => {
     setToastMessage(message);
@@ -313,13 +330,40 @@ export default function AdminDashboardPage() {
     }
   }, [descStatusFilter, descSearch]);
 
+  // ── Fetch Pending Guide Submissions ──
+  const fetchGuideSubmissions = useCallback(async () => {
+    try {
+      const token = await getAuthToken();
+      const params = new URLSearchParams();
+      if (guideStatusFilter !== "all") params.set("status", guideStatusFilter);
+      if (guideSearch.trim()) params.set("q", guideSearch.trim());
+
+      const res = await fetch(`/api/admin/guides?${params.toString()}`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setGuideSubmissions(data.submissions || []);
+        setPendingGuidesCount(data.pendingCount || 0);
+      }
+    } catch (err) {
+      console.error("Failed to load guide submissions:", err);
+    }
+  }, [guideStatusFilter, guideSearch]);
+
   // Initial Load & Session Sync
   useEffect(() => {
     let active = true;
 
     async function init() {
       setLoading(true);
-      await Promise.all([fetchMetrics(), fetchUsers(), fetchContactMessages(), fetchDescriptionSubmissions()]);
+      await Promise.all([
+        fetchMetrics(),
+        fetchUsers(),
+        fetchContactMessages(),
+        fetchDescriptionSubmissions(),
+        fetchGuideSubmissions(),
+      ]);
       if (active) setLoading(false);
     }
 
@@ -332,6 +376,7 @@ export default function AdminDashboardPage() {
           fetchUsers();
           fetchContactMessages();
           fetchDescriptionSubmissions();
+          fetchGuideSubmissions();
         }
       });
       return () => {
@@ -343,7 +388,7 @@ export default function AdminDashboardPage() {
     return () => {
       active = false;
     };
-  }, [fetchMetrics, fetchUsers, fetchContactMessages, fetchDescriptionSubmissions]);
+  }, [fetchMetrics, fetchUsers, fetchContactMessages, fetchDescriptionSubmissions, fetchGuideSubmissions]);
 
   // Tab change handler
   const handleTabChange = (tab: AdminTab) => {
@@ -352,6 +397,7 @@ export default function AdminDashboardPage() {
     else if (tab === "forum") fetchForum();
     else if (tab === "contact") fetchContactMessages();
     else if (tab === "descriptions") fetchDescriptionSubmissions();
+    else if (tab === "guides") fetchGuideSubmissions();
     else if (tab === "countdowns" || tab === "dmca") fetchOverridesAndDmca();
     else if (tab === "audit") fetchAuditLogs();
   };
@@ -364,11 +410,89 @@ export default function AdminDashboardPage() {
       activeTab === "forum" && fetchForum(),
       activeTab === "contact" && fetchContactMessages(),
       activeTab === "descriptions" && fetchDescriptionSubmissions(),
+      activeTab === "guides" && fetchGuideSubmissions(),
       (activeTab === "countdowns" || activeTab === "dmca") && fetchOverridesAndDmca(),
       activeTab === "audit" && fetchAuditLogs(),
     ]);
     setRefreshing(false);
     showToast("Dashboard data refreshed.");
+  };
+
+  // ── Actions: Pending Guide Submissions ──
+  const handleSelectGuideSubmission = (item: GuideSubmissionItem) => {
+    setSelectedGuide(item);
+    setGuideTitleEdit(item.title);
+    setGuideSummaryEdit(item.summary);
+    setGuideSectionsEdit(JSON.stringify(item.sections || [], null, 2));
+    setGuideReviewNote(item.review_note || "");
+  };
+
+  const handleModerateGuide = async (id: string, action: "approve" | "decline") => {
+    setModeratingGuideId(id);
+    try {
+      let parsedSections: unknown = undefined;
+      if (action === "approve" && guideSectionsEdit.trim()) {
+        try {
+          parsedSections = JSON.parse(guideSectionsEdit);
+        } catch {
+          throw new Error("Edited Sections JSON is invalid syntax. Fix before publishing.");
+        }
+      }
+
+      const token = await getAuthToken();
+      const res = await fetch("/api/admin/guides", {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          id,
+          action,
+          ...(action === "approve"
+            ? {
+                title: guideTitleEdit.trim(),
+                summary: guideSummaryEdit.trim(),
+                sections: parsedSections,
+              }
+            : {}),
+          ...(guideReviewNote.trim() ? { reviewNote: guideReviewNote.trim() } : {}),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Guide moderation failed");
+
+      setSelectedGuide(data.submission);
+      await fetchGuideSubmissions();
+      showToast(
+        action === "approve"
+          ? "Guide approved and published to /guides & sitemap.xml!"
+          : "Guide submission declined."
+      );
+    } catch (err: any) {
+      showToast(err.message || "Failed to update guide submission", "error");
+    } finally {
+      setModeratingGuideId(null);
+    }
+  };
+
+  const handleDeleteGuideSubmission = async (id: string) => {
+    try {
+      const token = await getAuthToken();
+      const res = await fetch(`/api/admin/guides?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+
+      setGuideSubmissions((prev) => prev.filter((item) => item.id !== id));
+      setSelectedGuide((prev) => (prev?.id === id ? null : prev));
+      fetchGuideSubmissions();
+      showToast("Guide submission deleted.");
+    } catch (err: any) {
+      showToast(err.message || "Failed to delete guide", "error");
+    }
   };
 
   // ── Actions: Description Submissions ──
@@ -868,6 +992,11 @@ export default function AdminDashboardPage() {
               id: "descriptions",
               label: pendingDescCount > 0 ? `Description Edits (${pendingDescCount})` : "Description Edits",
               icon: Pencil,
+            },
+            {
+              id: "guides",
+              label: pendingGuidesCount > 0 ? `Pending Guides (${pendingGuidesCount})` : "Pending Guides",
+              icon: BookOpen,
             },
             { id: "countdowns", label: "Countdown Bot", icon: Clock },
             { id: "dmca", label: "DMCA Killswitch", icon: ShieldAlert },
@@ -2191,6 +2320,264 @@ export default function AdminDashboardPage() {
                   </p>
                   <p className="text-xs max-w-xs">
                     Compare the previous vs. suggested description, make any quick fixes, and click Accept to publish live or Decline.
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ──────────────────────────────────────────────────────────────────────────── */}
+      {/* ── TAB: PENDING GUIDES (n8n & EDITORIAL QUEUE) ── */}
+      {/* ──────────────────────────────────────────────────────────────────────────── */}
+      {activeTab === "guides" && (
+        <section className="space-y-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#13171f] p-3 rounded-xl border border-[#2a3344]">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#5e6b82]" />
+              <input
+                type="text"
+                placeholder="Search guides by title, slug, summary, or source..."
+                value={guideSearch}
+                onChange={(e) => setGuideSearch(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && fetchGuideSubmissions()}
+                className="w-full pl-9 pr-4 py-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-white placeholder-[#5e6b82] focus:outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div className="flex items-center gap-2 flex-wrap">
+              {(["pending", "approved", "declined", "all"] as const).map((st) => (
+                <button
+                  key={st}
+                  onClick={() => setGuideStatusFilter(st)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize transition-colors cursor-pointer ${
+                    guideStatusFilter === st
+                      ? "bg-blue-600 text-white"
+                      : "bg-[#0c0e12] text-[#94a1b5] hover:text-white border border-[#2a3344]"
+                  }`}
+                >
+                  {st}
+                </button>
+              ))}
+              <button
+                onClick={fetchGuideSubmissions}
+                className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors cursor-pointer"
+              >
+                Filter
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            {/* Guide Queue List */}
+            <div className="lg:col-span-5 rounded-xl bg-[#13171f] border border-[#2a3344] overflow-hidden divide-y divide-[#2a3344] max-h-[680px] overflow-y-auto">
+              {guideSubmissions.length === 0 ? (
+                <div className="p-8 text-center text-xs text-[#5e6b82]">
+                  No guide drafts match this filter. POST drafts from n8n to /api/admin/guides.
+                </div>
+              ) : (
+                guideSubmissions.map((item) => {
+                  const isSelected = selectedGuide?.id === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => handleSelectGuideSubmission(item)}
+                      className={`w-full text-left p-4 transition-colors cursor-pointer flex flex-col gap-1.5 ${
+                        isSelected ? "bg-blue-600/15 border-l-2 border-l-blue-500" : "hover:bg-[#1a1f2a]"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-bold text-white truncate">
+                          {item.title}
+                        </span>
+                        <span
+                          className={`px-1.5 py-0.5 rounded text-[10px] font-mono uppercase font-bold shrink-0 ${
+                            item.status === "pending"
+                              ? "bg-amber-500/20 text-amber-400"
+                              : item.status === "approved"
+                              ? "bg-emerald-500/20 text-emerald-400"
+                              : "bg-red-500/20 text-red-400"
+                          }`}
+                        >
+                          {item.status}
+                        </span>
+                      </div>
+
+                      <div className="text-[11px] font-mono text-[#5e6b82] truncate">
+                        /guides/{item.slug} • {item.category} • {item.submitted_by}
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2 text-[11px] text-[#94a1b5]">
+                        <span className="truncate">{item.summary}</span>
+                        <span className="font-mono shrink-0 text-[#5e6b82]">
+                          {new Date(item.created_at).toLocaleDateString()}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })
+              )}
+            </div>
+
+            {/* Guide Inspection & Approval Panel */}
+            <div className="lg:col-span-7 rounded-xl bg-[#13171f] border border-[#2a3344] p-5 flex flex-col justify-between min-h-[480px]">
+              {selectedGuide ? (
+                <div className="space-y-4">
+                  <div className="flex items-start justify-between gap-3 border-b border-[#2a3344] pb-3">
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-[11px] font-mono text-blue-400">
+                          /guides/{selectedGuide.slug}
+                        </span>
+                        {selectedGuide.status === "approved" && (
+                          <a
+                            href={`/guides/${selectedGuide.slug}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-[11px] font-mono text-emerald-400 hover:underline inline-flex items-center gap-1"
+                          >
+                            <span>View Live</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        )}
+                      </div>
+                      <p className="text-xs text-[#94a1b5]">
+                        By <strong className="text-white">{selectedGuide.author}</strong> •{" "}
+                        {selectedGuide.read_time} • {selectedGuide.sections?.length || 0} sections
+                      </p>
+                    </div>
+
+                    {selectedGuide.cover_image && (
+                      <img
+                        src={selectedGuide.cover_image}
+                        alt={selectedGuide.title}
+                        className="w-28 h-16 object-cover rounded-lg border border-[#2a3344] bg-[#0c0e12] shrink-0"
+                      />
+                    )}
+                  </div>
+
+                  {selectedGuide.source_urls && selectedGuide.source_urls.length > 0 && (
+                    <div className="p-3 rounded-lg bg-[#0c0e12] border border-[#1e2430] space-y-1">
+                      <div className="text-[10px] font-mono uppercase text-[#5e6b82]">
+                        Verified Sources Provided ({selectedGuide.source_urls.length})
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedGuide.source_urls.map((srcUrl, idx) => (
+                          <a
+                            key={idx}
+                            href={srcUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[11px] text-blue-400 hover:underline inline-flex items-center gap-1 max-w-xs truncate"
+                          >
+                            <span>{srcUrl}</span>
+                            <ExternalLink className="w-3 h-3 shrink-0" />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 gap-3">
+                    <div className="space-y-1">
+                      <div className="flex justify-between text-[11px] font-mono text-[#94a1b5]">
+                        <label>SEO Title (max 55 chars)</label>
+                        <span className={guideTitleEdit.length > 55 ? "text-red-400" : "text-emerald-400"}>
+                          {guideTitleEdit.length} / 55
+                        </span>
+                      </div>
+                      <input
+                        type="text"
+                        value={guideTitleEdit}
+                        onChange={(e) => setGuideTitleEdit(e.target.value)}
+                        className="w-full px-3 py-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-white focus:outline-none focus:border-blue-500"
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <div className="flex justify-between text-[11px] font-mono text-[#94a1b5]">
+                        <label>Meta Summary (20–155 chars)</label>
+                        <span className={guideSummaryEdit.length > 155 ? "text-red-400" : "text-emerald-400"}>
+                          {guideSummaryEdit.length} / 155
+                        </span>
+                      </div>
+                      <textarea
+                        rows={2}
+                        value={guideSummaryEdit}
+                        onChange={(e) => setGuideSummaryEdit(e.target.value)}
+                        className="w-full px-3 py-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-white focus:outline-none focus:border-blue-500"
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="text-[11px] font-mono text-[#94a1b5]">
+                        Sections JSON (add personal editor notes or edit copy before publishing)
+                      </label>
+                      <textarea
+                        rows={10}
+                        value={guideSectionsEdit}
+                        onChange={(e) => setGuideSectionsEdit(e.target.value)}
+                        className="w-full px-3 py-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] font-mono text-[11px] text-[#cbd5e1] focus:outline-none focus:border-blue-500"
+                      />
+                    </div>
+                  </div>
+
+                  <input
+                    type="text"
+                    value={guideReviewNote}
+                    onChange={(e) => setGuideReviewNote(e.target.value)}
+                    maxLength={300}
+                    placeholder="Optional internal review note..."
+                    className="w-full px-3 py-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-white placeholder-[#5e6b82] focus:outline-none focus:border-blue-500"
+                  />
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#2a3344]">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        disabled={moderatingGuideId === selectedGuide.id}
+                        onClick={() => handleModerateGuide(selectedGuide.id, "approve")}
+                        className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <Check className="w-3.5 h-3.5" />
+                        <span>
+                          {moderatingGuideId === selectedGuide.id ? "Publishing..." : "Approve & Publish"}
+                        </span>
+                      </button>
+
+                      {selectedGuide.status !== "declined" && (
+                        <button
+                          type="button"
+                          disabled={moderatingGuideId === selectedGuide.id}
+                          onClick={() => handleModerateGuide(selectedGuide.id, "decline")}
+                          className="px-3.5 py-2 rounded-lg bg-amber-600/20 hover:bg-amber-600/30 disabled:opacity-50 text-amber-300 border border-amber-500/30 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <Ban className="w-3.5 h-3.5" />
+                          <span>Decline</span>
+                        </button>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteGuideSubmission(selectedGuide.id)}
+                      className="px-3 py-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Delete</span>
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex-1 flex flex-col items-center justify-center text-center p-6 space-y-2 text-[#5e6b82]">
+                  <BookOpen className="w-9 h-9 text-[#3d4960]" />
+                  <p className="text-sm font-semibold text-[#94a1b5]">
+                    Select a pending guide submission to review
+                  </p>
+                  <p className="text-xs max-w-xs">
+                    Verify sources, edit title/summary/sections JSON, and click Approve &amp; Publish to push live to /guides and sitemap.xml.
                   </p>
                 </div>
               )}

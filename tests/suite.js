@@ -193,6 +193,11 @@ const officialLinksSrc = fs.readFileSync("src/lib/officialLinks.ts", "utf8");
 assert.ok(officialLinksSrc.includes("isChinese"), "officialLinks must distinguish CN manhua from JP manga");
 const actionsSrc = fs.readFileSync("src/components/OfficialActions.tsx", "utf8");
 assert.ok(actionsSrc.includes("Amazon Associate"), "OfficialActions must include Amazon Associates disclosure");
+const guideApiSrc = fs.readFileSync("src/app/api/admin/guides/route.ts", "utf8");
+assert.ok(guideApiSrc.includes("'pending'"), "POST /api/admin/guides must always store ingested guides as pending");
+assert.ok(guideApiSrc.includes("timingSafeEqual"), "Pending guide webhook must verify bot secret in constant time");
+const guideDbSrc = fs.readFileSync("src/lib/guideSubmissionsDb.ts", "utf8");
+assert.ok(guideDbSrc.includes("title.length > 55") && guideDbSrc.includes("summary.length > 155"), "Pending guide validation must enforce 55/155 SEO caps");
 const guidesSrc = fs.readFileSync("src/data/guidesData.ts", "utf8");
 for (const m of guidesSrc.matchAll(/"slug": "([^"]+)",\r?\n\s+"title": "([^"]+)",\r?\n\s+"summary": "([^"]+)"/g)) {
   assert.ok(m[2].length <= 55, `Guide ${m[1]} title exceeds 55 chars (${m[2].length})`);
