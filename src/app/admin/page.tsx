@@ -48,7 +48,7 @@ import type {
   GuideSubmissionItem,
   GuideSubmissionStatus,
 } from "@/lib/guideSubmissionsDb";
-import type { GuideArticle } from "@/data/guidesData";
+import { stripOffTopicSectionCovers, type GuideArticle } from "@/data/guidesData";
 import GuideArticleView from "@/components/GuideArticleView";
 import {
   AdminTelemetryUser,
@@ -177,7 +177,7 @@ export default function AdminDashboardPage() {
         coverImage: item.cover_image || `/api/guide-cover/${item.slug}`,
         tags: item.tags || [],
         relatedSlugs: item.related_slugs || [],
-        sections,
+        sections: stripOffTopicSectionCovers(sections, guideTitleEdit.trim() || item.title),
       },
       jsonError,
     };
@@ -462,8 +462,24 @@ export default function AdminDashboardPage() {
     setSelectedGuide(item);
     setGuideTitleEdit(item.title);
     setGuideSummaryEdit(item.summary);
-    setGuideSectionsEdit(JSON.stringify(item.sections || [], null, 2));
+    const cleanedSections = stripOffTopicSectionCovers(item.sections || [], item.title);
+    setGuideSectionsEdit(JSON.stringify(cleanedSections, null, 2));
     setGuideReviewNote(item.review_note || "");
+  };
+
+  const handleRemoveSectionImage = (sectionIdx: number) => {
+    if (!selectedGuide) return;
+    const baseSections = (() => {
+      try {
+        const parsed = JSON.parse(guideSectionsEdit);
+        if (Array.isArray(parsed)) return parsed;
+      } catch {}
+      return selectedGuide.sections || [];
+    })();
+    const next = baseSections.map((sec: any, idx: number) =>
+      idx === sectionIdx ? { ...sec, image: undefined } : sec
+    );
+    setGuideSectionsEdit(JSON.stringify(next, null, 2));
   };
 
   const handleModerateGuide = async (id: string, action: "approve" | "decline") => {
@@ -2595,6 +2611,45 @@ export default function AdminDashboardPage() {
                           className="w-full px-3 py-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-white focus:outline-none focus:border-blue-500"
                         />
                       </div>
+
+                      {previewGuide.sections?.some((s) => s.image) && (
+                        <div className="space-y-1.5">
+                          <div className="text-[11px] font-mono text-[#94a1b5]">
+                            Embedded Section Covers (click Remove to drop any unwanted cover)
+                          </div>
+                          <div className="flex flex-wrap gap-2">
+                            {previewGuide.sections.map((sec, idx) =>
+                              sec.image ? (
+                                <div
+                                  key={idx}
+                                  className="flex items-center gap-2 p-1.5 pr-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] max-w-xs"
+                                >
+                                  <img
+                                    src={sec.image.src}
+                                    alt={sec.image.alt}
+                                    referrerPolicy="no-referrer"
+                                    className="w-8 h-10 object-cover rounded shrink-0"
+                                  />
+                                  <div className="min-w-0 text-[10px]">
+                                    <div className="font-mono text-[#5e6b82]">Section {idx + 1}</div>
+                                    <div className="text-white truncate max-w-[140px]">
+                                      {sec.image.caption || sec.image.alt}
+                                    </div>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleRemoveSectionImage(idx)}
+                                    title={`Remove cover from Section ${idx + 1}`}
+                                    className="p-1 rounded bg-red-500/15 hover:bg-red-500/30 text-red-400 cursor-pointer shrink-0"
+                                  >
+                                    <X className="w-3 h-3" />
+                                  </button>
+                                </div>
+                              ) : null
+                            )}
+                          </div>
+                        </div>
+                      )}
 
                       <div className="space-y-1">
                         <label className="text-[11px] font-mono text-[#94a1b5]">

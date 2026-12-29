@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Clock, Calendar, Tag, ExternalLink, ShieldCheck } from "lucide-react";
-import type { GuideArticle } from "@/data/guidesData";
+import { isOffTopicAniListCover, type GuideArticle } from "@/data/guidesData";
 
 const MARK_CLASS =
   "guide-fact-mark px-1.5 py-0.5 rounded border font-semibold";
@@ -181,7 +181,12 @@ export default function GuideArticleView({ guide, preview = false }: GuideArticl
 
       {/* Article Body Content */}
       <div className="space-y-10 leading-relaxed text-sm sm:text-base text-[#c4cfde]">
-        {guide.sections.map((section, idx) => (
+        {guide.sections.map((section, idx) => {
+          const sectionImage =
+            section.image && !isOffTopicAniListCover(section.image, guide.title, section)
+              ? section.image
+              : undefined;
+          return (
           <section key={idx} className="space-y-4">
             {section.heading && (
               <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight pt-2">
@@ -190,16 +195,16 @@ export default function GuideArticleView({ guide, preview = false }: GuideArticl
             )}
 
             {/* Inline Section Image Graphic or Portrait Cover Layout */}
-            {section.image?.layout === "cover" ? (
+            {sectionImage?.layout === "cover" ? (
               <div className="flex flex-col sm:flex-row gap-5 items-start pt-1">
-                {section.image.href ? (
+                {sectionImage.href ? (
                   <Link
-                    href={section.image.href}
+                    href={sectionImage.href}
                     className="w-32 sm:w-40 aspect-[3/4.3] shrink-0 rounded-xl overflow-hidden border border-[#2a3344] hover:border-blue-500/60 bg-[#0c0e12] shadow-lg transition-colors block group"
                   >
                     <img
-                      src={section.image.src}
-                      alt={section.image.alt}
+                      src={sectionImage.src}
+                      alt={sectionImage.alt}
                       loading="lazy"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
@@ -208,8 +213,8 @@ export default function GuideArticleView({ guide, preview = false }: GuideArticl
                 ) : (
                   <div className="w-32 sm:w-40 aspect-[3/4.3] shrink-0 rounded-xl overflow-hidden border border-[#2a3344] bg-[#0c0e12] shadow-lg">
                     <img
-                      src={section.image.src}
-                      alt={section.image.alt}
+                      src={sectionImage.src}
+                      alt={sectionImage.alt}
                       loading="lazy"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"
@@ -222,10 +227,10 @@ export default function GuideArticleView({ guide, preview = false }: GuideArticl
                       {renderFormattedGuideText(p)}
                     </p>
                   ))}
-                  {section.image.href && (
+                  {sectionImage.href && (
                     <div className="pt-1">
                       <Link
-                        href={section.image.href}
+                        href={sectionImage.href}
                         className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-blue-400 hover:text-blue-300 hover:underline"
                       >
                         <span>Read full review &amp; official links</span>
@@ -237,18 +242,18 @@ export default function GuideArticleView({ guide, preview = false }: GuideArticl
               </div>
             ) : (
               <>
-                {section.image && (
+                {sectionImage && (
                   <figure className="my-6 rounded-2xl overflow-hidden border border-[#2a3344] bg-[#0c0e12] shadow-xl">
                     <img
-                      src={section.image.src}
-                      alt={section.image.alt}
+                      src={sectionImage.src}
+                      alt={sectionImage.alt}
                       loading="lazy"
                       referrerPolicy="no-referrer"
                       className="w-full h-auto object-cover max-h-[550px]"
                     />
-                    {section.image.caption && (
+                    {sectionImage.caption && (
                       <figcaption className="p-3 text-center text-xs font-mono text-[#5e6b82] border-t border-[#1e2430] bg-[#13171f]/60">
-                        {section.image.caption}
+                        {sectionImage.caption}
                       </figcaption>
                     )}
                   </figure>
@@ -307,7 +312,8 @@ export default function GuideArticleView({ guide, preview = false }: GuideArticl
               </div>
             )}
           </section>
-        ))}
+          );
+        })}
       </div>
 
       {/* Article Tags */}

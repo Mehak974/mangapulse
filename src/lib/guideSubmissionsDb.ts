@@ -1,6 +1,6 @@
 import { pool, query, queryOne } from "@/lib/serverDb";
 import { createClient } from "@supabase/supabase-js";
-import { EDITORIAL_GUIDES, GuideArticle } from "@/data/guidesData";
+import { EDITORIAL_GUIDES, GuideArticle, stripOffTopicSectionCovers } from "@/data/guidesData";
 
 export type GuideSubmissionStatus = "pending" | "approved" | "declined";
 export type GuideModerationAction = "approve" | "decline";
@@ -321,7 +321,7 @@ export function rowToGuideArticle(row: GuideSubmissionItem): GuideArticle {
     coverImage: row.cover_image || "/images/guides/winter-2027-anime-hero.png",
     tags: Array.isArray(row.tags) ? row.tags : [],
     relatedSlugs: Array.isArray(row.related_slugs) ? row.related_slugs : [],
-    sections: Array.isArray(row.sections) ? row.sections : [],
+    sections: stripOffTopicSectionCovers(Array.isArray(row.sections) ? row.sections : [], row.title),
   };
 }
 

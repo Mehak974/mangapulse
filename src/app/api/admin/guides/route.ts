@@ -5,6 +5,7 @@ import { verifyAdminRequest, recordAuditLog } from "@/lib/adminAuth";
 import { pool, query, queryOne } from "@/lib/serverDb";
 import { submitToIndexNow } from "@/lib/indexnow";
 import { SITE_URL } from "@/lib/seo";
+import { stripOffTopicSectionCovers } from "@/data/guidesData";
 import {
   ensureGuideTables,
   GuideSubmissionItem,
@@ -280,6 +281,9 @@ export async function PATCH(req: NextRequest) {
         return NextResponse.json({ error: "Edited sections JSON is invalid." }, { status: 400 });
       }
       finalSections = parsedSections;
+    }
+    if (action === "approve" && Array.isArray(finalSections)) {
+      finalSections = stripOffTopicSectionCovers(finalSections, finalTitle);
     }
 
     const nextStatus = action === "approve" ? "approved" : "declined";

@@ -4568,3 +4568,54 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     ]
   }
 ];
+
+const COVER_NOISE_WORDS = new Set([
+  "the", "and", "for", "with", "from", "into", "that", "this",
+  "season", "part", "cour", "manga", "anime", "series", "official",
+  "cover", "art", "visual", "key", "story", "new", "movie", "film",
+]);
+
+function extractAniListCoverTokens(image: { src: string; alt?: string; caption?: string }): string[] {
+  const caption = (image.caption || "").trim();
+  const alt = (image.alt || "").trim();
+  const hasAniListTag = /\((TV|MANGA|ONA|OVA|MOVIE|SPECIAL|ONE_SHOT|NOVEL|LIGHT NOVEL)\)\s*$/i.test(caption);
+  const hasCoverAlt = /(official cover art|anime cover art|manga cover)\s*$/i.test(alt);
+  if (!hasAniListTag && !hasCoverAlt) return [];
+
+  const raw = (hasAniListTag ? caption : alt)
+    .replace(/\((TV|MANGA|ONA|OVA|MOVIE|SPECIAL|ONE_SHOT|NOVEL|LIGHT NOVEL)\)\s*$/gi, " ")
+    .replace(/\b(\d+(?:st|nd|rd|th)\s+season|season\s+\d+|part\s+\d+|official\s+(?:anime|manga)?\s*cover\s*art|anime\s+cover\s*art|manga\s+cover)\b/gi, " ")
+    .toLowerCase();
+
+  return [...new Set(raw.split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !COVER_NOISE_WORDS.has(w)))];
+}
+
+/**
+ * Detects auto-attached AniList fallback covers (e.g. "HAIKYU!! 3rd Season (TV)") whose title tokens
+ * do not match the guide title or that section's own heading/body.
+ */
+export function isOffTopicAniListCover(
+  image: { src: string; alt?: string; caption?: string } | undefined,
+  guideTitle: string,
+  section: { heading?: string; body?: string[] }
+): boolean {
+  if (!image || !image.src.includes("s4.anilist.co/")) return false;
+  const tokens = extractAniListCoverTokens(image);
+  if (tokens.length === 0) return false;
+
+  const haystack = `${guideTitle} ${section.heading || ""} ${(section.body || []).join(" ")}`.toLowerCase();
+  const hayWords = new Set(haystack.split(/[^a-z0-9]+/).filter(Boolean));
+  const matched = tokens.filter((t) => hayWords.has(t)).length;
+  const needed = tokens.length === 1 ? 1 : Math.ceil(tokens.length * 0.6);
+  return matched < needed;
+}
+
+export function stripOffTopicSectionCovers<
+  T extends { heading?: string; body?: string[]; image?: { src: string; alt?: string; caption?: string } },
+>(sections: T[], guideTitle: string): T[] {
+  return sections.map((sec) =>
+    sec.image && isOffTopicAniListCover(sec.image, guideTitle, sec)
+      ? { ...sec, image: undefined }
+      : sec
+  );
+}

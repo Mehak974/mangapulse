@@ -223,6 +223,15 @@ assert.deepEqual(
 );
 const globalsCssSrc = fs.readFileSync("src/app/globals.css", "utf8");
 assert.ok(globalsCssSrc.includes("html.light .guide-fact-mark"), "globals.css must define high-contrast light mode styling for .guide-fact-mark");
+assert.ok(
+  guidesSrc.includes("export function isOffTopicAniListCover") && guidesSrc.includes("export function stripOffTopicSectionCovers"),
+  "guidesData must export off-topic AniList section cover filters"
+);
+assert.ok(
+  fs.readFileSync("src/lib/guideSubmissionsDb.ts", "utf8").includes("stripOffTopicSectionCovers") &&
+    guideViewSrc.includes("isOffTopicAniListCover"),
+  "Both DB mapper and GuideArticleView must strip/ignore off-topic AniList section covers"
+);
 const guideSlugSrc = fs.readFileSync("src/app/guides/[slug]/page.tsx", "utf8");
 assert.ok(guideSlugSrc.includes(".replace(/==([^=\\n]+?)==/g"), "extractFaqs must strip ==highlight== syntax from FAQ schema");
 console.log("✔ SEO/AEO/GEO structural invariants passed.");
