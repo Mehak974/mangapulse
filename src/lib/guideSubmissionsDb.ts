@@ -182,7 +182,9 @@ export function sanitizeSections(raw: unknown): GuideArticle["sections"] | null 
       const src = sanitizeImagePath((sec as any).image.src, "");
       const alt = typeof (sec as any).image.alt === "string" ? stripHtml((sec as any).image.alt).slice(0, 240) : "";
       const caption = typeof (sec as any).image.caption === "string" ? stripHtml((sec as any).image.caption).slice(0, 300) : undefined;
-      if (src && alt) entry.image = { src, alt, ...(caption ? { caption } : {}) };
+      const layout = (sec as any).image.layout === "cover" || (sec as any).image.layout === "banner" ? (sec as any).image.layout : undefined;
+      const href = typeof (sec as any).image.href === "string" && /^\/[a-z0-9\-\/]+$/i.test((sec as any).image.href.trim()) ? (sec as any).image.href.trim().slice(0, 240) : undefined;
+      if (src && alt) entry.image = { src, alt, ...(caption ? { caption } : {}), ...(layout ? { layout } : {}), ...(href ? { href } : {}) };
     }
 
     if (!entry.body && !entry.subheadings && !entry.callout && !entry.table && !entry.image) {

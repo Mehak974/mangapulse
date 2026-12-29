@@ -47,6 +47,8 @@ export interface GuideArticle {
       src: string;
       alt: string;
       caption?: string;
+      layout?: "banner" | "cover";
+      href?: string;
     };
   }[];
 }
@@ -3704,6 +3706,506 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
             ]
           ]
         }
+      }
+    ]
+  },
+  {
+    "slug": "best-manhwa-like-solo-leveling",
+    "title": "10 Best Manhwa Like Solo Leveling (2027 Guide)",
+    "summary": "Finished Solo Leveling? Compare 10 similar manhwa by power system, story appeal, late-2026 release status, and official English platforms.",
+    "category": "Reading Guide",
+    "author": "Mahir Tariq",
+    "publishedAt": "December 29, 2026",
+    "lastVerified": "December 29, 2026",
+    "readTime": "9 min read",
+    "coverImage": "/images/guides/105398-4UrEhdqZukrg.jpg",
+    "tags": [
+      "Solo Leveling",
+      "Manhwa Recommendations",
+      "System Manhwa",
+      "Omniscient Reader",
+      "WEBTOON",
+      "Tappytoon"
+    ],
+    "relatedSlugs": [
+      "solo-leveling-to-ragnarok-sequel-reading-guide",
+      "omniscient-readers-viewpoint-webtoon-vs-webnovel-guide",
+      "where-to-legally-read-korean-manhwa-guide"
+    ],
+    "sections": [
+      {
+        "heading": "How We Chose These 10 Recommendations",
+        "body": [
+          "Solo Leveling hooks readers with a clear promise: the weakest hunter receives a System only he can use, and every fight makes him visibly stronger. When you finish Jinwoo's run, most \"similar\" lists dump random action webtoons together without telling you which part of the formula they match.",
+          "For this 2027 guide, we picked ten officially licensed Korean manhwa across four specific criteria: clear power progression, a lead with a distinct tactical or ruthless edge, high-stakes dungeon or combat arcs, and verified late-December 2026 release statuses."
+        ],
+        "callout": {
+          "title": "Important Tapas Platform Notice (March 31, 2027 Shutdown)",
+          "text": "Tapas officially ends service on March 31, 2027, and unlocked episodes will not transfer automatically to other apps. Before spending money on any long-running series below, prioritize WEBTOON, Tappytoon, Manta, or Yen Press / Ize Press editions."
+        },
+        "table": {
+          "headers": [
+            "Title",
+            "Read It For",
+            "Status (Late Dec 2026)"
+          ],
+          "rows": [
+            [
+              "[Omniscient Reader](/manga/omniscient-reader-119257)",
+              "Knowledge as a weapon",
+              "Season 2 running (WEBTOON)"
+            ],
+            [
+              "[SSS-Class Revival Hunter](/manga/sss-class-revival-hunter-128067)",
+              "Growth through death",
+              "English release on break"
+            ],
+            [
+              "[Solo Max-Level Newbie](/manga/im-the-max-level-newbie-137280)",
+              "Mastery of a game turned real",
+              "Ongoing (WEBTOON)"
+            ],
+            [
+              "Second Life Ranker",
+              "Tower climbing & revenge",
+              "English release on break"
+            ],
+            [
+              "The Return of the Disaster-Class Hero",
+              "Overpowered payback (REDICE art)",
+              "Ongoing"
+            ],
+            [
+              "[Tomb Raider King](/manga/dogulwang-110462)",
+              "Relic looting & regression",
+              "Completed"
+            ],
+            [
+              "Nano Machine",
+              "Murim martial arts with a System",
+              "Korean main story finished; side stories running"
+            ],
+            [
+              "[The Beginning After the End](/manga/the-beginning-after-the-end-108341)",
+              "Reincarnation & long-term growth",
+              "On hiatus (since Oct 29, 2026)"
+            ],
+            [
+              "[Overgeared](/manga/overgeared-117460)",
+              "Crafting, gear & VRMMO rise",
+              "Ongoing"
+            ],
+            [
+              "[The Legend of the Northern Blade](/manga/the-legend-of-the-northern-blade-119521)",
+              "Focused action & quiet intensity",
+              "Completed"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "1. Omniscient Reader (Omniscient Reader's Viewpoint)",
+        "image": {
+          "src": "/images/guides/119257-RtxJMRCunHXc.jpg",
+          "alt": "Omniscient Reader manhwa official cover",
+          "layout": "cover",
+          "href": "/manga/omniscient-reader-119257"
+        },
+        "body": [
+          "**Genre:** Action, Fantasy, Apocalypse · **Official Reading:** LINE WEBTOON & Ize Press print volumes",
+          "Kim Dokja is the sole reader who finished a massive, decade-long web novel. The moment its apocalyptic scenarios start happening in real life, he knows every hidden rule, sponsor constellation, and lethal trap waiting for survivors.",
+          "**Why Solo Leveling fans like it:** You get deadly escalating scenarios and a steadily stronger protagonist—built on sharp planning, bargaining, and ensemble strategy rather than pure solo stat grinding. Season 2 resumed on WEBTOON in November 2026."
+        ]
+      },
+      {
+        "heading": "2. SSS-Class Revival Hunter",
+        "image": {
+          "src": "/images/guides/cover-128067.jpg",
+          "alt": "SSS-Class Revival Hunter manhwa cover",
+          "layout": "cover",
+          "href": "/manga/sss-class-revival-hunter-128067"
+        },
+        "body": [
+          "**Genre:** Action, Fantasy, Tower, Time Loop · **Official Reading:** Yen Press / Ize Press",
+          "An envious bottom-tier hunter awakens a paradoxical skill: he steals one ability from whoever kills him—forcing him to die repeatedly to climb past elite rankers inside a ruthless tower.",
+          "**Why Solo Leveling fans like it:** It begins from the exact same E-rank underdog frustration before evolving into unexpectedly moving floor arcs with standout emotional payoffs. Note that the English serialization has been on break since February 2026."
+        ]
+      },
+      {
+        "heading": "3. Solo Max-Level Newbie (I'm the Max-Level Newbie)",
+        "image": {
+          "src": "/images/guides/cover-137280.png",
+          "alt": "Solo Max-Level Newbie manhwa cover",
+          "layout": "cover",
+          "href": "/manga/im-the-max-level-newbie-137280"
+        },
+        "body": [
+          "**Genre:** Action, Fantasy, Game System, Tower · **Official Reading:** LINE WEBTOON",
+          "A burnt-out gaming streamer is the only player on Earth to finish a notoriously brutal tower-climbing game. When the game merges with reality, Kang Jinhyeok immediately exploits every secret class, shortcut, and hidden trial before guilds even figure out the rules.",
+          "**Why Solo Leveling fans like it:** It moves briskly, leans hard into smug private-advantage clears, and scratches the immediate early-Solo-Leveling raid itch."
+        ]
+      },
+      {
+        "heading": "4. Second Life Ranker",
+        "image": {
+          "src": "/images/guides/cover-109957.jpg",
+          "alt": "Second Life Ranker manhwa cover",
+          "layout": "cover"
+        },
+        "body": [
+          "**Genre:** Action, Fantasy, Tower, Revenge · **Official Reading:** KakaoPage / Licensed digital editions",
+          "Years after his twin brother vanishes inside the Obelisk tower, Yeon-woo uncovers his sibling's pocket watch diary detailing betrayal from within a top clan. Wearing a cold mask and armed with his brother's blueprints, he ascends the tower to dismantle everyone involved.",
+          "**Why Solo Leveling fans like it:** Methodical floor-by-floor progression, hidden artifacts, and an ice-cold protagonist whose new powers always serve a focused goal."
+        ]
+      },
+      {
+        "heading": "5. The Return of the Disaster-Class Hero",
+        "image": {
+          "src": "/images/guides/cover-142432.png",
+          "alt": "The Return of the Disaster-Class Hero manhwa cover",
+          "layout": "cover"
+        },
+        "body": [
+          "**Genre:** Action, Fantasy, Revenge · **Official Reading:** LINE WEBTOON & Tappytoon",
+          "Left for dead in the Demon Realm by the eleven zodiac Saints who feared his popularity, Lee Geon returns twenty years later absurdly stronger and ready to collect what he is owed. Produced by REDICE Studio—the same studio behind Solo Leveling's signature look.",
+          "**Why Solo Leveling fans like it:** Closest visual DNA to Jinwoo's action spreads, paired with unapologetic overpowered payback."
+        ]
+      },
+      {
+        "heading": "6. Tomb Raider King",
+        "image": {
+          "src": "/images/guides/cover-110462.jpg",
+          "alt": "Tomb Raider King manhwa cover",
+          "layout": "cover",
+          "href": "/manga/dogulwang-110462"
+        },
+        "body": [
+          "**Genre:** Action, Fantasy, Dungeon, Regression · **Official Reading:** Tappytoon & LINE WEBTOON (Completed)",
+          "Ancient tombs erupt across the modern world, granting supernatural Relics to raiders willing to bleed for them. After being double-crossed by his employer, master relic hunter Seo Joo-heon wakes up fifteen years in the past before the biggest relics are claimed.",
+          "**Why Solo Leveling fans like it:** Watching him hoover up mythic Relics hits the same collector dopamine as Jinwoo expanding his Shadow Army—and the entire story is finished cleanly."
+        ]
+      },
+      {
+        "heading": "7. Nano Machine",
+        "image": {
+          "src": "/images/guides/cover-120980.jpg",
+          "alt": "Nano Machine manhwa cover",
+          "layout": "cover"
+        },
+        "body": [
+          "**Genre:** Action, Martial Arts (Murim), Sci-Fi · **Official Reading:** LINE WEBTOON",
+          "Cheon Yeo-woon, an illegitimate prince despised by every rival faction inside the Demonic Cult, is rescued from assassination by a time-traveling descendant who injects seventh-generation nanomachines into his bloodstream. The AI analyzes martial techniques in seconds and restructures his body for combat.",
+          "**Why Solo Leveling fans like it:** The nanomachines function just like an internal combat System inside a merciless martial arts hierarchy. While the Korean main story concluded, side stories and English chapters continue releasing."
+        ]
+      },
+      {
+        "heading": "8. The Beginning After the End",
+        "image": {
+          "src": "/images/guides/cover-tbate.jpg",
+          "alt": "The Beginning After the End Volume 1 cover",
+          "layout": "cover",
+          "href": "/manga/the-beginning-after-the-end-108341"
+        },
+        "body": [
+          "**Genre:** Action, Fantasy, Reincarnation · **Official Reading:** Yen Press print & official webcomic",
+          "King Grey dies at the peak of an emotionally hollow reign and reincarnates as Arthur Leywin, a boy born into a world of mana, elves, and continental warfare. Keeping his past battle instincts, he trains from childhood while fighting to protect the family he never had before.",
+          "**Why Solo Leveling fans like it:** Longer-form progression with deep world-building and standout late-arc duels. Note that serialization went on hiatus starting October 29, 2026."
+        ]
+      },
+      {
+        "heading": "9. Overgeared",
+        "image": {
+          "src": "/images/guides/cover-117460.jpg",
+          "alt": "Overgeared manhwa cover",
+          "layout": "cover",
+          "href": "/manga/overgeared-117460"
+        },
+        "body": [
+          "**Genre:** Action, Fantasy, VR Game, Crafting · **Official Reading:** LINE WEBTOON & Ize Press",
+          "Buried in debt and clumsy in real life, Shin Youngwoo stumbles upon a one-of-a-kind legendary blacksmith class inside the global VRMMO Satisfy. Progress comes from rare materials, failed forges, and absurd mythic gear rather than overnight luck.",
+          "**Why Solo Leveling fans like it:** The climb from laughingstock to respected powerhouse feels earned over time, backed by expressive Team Argo fight spreads and genuine guild camaraderie."
+        ]
+      },
+      {
+        "heading": "10. The Legend of the Northern Blade",
+        "image": {
+          "src": "/images/guides/cover-119521.png",
+          "alt": "The Legend of the Northern Blade manhwa cover",
+          "layout": "cover",
+          "href": "/manga/the-legend-of-the-northern-blade-119521"
+        },
+        "body": [
+          "**Genre:** Action, Martial Arts (Murim), Revenge · **Official Reading:** Tappytoon (Completed)",
+          "After the Northern Heavenly Sect is betrayed and dismantled from within, young Jin Mu-won spends seven quiet years decoding martial secrets carved into the ruins of his home before stepping back into the pugilistic world.",
+          "**Why Solo Leveling fans like it:** Zero stat screens—just razor-sharp choreography, heavy ink silhouettes, and a quiet powerhouse in a finished, cleanly paced story."
+        ]
+      },
+      {
+        "heading": "Which Should You Read First? + FAQ",
+        "body": [
+          "- **For the smartest protagonist:** Start with [Omniscient Reader](/manga/omniscient-reader-119257).",
+          "- **For a complete weekend binge:** Pick [Tomb Raider King](/manga/dogulwang-110462) or [The Legend of the Northern Blade](/manga/the-legend-of-the-northern-blade-119521).",
+          "- **For high-stakes tower climbs:** Read [SSS-Class Revival Hunter](/manga/sss-class-revival-hunter-128067) or Second Life Ranker.",
+          "- **For instant System & raid pacing:** Jump into [Solo Max-Level Newbie](/manga/im-the-max-level-newbie-137280).",
+          "**What is the closest manhwa to Solo Leveling?** For private game knowledge and fast dungeon stomps, pick Solo Max-Level Newbie; for REDICE art style and massive payback, pick The Return of the Disaster-Class Hero.",
+          "**Is Solo Leveling finished?** Yes—the main 179-chapter manhwa and 21 epilogue chapters are complete, and [Solo Leveling: Ragnarok](/guides/solo-leveling-to-ragnarok-sequel-reading-guide) continues the universe with Jinwoo's son Suho."
+        ]
+      },
+      {
+        "heading": "Research Notes & Sources",
+        "body": [
+          "Compiled and verified by **Mahir Tariq** on December 29, 2026 against publisher release announcements and reading directories. Confirm local platform availability before purchasing episodes.",
+          "**Sources checked:** [Anime News Network: Tapas March 2027 closure](https://www.animenewsnetwork.com/news/2026-10-01/tapas-to-end-service-in-march-2027-leaving-readers-without-access-to-purchased-content/.242384), [Anime News Network: Omniscient Reader Season 2](https://www.animenewsnetwork.com/news/2026-11-21/omniscient-reader-viewpoint-webtoon-returns-with-season-2-and-a-new-promo-video/.244045), [ChapterBrief Manhwa Trackers](https://www.chapterbrief.net/blog/best-system-fantasy-manhwa)."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "best-manga-like-jujutsu-kaisen-and-chainsaw-man",
+    "title": "10 Best Dark Action Manga Like JJK & Chainsaw Man",
+    "summary": "Finished Jujutsu Kaisen and Chainsaw Man? Compare 10 dark action manga by tone, creator style, completion status, and licensed publishers.",
+    "category": "Reading Guide",
+    "author": "Mahir Tariq",
+    "publishedAt": "December 29, 2026",
+    "lastVerified": "December 29, 2026",
+    "readTime": "9 min read",
+    "coverImage": "/images/guides/105778-ppHaMwown6c9.jpg",
+    "tags": [
+      "Jujutsu Kaisen",
+      "Chainsaw Man",
+      "Dark Action Manga",
+      "Kagurabachi",
+      "Dandadan",
+      "VIZ Media"
+    ],
+    "relatedSlugs": [
+      "chainsaw-man-reading-order-and-release-guide",
+      "jujutsu-kaisen-manga-continuation-and-culling-game-guide",
+      "dandadan-manga-guide-and-simulpub-timing"
+    ],
+    "sections": [
+      {
+        "heading": "Filling the Post-JJK & Chainsaw Man Gap",
+        "body": [
+          "Jujutsu Kaisen hooked readers with rule-heavy cursed energy battles and permanent consequences, while Chainsaw Man twisted shonen expectations with devil horror, black comedy, and sudden emotional whiplash. With JJK concluded in 2024 (and its short Modulo spin-off wrapped in March 2026) and Chainsaw Man Part 2 wrapped on March 24, 2026, millions of readers are hunting for dark action series with real bite.",
+          "These ten picks share that exact DNA—either through former Fujimoto/Jump assistants carrying the torch, taut tactical magic systems, or grotesque monster action. Many carry mature content ratings, so check publisher age labels before picking them up."
+        ],
+        "table": {
+          "headers": [
+            "Title",
+            "Closest To",
+            "Status (Late Dec 2026)"
+          ],
+          "rows": [
+            [
+              "[Hell's Paradise: Jigokuraku](/manga/hells-paradise-jigokuraku-100994)",
+              "Both JJK & CSM",
+              "Finished (127 chapters)"
+            ],
+            [
+              "[Dorohedoro](/manga/dorohedoro-31133)",
+              "Chainsaw Man",
+              "Finished (23 volumes)"
+            ],
+            [
+              "[Kagurabachi](/manga/kagurabachi-169355)",
+              "Jujutsu Kaisen",
+              "Ongoing (Weekly Shonen Jump)"
+            ],
+            [
+              "[Fire Punch](/manga/fire-punch-87170)",
+              "Chainsaw Man (same author)",
+              "Finished (83 chapters)"
+            ],
+            [
+              "[Dandadan](/manga/dandadan-132029)",
+              "Both (former CSM assistant)",
+              "Ongoing (Shonen Jump+)"
+            ],
+            [
+              "[Choujin X](/manga/choujin-x-126693)",
+              "Both JJK & CSM",
+              "Ongoing"
+            ],
+            [
+              "[Gachiakuta](/manga/gachiakuta-144946)",
+              "Jujutsu Kaisen",
+              "Ongoing (resumed Nov 2026)"
+            ],
+            [
+              "[Tokyo Ghoul](/manga/tokyo-ghoul-63327)",
+              "Jujutsu Kaisen",
+              "Finished (+ :re complete)"
+            ],
+            [
+              "[Claymore](/manga/claymore-30583)",
+              "Jujutsu Kaisen",
+              "Finished (155 chapters)"
+            ],
+            [
+              "[Berserk](/manga/berserk-30002)",
+              "Darkest Fantasy Pick",
+              "Ongoing (irregular)"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "1. Hell's Paradise: Jigokuraku",
+        "image": {
+          "src": "/images/guides/cover-100994.png",
+          "alt": "Hell's Paradise Jigokuraku manga cover",
+          "layout": "cover",
+          "href": "/manga/hells-paradise-jigokuraku-100994"
+        },
+        "body": [
+          "**Creator:** Yuji Kaku · **Genre:** Dark Fantasy, Action, Supernatural Horror · **Publisher:** VIZ Media / MANGA Plus",
+          "Condemned shinobi Gabimaru the Hollow is offered a full pardon—if he sails to a lethal, uncharted island and returns with the Elixir of Life. Problem is, rival death-row convicts and watchful Yamada Asaemon executioners are hunting the exact same prize.",
+          "**Why read it:** Creator Yuji Kaku worked directly as Tatsuki Fujimoto's assistant, and it shows: grotesque plant-monstrous enemies, tactical Tao power rules, and a razor-tight, finished 127-chapter run."
+        ]
+      },
+      {
+        "heading": "2. Dorohedoro",
+        "image": {
+          "src": "/images/guides/cover-31133.png",
+          "alt": "Dorohedoro manga cover",
+          "layout": "cover",
+          "href": "/manga/dorohedoro-31133"
+        },
+        "body": [
+          "**Creator:** Q Hayashida · **Genre:** Dark Fantasy, Horror, Black Comedy · **Publisher:** VIZ Media",
+          "Curse victim Caiman has a reptile head and zero memory of who he used to be. Alongside tough gyoza cook Nikaido, he hunts magic users crossing from their sterile sky-world into the slum city known as the Hole.",
+          "**Why read it:** Q Hayashida's grimy crosshatched ink and joyful cast camaraderie alongside casual dismemberment make Dorohedoro the single closest tonal cousin to Chainsaw Man—and Fujimoto has cited it among his own influences."
+        ]
+      },
+      {
+        "heading": "3. Kagurabachi",
+        "image": {
+          "src": "/images/custom/169355.jpg",
+          "alt": "Kagurabachi manga cover",
+          "layout": "cover",
+          "href": "/manga/kagurabachi-169355"
+        },
+        "body": [
+          "**Creator:** Takeru Hokazono · **Genre:** Action, Dark Fantasy, Revenge · **Publisher:** MANGA Plus / VIZ Media",
+          "Chihiro Rokuhira wakes up every morning with fresh hatred after sorcerers murder his legendary swordsmith father and steal six enchanted katanas capable of tipping national wars. Wielding a secret seventh blade, Enten, he hunts the Hishaku syndicate through Japan's sorcerer underworld.",
+          "**Why read it:** Clean cinematic widescreen paneling, crisp swordplay rules, and one of Weekly Shonen Jump's sharpest ongoing battle paces."
+        ]
+      },
+      {
+        "heading": "4. Fire Punch",
+        "image": {
+          "src": "/images/guides/cover-87170.jpg",
+          "alt": "Fire Punch manga cover",
+          "layout": "cover",
+          "href": "/manga/fire-punch-87170"
+        },
+        "body": [
+          "**Creator:** Tatsuki Fujimoto · **Genre:** Post-Apocalyptic, Psychological, Action · **Publisher:** VIZ Media (Mature)",
+          "In a frozen wasteland ruled by brutal \"Blessed\" warlords, regenerative teenager Agni is cursed to burn endlessly under inextinguishable flames. Built purely out of Fujimoto's unfiltered early impulses, its 83 chapters spiral from revenge into bleak, unsettling psychological absurdity.",
+          "**Why read it:** Same mind behind Chainsaw Man at his rawest and strangest. Strictly for adult readers comfortable with severe horror themes."
+        ]
+      },
+      {
+        "heading": "5. Dandadan",
+        "image": {
+          "src": "/images/guides/132029-V1x9JAh3G8QK.jpg",
+          "alt": "Dandadan manga cover",
+          "layout": "cover",
+          "href": "/manga/dandadan-132029"
+        },
+        "body": [
+          "**Creator:** Yukinobu Tatsu · **Genre:** Supernatural, Sci-Fi, Action, Comedy · **Publisher:** MANGA Plus / VIZ Media",
+          "Ghost-believer Momo Ayase and occult nerd Okarun bet on whether spirits or aliens are real—and instantly get ambushed by both on the same night. Former Fujimoto assistant Yukinobu Tatsu turns every weekly spread into kinetic monster madness.",
+          "**Why read it:** Lighter comedy and genuine heart than JJK, paired with jaw-dropping supernatural double-page spreads that rival modern Jump's best action."
+        ]
+      },
+      {
+        "heading": "6. Choujin X",
+        "image": {
+          "src": "/images/custom/126693.jpg",
+          "alt": "Choujin X manga cover",
+          "layout": "cover",
+          "href": "/manga/choujin-x-126693"
+        },
+        "body": [
+          "**Creator:** Sui Ishida · **Genre:** Dark Fantasy, Superpowers, Action · **Publisher:** MANGA Plus / VIZ Media",
+          "Timid high schooler Tokio Kurohara injects a dangerous serum alongside his popular best friend Azuma during a mugging, transforming both into \"Choujin\"—superhumans whose twisted powers reflect their insecurities and threaten to turn them into beasts.",
+          "**Why read it:** Unpredictable body horror, crooked comedy, and morally gray clashes released on creator Sui Ishida's flexible schedule."
+        ]
+      },
+      {
+        "heading": "7. Gachiakuta",
+        "image": {
+          "src": "/images/guides/cover-144946.jpg",
+          "alt": "Gachiakuta manga cover",
+          "layout": "cover",
+          "href": "/manga/gachiakuta-144946"
+        },
+        "body": [
+          "**Creator:** Kei Urana (Graffiti: Hideyoshi Ando) · **Genre:** Dark Fantasy, Action · **Publisher:** Kodansha K Manga / Kodansha USA",
+          "Falsely condemned for murder in a pristine floating city, scarred scavenger Rudo is dropped into the toxic Pit below—where cherished everyday items awaken into soulful weapons called Vital Instruments.",
+          "**Why read it:** Chunky street-art ink work, inventive object-powered team battles, and fierce anger at class injustice. Back from its 2026 research hiatus as of November 11, 2026."
+        ]
+      },
+      {
+        "heading": "8. Tokyo Ghoul",
+        "image": {
+          "src": "/images/guides/63327-uaFaG1HAJ0tK.jpg",
+          "alt": "Tokyo Ghoul manga cover",
+          "layout": "cover",
+          "href": "/manga/tokyo-ghoul-63327"
+        },
+        "body": [
+          "**Creator:** Sui Ishida · **Genre:** Dark Fantasy, Horror, Psychological · **Publisher:** VIZ Media (Completed)",
+          "Quiet college bookworm Ken Kaneki barely survives a deadly date—only to wake up with transplanted organs from a human-eating ghoul. Caught between ruthless CCG investigators and underground ghoul wards, his struggle echoes Yuji Itadori's internal monster curse from start to finish (continuing in Tokyo Ghoul:re).",
+          "**Why read it:** Essential dark tragedy if you loved Jujutsu Kaisen's inner-vessel torment and Shibuya-style moral grayness."
+        ]
+      },
+      {
+        "heading": "9. Claymore",
+        "image": {
+          "src": "/images/guides/cover-30583.png",
+          "alt": "Claymore manga cover",
+          "layout": "cover",
+          "href": "/manga/claymore-30583"
+        },
+        "body": [
+          "**Creator:** Norihiro Yagi · **Genre:** Dark Fantasy, Action, Horror · **Publisher:** VIZ Media (Completed Box Set)",
+          "An icy medieval continent relies on silver-eyed half-Yoma mercenaries to slaughter shapeshifting predators—yet using too much demonic energy risks transforming a warrior permanently into an unstoppable Awakened Being.",
+          "**Why read it:** Crisp black-and-white monster designs, relentless sword battles, and a complete 155-chapter arc that commits cleanly to its stakes."
+        ]
+      },
+      {
+        "heading": "10. Berserk",
+        "image": {
+          "src": "/images/guides/30002-3TuoSMl20fUX.jpg",
+          "alt": "Berserk manga cover",
+          "layout": "cover",
+          "href": "/manga/berserk-30002"
+        },
+        "body": [
+          "**Creator:** Kentaro Miura (Continued by Studio Gaga & Kouji Mori) · **Genre:** Dark Fantasy, Horror · **Publisher:** Dark Horse Comics (Mature)",
+          "Branded as an eternal sacrifice to demonic Apostles, lone mercenary Guts swings a massive iron slab through cursed medieval kingdoms in pursuit of vengeance and sanity. Strictly for mature adults due to extreme graphic violence and sexual violence.",
+          "**Why read it:** The dark-fantasy benchmark behind countless modern shonen series—from curse brands to tragic betrayal."
+        ]
+      },
+      {
+        "heading": "Where to Start + FAQ",
+        "body": [
+          "- **Want a tight, completed binge?** Start with [Hell's Paradise](/manga/hells-paradise-jigokuraku-100994) or [Fire Punch](/manga/fire-punch-87170).",
+          "- **Want grotesque humor & chaos like Chainsaw Man?** Pick [Dorohedoro](/manga/dorohedoro-31133) or [Dandadan](/manga/dandadan-132029).",
+          "- **Want weekly battle hype like JJK?** Follow [Kagurabachi](/manga/kagurabachi-169355) on MANGA Plus or VIZ.",
+          "**Which manga is closest to Chainsaw Man?** Dorohedoro matches its gory deadpan absurdity best, while Fire Punch shares creator Tatsuki Fujimoto's unmistakable voice in a far bleaker world.",
+          "**Which manga is closest to Jujutsu Kaisen?** Hell's Paradise delivers similar lethal ensemble fights and clear power mechanics, while Kagurabachi captures its cinematic sorcery-duel tension."
+        ]
+      },
+      {
+        "heading": "Research Notes & Sources",
+        "body": [
+          "Compiled and verified by **Mahir Tariq** on December 29, 2026 against official publisher schedules and series listings.",
+          "**Sources checked:** [Crunchyroll News: Chainsaw Man conclusion](https://www.crunchyroll.com/news/latest/2026/3/24/chainsaw-man-manga-ends), [VIZ Shonen Jump: Kagurabachi](https://www.viz.com/shonenjump/chapters/kagurabachi), [VIZ: Dandadan](https://www.viz.com/shonenjump/chapters/dandadan), [Anime Explained: Gachiakuta return](https://www.animeexplained.com/news/gachiakuta-returns-with-a-special-chapter/)."
+        ]
       }
     ]
   }

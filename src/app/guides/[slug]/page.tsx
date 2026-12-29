@@ -348,29 +348,78 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
               </h2>
             )}
 
-            {/* Inline Section Image Graphic */}
-            {section.image && (
-              <figure className="my-6 rounded-2xl overflow-hidden border border-[#2a3344] bg-[#0c0e12] shadow-xl">
-                <img
-                  src={section.image.src}
-                  alt={section.image.alt}
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-auto object-cover max-h-[550px]"
-                />
-                {section.image.caption && (
-                  <figcaption className="p-3 text-center text-xs font-mono text-[#5e6b82] border-t border-[#1e2430] bg-[#13171f]/60">
-                    {section.image.caption}
-                  </figcaption>
+            {/* Inline Section Image Graphic or Portrait Cover Layout */}
+            {section.image?.layout === "cover" ? (
+              <div className="flex flex-col sm:flex-row gap-5 items-start pt-1">
+                {section.image.href ? (
+                  <Link
+                    href={section.image.href}
+                    className="w-32 sm:w-40 aspect-[3/4.3] shrink-0 rounded-xl overflow-hidden border border-[#2a3344] hover:border-blue-500/60 bg-[#0c0e12] shadow-lg transition-colors block group"
+                  >
+                    <img
+                      src={section.image.src}
+                      alt={section.image.alt}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                    />
+                  </Link>
+                ) : (
+                  <div className="w-32 sm:w-40 aspect-[3/4.3] shrink-0 rounded-xl overflow-hidden border border-[#2a3344] bg-[#0c0e12] shadow-lg">
+                    <img
+                      src={section.image.src}
+                      alt={section.image.alt}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                 )}
-              </figure>
-            )}
+                <div className="space-y-3 flex-1 min-w-0">
+                  {section.body?.map((p, pIdx) => (
+                    <p key={pIdx} className="leading-relaxed text-[#94a1b5]">
+                      {renderFormattedText(p)}
+                    </p>
+                  ))}
+                  {section.image.href && (
+                    <div className="pt-1">
+                      <Link
+                        href={section.image.href}
+                        className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-blue-400 hover:text-blue-300 hover:underline"
+                      >
+                        <span>Read full review &amp; official links</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </Link>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <>
+                {section.image && (
+                  <figure className="my-6 rounded-2xl overflow-hidden border border-[#2a3344] bg-[#0c0e12] shadow-xl">
+                    <img
+                      src={section.image.src}
+                      alt={section.image.alt}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-auto object-cover max-h-[550px]"
+                    />
+                    {section.image.caption && (
+                      <figcaption className="p-3 text-center text-xs font-mono text-[#5e6b82] border-t border-[#1e2430] bg-[#13171f]/60">
+                        {section.image.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                )}
 
-            {section.body?.map((p, pIdx) => (
-              <p key={pIdx} className="leading-relaxed text-[#94a1b5]">
-                {renderFormattedText(p)}
-              </p>
-            ))}
+                {section.body?.map((p, pIdx) => (
+                  <p key={pIdx} className="leading-relaxed text-[#94a1b5]">
+                    {renderFormattedText(p)}
+                  </p>
+                ))}
+              </>
+            )}
 
             {/* Custom Callout Box */}
             {section.callout && (
