@@ -120,7 +120,7 @@ export function isValidGuideAction(action: unknown): action is GuideModerationAc
 function sanitizeImagePath(raw: unknown, fallback: string): string | null {
   if (typeof raw !== "string" || !raw.trim()) return fallback;
   const val = raw.trim();
-  if (val.startsWith("/images/")) return val.slice(0, 300);
+  if (val.startsWith("/images/") || val.startsWith("/api/guide-cover/")) return val.slice(0, 300);
   if (val.startsWith("https://")) return val.slice(0, 500);
   return null;
 }
@@ -246,10 +246,13 @@ export function validateGuideSubmission(input: Record<string, unknown>):
     typeof input.readTime === "string" && input.readTime.trim()
       ? stripHtml(input.readTime).slice(0, 40)
       : "7 min read";
-  const coverImage = sanitizeImagePath(
-    input.coverImage,
-    "/images/guides/winter-2027-anime-hero.png"
-  );
+  const isDefaultPlaceholder =
+    typeof input.coverImage !== "string" ||
+    !input.coverImage.trim() ||
+    input.coverImage.trim() === "/images/guides/winter-2027-anime-hero.png";
+  const coverImage = isDefaultPlaceholder && slug
+    ? `/api/guide-cover/${slug}`
+    : sanitizeImagePath(input.coverImage, slug ? `/api/guide-cover/${slug}` : "/images/guides/winter-2027-anime-hero.png");
   const tags = sanitizeStringList(input.tags, 10, 50);
   const relatedSlugs = sanitizeStringList(input.relatedSlugs, 6, 160).filter((s) => SLUG_REGEX.test(s));
   const sections = sanitizeSections(input.sections);
@@ -387,4 +390,43 @@ export async function getAllPublishedGuides(): Promise<GuideArticle[]> {
     merged.push(guide);
   }
   return merged;
+}
+
+/**
+ * Fetches a single guide by slug (including pending drafts) for cover rendering.
+ */
+export async function getGuideForCover(slug: string): Promise<GuideArticle | null> {
+  const staticMatch = EDITORIAL_GUIDES.find((g) => g.slug === slug);
+  if (staticMatch) return staticMatch;
+
+  try {
+    if (pool) {
+      await ensureGuideTables();
+      const row = await queryOne<GuideSubmissionItem>(
+        `SELECT id, slug, title, summary, category, author, published_at, last_verified,
+                read_time, cover_image, tags, related_slugs, sections, source_urls,
+                needs_human_signoff, submitted_by, status, reviewed_by, reviewed_at,
+                review_note, created_at, updated_at
+         FROM public.guide_submissions
+         WHERE slug = $1
+         LIMIT 1;`,
+        [slug]
+      );
+      if (row) return rowToGuideArticle(row);
+    } else if (supabaseUrl && supabaseAnonKey) {
+      const supabase = createClient(supabaseUrl, supabaseAnonKey);
+      const { data } = await supabase
+        .from("guide_submissions")
+        .select(
+          "id, slug, title, summary, category, author, published_at, last_verified, read_time, cover_image, tags, related_slugs, sections, source_urls, needs_human_signoff, submitted_by, status, reviewed_by, reviewed_at, review_note, created_at, updated_at"
+        )
+        .eq("slug", slug)
+        .eq("status", "approved")
+        .maybeSingle();
+      if (data) return rowToGuideArticle(data as GuideSubmissionItem);
+    }
+  } catch {
+    return null;
+  }
+  return null;
 }

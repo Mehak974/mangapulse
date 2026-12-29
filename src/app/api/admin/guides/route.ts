@@ -185,18 +185,31 @@ export async function POST(req: NextRequest) {
       ]
     );
 
-    if (actorId && saved) {
+    if (!saved) {
+      return NextResponse.json({ error: "Failed to save pending guide submission." }, { status: 500 });
+    }
+
+    if (actorId) {
       await recordAuditLog(actorId, "GUIDE_SUBMISSION_CREATED", saved.id, {
         slug: saved.slug,
         submittedBy: saved.submitted_by,
       });
     }
 
+    const coverUrl = `${SITE_URL}${
+      saved.cover_image.startsWith("/") ? saved.cover_image : `/api/guide-cover/${saved.slug}`
+    }`;
+
     return NextResponse.json(
       {
         ok: true,
         submission: saved,
         status: "pending",
+        guideUrl: `${SITE_URL}/guides/${saved.slug}`,
+        coverUrl,
+        reelCoverUrl: `${SITE_URL}/api/guide-cover/${saved.slug}?format=reel`,
+        squareCoverUrl: `${SITE_URL}/api/guide-cover/${saved.slug}?format=square`,
+        adminUrl: `${SITE_URL}/admin`,
         message: "Guide saved as pending. Approve in /admin -> Pending Guides to publish live.",
       },
       { status: 201 }
@@ -298,8 +311,47 @@ export async function PATCH(req: NextRequest) {
       // Non-fatal outside Next request context
     }
 
+    const publishedUrl = `${SITE_URL}/guides/${existing.slug}`;
+    const coverImageUrl = existing.cover_image.startsWith("http")
+      ? existing.cover_image
+      : `${SITE_URL}${existing.cover_image}`;
+    let socialWebhookTriggered = false;
+
     if (action === "approve") {
-      submitToIndexNow([`${SITE_URL}/guides/${existing.slug}`, `${SITE_URL}/guides`]).catch(() => {});
+      submitToIndexNow([publishedUrl, `${SITE_URL}/guides`]).catch(() => {});
+
+      const socialWebhookUrl = (process.env.SOCIAL_BOT_WEBHOOK_URL || "").trim();
+      if (socialWebhookUrl && /^https:\/\//i.test(socialWebhookUrl)) {
+        const socialSecret = (process.env.SOCIAL_BOT_SECRET || "").trim();
+        try {
+          const hookRes = await fetch(socialWebhookUrl, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              ...(socialSecret ? { Authorization: `Bearer ${socialSecret}` } : {}),
+            },
+            body: JSON.stringify({
+              event: "guide_published",
+              url: publishedUrl,
+              slug: existing.slug,
+              title: finalTitle,
+              summary: finalSummary,
+              category: existing.category,
+              cover_image: coverImageUrl,
+              square_image: `${SITE_URL}/api/guide-cover/${existing.slug}?format=square`,
+              reel_image: `${SITE_URL}/api/guide-cover/${existing.slug}?format=reel`,
+              tags: existing.tags || [],
+              series_covers: (finalSections || [])
+                .map((s) => s.image?.src)
+                .filter((s): s is string => typeof s === "string" && s.length > 0),
+            }),
+            signal: AbortSignal.timeout(5000),
+          });
+          socialWebhookTriggered = hookRes.ok;
+        } catch (hookErr) {
+          console.warn("Social bot webhook dispatch failed (non-fatal):", hookErr);
+        }
+      }
     }
 
     await recordAuditLog(
@@ -310,10 +362,15 @@ export async function PATCH(req: NextRequest) {
         slug: existing.slug,
         title: finalTitle,
         reviewNote,
+        socialWebhookTriggered,
       }
     );
 
-    return NextResponse.json({ submission: updated });
+    return NextResponse.json({
+      submission: updated,
+      publishedUrl,
+      socialWebhookTriggered,
+    });
   } catch (err: any) {
     console.error("Error moderating guide submission:", err);
     return NextResponse.json({ error: "Failed to moderate guide submission." }, { status: 500 });

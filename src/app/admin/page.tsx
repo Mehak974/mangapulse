@@ -466,7 +466,9 @@ export default function AdminDashboardPage() {
       await fetchGuideSubmissions();
       showToast(
         action === "approve"
-          ? "Guide approved and published to /guides & sitemap.xml!"
+          ? data.socialWebhookTriggered
+            ? "Guide published to /guides & sitemap.xml + Bot 2 triggered!"
+            : "Guide approved and published to /guides & sitemap.xml!"
           : "Guide submission declined."
       );
     } catch (err: any) {

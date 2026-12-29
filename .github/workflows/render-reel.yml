@@ -1,0 +1,112 @@
+name: Render 9:16 Social Reel MP4
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Guide URL slug"
+        required: true
+        type: string
+      reel_image_url:
+        description: "1080x1920 PNG cover URL"
+        required: true
+        type: string
+      blog_url:
+        description: "Published MangaPulse guide URL"
+        required: true
+        type: string
+      title:
+        description: "Guide title"
+        required: true
+        type: string
+      caption:
+        description: "Social Reel caption"
+        required: false
+        type: string
+        default: ""
+      voice_script:
+        description: "12-18s spoken script for Edge TTS narration"
+        required: false
+        type: string
+        default: ""
+      callback_url:
+        description: "n8n Bot 2 Reel-Ready webhook URL"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  render-reel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install edge-tts
+        run: python3 -m pip install --quiet edge-tts
+
+      - name: Download 9:16 Cover & Synthesize Voiceover
+        env:
+          REEL_IMG: ${{ inputs.reel_image_url }}
+          SCRIPT: ${{ inputs.voice_script }}
+        run: |
+          curl -fsSL "$REEL_IMG" -o reel_bg.png
+          if [ -n "$SCRIPT" ]; then
+            edge-tts --voice "en-US-AndrewNeural" --text "$SCRIPT" --write-media voice.mp3 || true
+          fi
+
+      - name: Render 1080x1920 H.264/AAC MP4
+        run: |
+          if [ -s voice.mp3 ]; then
+            DUR=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 voice.mp3 | awk '{d=$1+1.2; if (d<10) d=10; if (d>28) d=28; printf "%.2f", d}')
+            ffmpeg -y -loop 1 -i reel_bg.png -i voice.mp3 \
+              -vf "scale=1200:2134,zoompan=z='min(zoom+0.0008,1.08)':d=30*${DUR}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,fade=t=in:st=0:d=0.4" \
+              -t "$DUR" -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart reel.mp4
+          else
+            ffmpeg -y -loop 1 -i reel_bg.png -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 \
+              -vf "scale=1200:2134,zoompan=z='min(zoom+0.0008,1.08)':d=360:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,fade=t=in:st=0:d=0.4" \
+              -t 12 -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart reel.mp4
+          fi
+
+      - name: Upload MP4 to GitHub Release Asset
+        id: upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUG: ${{ inputs.slug }}
+        run: |
+          SAFE_TAG="reel-${SLUG//[^a-zA-Z0-9-]/}"
+          SAFE_TAG="${SAFE_TAG:0:60}"
+          gh release delete "$SAFE_TAG" -y >/dev/null 2>&1 || true
+          gh release create "$SAFE_TAG" reel.mp4 --title "Reel Asset: $SLUG" --notes "Auto-generated 9:16 MP4 for $SLUG"
+          MP4_URL="https://github.com/${{ github.repository }}/releases/download/${SAFE_TAG}/reel.mp4"
+          echo "mp4_url=$MP4_URL" >> "$GITHUB_OUTPUT"
+
+      - name: Notify Bot 2 Callback Webhook
+        if: inputs.callback_url != ''
+        env:
+          CALLBACK_URL: ${{ inputs.callback_url }}
+          MP4_URL: ${{ steps.upload.outputs.mp4_url }}
+          SLUG: ${{ inputs.slug }}
+          BLOG_URL: ${{ inputs.blog_url }}
+          TITLE: ${{ inputs.title }}
+          CAPTION: ${{ inputs.caption }}
+          REEL_IMG: ${{ inputs.reel_image_url }}
+        run: |
+          python3 - << 'PY'
+          import json, os, urllib.request
+          payload = json.dumps({
+            "slug": os.environ["SLUG"],
+            "blog_url": os.environ["BLOG_URL"],
+            "title": os.environ["TITLE"],
+            "caption": os.environ["CAPTION"],
+            "mp4_url": os.environ["MP4_URL"],
+            "reel_image_url": os.environ["REEL_IMG"],
+          }).encode("utf-8")
+          req = urllib.request.Request(
+            os.environ["CALLBACK_URL"],
+            data=payload,
+            headers={"Content-Type": "application/json", "User-Agent": "MangaPulse-ReelBot/1.0"},
+            method="POST"
+          )
+          urllib.request.urlopen(req, timeout=20)
+          PY
