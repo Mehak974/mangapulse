@@ -4,12 +4,12 @@ import { Clock, Calendar, Tag, ExternalLink, ShieldCheck } from "lucide-react";
 import type { GuideArticle } from "@/data/guidesData";
 
 /**
- * Safely renders inline Markdown links [text](url) and **bold** spans inside guide copy.
+ * Safely renders inline Markdown links [text](url), **bold**, and ==highlighted== spans inside guide copy.
  */
 export function renderFormattedGuideText(text: string) {
   if (!text) return "";
   const parts: (string | React.ReactNode)[] = [];
-  const regex = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
+  const regex = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|==([^\s=][^=\n]*?[^\s=]|[^\s=])==/g;
   let lastIndex = 0;
   let match;
 
@@ -39,6 +39,15 @@ export function renderFormattedGuideText(text: string) {
         <strong key={match.index} className="text-white font-semibold">
           {match[3]}
         </strong>
+      );
+    } else if (match[4]) {
+      parts.push(
+        <mark
+          key={match.index}
+          className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-200 border border-amber-500/30 font-semibold"
+        >
+          {match[4]}
+        </mark>
       );
     }
     lastIndex = regex.lastIndex;

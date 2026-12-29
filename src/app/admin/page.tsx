@@ -2598,7 +2598,7 @@ export default function AdminDashboardPage() {
 
                       <div className="space-y-1">
                         <label className="text-[11px] font-mono text-[#94a1b5]">
-                          Sections JSON (add personal editor notes or edit copy before publishing)
+                          Sections JSON (edit copy or use **bold** / ==highlight key facts== before publishing)
                         </label>
                         <textarea
                           rows={12}

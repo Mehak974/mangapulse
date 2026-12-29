@@ -51,7 +51,7 @@ function extractFaqs(guide: GuideArticle): { question: string; answer: string }[
       for (const item of section.body) {
         const match = item.match(/^\*\*(.+?\?)\*\*\s*(.+)$/);
         if (match && (isFaqHeading || match[1].length > 10)) {
-          const cleanAnswer = match[2].replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").trim();
+          const cleanAnswer = match[2].replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/==([^=\n]+?)==/g, "$1").trim();
           faqs.push({
             question: match[1].trim(),
             answer: cleanAnswer,
@@ -62,7 +62,7 @@ function extractFaqs(guide: GuideArticle): { question: string; answer: string }[
     if (section.subheadings && isFaqHeading) {
       for (const sub of section.subheadings) {
         if (sub.title.endsWith("?")) {
-          const answer = sub.body.join(" ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").trim();
+          const answer = sub.body.join(" ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/==([^=\n]+?)==/g, "$1").trim();
           faqs.push({
             question: sub.title.trim(),
             answer,

@@ -211,6 +211,10 @@ assert.ok(
   homeDescMatch && homeDescMatch[1].length >= 80 && homeDescMatch[1].length <= 158,
   "Homepage meta description must stay within 80-158 chars"
 );
+const guideViewSrc = fs.readFileSync("src/components/GuideArticleView.tsx", "utf8");
+assert.ok(guideViewSrc.includes("<mark") && guideViewSrc.includes("=="), "GuideArticleView must support ==highlighted== key facts");
+const guideSlugSrc = fs.readFileSync("src/app/guides/[slug]/page.tsx", "utf8");
+assert.ok(guideSlugSrc.includes(".replace(/==([^=\\n]+?)==/g"), "extractFaqs must strip ==highlight== syntax from FAQ schema");
 console.log("✔ SEO/AEO/GEO structural invariants passed.");
 
 console.log("\n All 9 test invariant suites passed successfully (0 errors).");
