@@ -24,6 +24,7 @@ import {
   Lock,
   Unlock,
   Play,
+  Eye,
   EyeOff,
   Flame,
   Globe,
@@ -47,6 +48,8 @@ import type {
   GuideSubmissionItem,
   GuideSubmissionStatus,
 } from "@/lib/guideSubmissionsDb";
+import type { GuideArticle } from "@/data/guidesData";
+import GuideArticleView from "@/components/GuideArticleView";
 import {
   AdminTelemetryUser,
   AuditLogItem,
@@ -143,6 +146,42 @@ export default function AdminDashboardPage() {
   const [guideSectionsEdit, setGuideSectionsEdit] = useState("");
   const [guideReviewNote, setGuideReviewNote] = useState("");
   const [moderatingGuideId, setModeratingGuideId] = useState<string | null>(null);
+  const [guideViewMode, setGuideViewMode] = useState<"edit" | "preview">("edit");
+  const [guideFullPreviewOpen, setGuideFullPreviewOpen] = useState(false);
+
+  const buildPreviewGuide = (item: GuideSubmissionItem): { guide: GuideArticle; jsonError: string | null } => {
+    let sections = item.sections || [];
+    let jsonError: string | null = null;
+    if (guideSectionsEdit.trim()) {
+      try {
+        const parsed = JSON.parse(guideSectionsEdit);
+        if (Array.isArray(parsed)) {
+          sections = parsed as GuideArticle["sections"];
+        } else {
+          jsonError = "Sections JSON must be an array.";
+        }
+      } catch (e: any) {
+        jsonError = e?.message || "Invalid Sections JSON syntax (showing saved draft sections).";
+      }
+    }
+    return {
+      guide: {
+        slug: item.slug,
+        title: guideTitleEdit.trim() || item.title,
+        summary: guideSummaryEdit.trim() || item.summary,
+        category: item.category,
+        author: item.author || "Mahir Tariq",
+        publishedAt: item.published_at || "Draft",
+        lastVerified: item.last_verified || undefined,
+        readTime: item.read_time || "6 min read",
+        coverImage: item.cover_image || `/api/guide-cover/${item.slug}`,
+        tags: item.tags || [],
+        relatedSlugs: item.related_slugs || [],
+        sections,
+      },
+      jsonError,
+    };
+  };
 
   const showToast = (message: string, type: "success" | "error" = "success") => {
     setToastMessage(message);
@@ -2426,8 +2465,11 @@ export default function AdminDashboardPage() {
             {/* Guide Inspection & Approval Panel */}
             <div className="lg:col-span-7 rounded-xl bg-[#13171f] border border-[#2a3344] p-5 flex flex-col justify-between min-h-[480px]">
               {selectedGuide ? (
+                (() => {
+                  const { guide: previewGuide, jsonError } = buildPreviewGuide(selectedGuide);
+                  return (
                 <div className="space-y-4">
-                  <div className="flex items-start justify-between gap-3 border-b border-[#2a3344] pb-3">
+                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#2a3344] pb-3">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-[11px] font-mono text-blue-400">
@@ -2447,17 +2489,47 @@ export default function AdminDashboardPage() {
                       </div>
                       <p className="text-xs text-[#94a1b5]">
                         By <strong className="text-white">{selectedGuide.author}</strong> •{" "}
-                        {selectedGuide.read_time} • {selectedGuide.sections?.length || 0} sections
+                        {selectedGuide.read_time} • {previewGuide.sections?.length || 0} sections
                       </p>
                     </div>
 
-                    {selectedGuide.cover_image && (
-                      <img
-                        src={selectedGuide.cover_image}
-                        alt={selectedGuide.title}
-                        className="w-28 h-16 object-cover rounded-lg border border-[#2a3344] bg-[#0c0e12] shrink-0"
-                      />
-                    )}
+                    <div className="flex items-center gap-2">
+                      <div className="inline-flex rounded-lg bg-[#0c0e12] border border-[#2a3344] p-0.5">
+                        <button
+                          type="button"
+                          onClick={() => setGuideViewMode("edit")}
+                          className={`px-2.5 py-1 rounded-md text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors ${
+                            guideViewMode === "edit"
+                              ? "bg-blue-600 text-white"
+                              : "text-[#94a1b5] hover:text-white"
+                          }`}
+                        >
+                          <Pencil className="w-3 h-3" />
+                          <span>Edit</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setGuideViewMode("preview")}
+                          className={`px-2.5 py-1 rounded-md text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors ${
+                            guideViewMode === "preview"
+                              ? "bg-blue-600 text-white"
+                              : "text-[#94a1b5] hover:text-white"
+                          }`}
+                        >
+                          <Eye className="w-3 h-3" />
+                          <span>Preview</span>
+                        </button>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setGuideFullPreviewOpen(true)}
+                        className="px-2.5 py-1.5 rounded-lg bg-[#0c0e12] hover:bg-[#1a1f2a] text-[#cbd5e1] border border-[#2a3344] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                      >
+                        <Eye className="w-3.5 h-3.5 text-blue-400" />
+                        <span>Full Screen</span>
+                      </button>
+                    </div>
                   </div>
 
                   {selectedGuide.source_urls && selectedGuide.source_urls.length > 0 && (
@@ -2482,49 +2554,61 @@ export default function AdminDashboardPage() {
                     </div>
                   )}
 
-                  <div className="grid grid-cols-1 gap-3">
-                    <div className="space-y-1">
-                      <div className="flex justify-between text-[11px] font-mono text-[#94a1b5]">
-                        <label>SEO Title (max 55 chars)</label>
-                        <span className={guideTitleEdit.length > 55 ? "text-red-400" : "text-emerald-400"}>
-                          {guideTitleEdit.length} / 55
-                        </span>
-                      </div>
-                      <input
-                        type="text"
-                        value={guideTitleEdit}
-                        onChange={(e) => setGuideTitleEdit(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-white focus:outline-none focus:border-blue-500"
-                      />
+                  {jsonError && (
+                    <div className="p-2.5 rounded-lg bg-red-500/10 border border-red-500/30 text-[11px] text-red-300 font-mono">
+                      JSON notice: {jsonError}
                     </div>
+                  )}
 
-                    <div className="space-y-1">
-                      <div className="flex justify-between text-[11px] font-mono text-[#94a1b5]">
-                        <label>Meta Summary (20–155 chars)</label>
-                        <span className={guideSummaryEdit.length > 155 ? "text-red-400" : "text-emerald-400"}>
-                          {guideSummaryEdit.length} / 155
-                        </span>
+                  {guideViewMode === "preview" ? (
+                    <div className="rounded-xl bg-[#0c0e12] border border-[#2a3344] p-5 sm:p-6 max-h-[680px] overflow-y-auto">
+                      <GuideArticleView guide={previewGuide} preview />
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 gap-3">
+                      <div className="space-y-1">
+                        <div className="flex justify-between text-[11px] font-mono text-[#94a1b5]">
+                          <label>SEO Title (max 55 chars)</label>
+                          <span className={guideTitleEdit.length > 55 ? "text-red-400" : "text-emerald-400"}>
+                            {guideTitleEdit.length} / 55
+                          </span>
+                        </div>
+                        <input
+                          type="text"
+                          value={guideTitleEdit}
+                          onChange={(e) => setGuideTitleEdit(e.target.value)}
+                          className="w-full px-3 py-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-white focus:outline-none focus:border-blue-500"
+                        />
                       </div>
-                      <textarea
-                        rows={2}
-                        value={guideSummaryEdit}
-                        onChange={(e) => setGuideSummaryEdit(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-white focus:outline-none focus:border-blue-500"
-                      />
-                    </div>
 
-                    <div className="space-y-1">
-                      <label className="text-[11px] font-mono text-[#94a1b5]">
-                        Sections JSON (add personal editor notes or edit copy before publishing)
-                      </label>
-                      <textarea
-                        rows={10}
-                        value={guideSectionsEdit}
-                        onChange={(e) => setGuideSectionsEdit(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] font-mono text-[11px] text-[#cbd5e1] focus:outline-none focus:border-blue-500"
-                      />
+                      <div className="space-y-1">
+                        <div className="flex justify-between text-[11px] font-mono text-[#94a1b5]">
+                          <label>Meta Summary (20–155 chars)</label>
+                          <span className={guideSummaryEdit.length > 155 ? "text-red-400" : "text-emerald-400"}>
+                            {guideSummaryEdit.length} / 155
+                          </span>
+                        </div>
+                        <textarea
+                          rows={2}
+                          value={guideSummaryEdit}
+                          onChange={(e) => setGuideSummaryEdit(e.target.value)}
+                          className="w-full px-3 py-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] text-xs text-white focus:outline-none focus:border-blue-500"
+                        />
+                      </div>
+
+                      <div className="space-y-1">
+                        <label className="text-[11px] font-mono text-[#94a1b5]">
+                          Sections JSON (add personal editor notes or edit copy before publishing)
+                        </label>
+                        <textarea
+                          rows={12}
+                          value={guideSectionsEdit}
+                          onChange={(e) => setGuideSectionsEdit(e.target.value)}
+                          className="w-full px-3 py-2 rounded-lg bg-[#0c0e12] border border-[#2a3344] font-mono text-[11px] text-[#cbd5e1] focus:outline-none focus:border-blue-500"
+                        />
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   <input
                     type="text"
@@ -2571,7 +2655,33 @@ export default function AdminDashboardPage() {
                       <span>Delete</span>
                     </button>
                   </div>
+
+                  {guideFullPreviewOpen && (
+                    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-start justify-center p-4 sm:p-6 overflow-y-auto">
+                      <div className="w-full max-w-5xl rounded-2xl bg-[#0c0e12] border border-[#2a3344] shadow-2xl overflow-hidden my-4">
+                        <div className="flex items-center justify-between px-5 py-3.5 bg-[#13171f] border-b border-[#2a3344]">
+                          <div className="flex items-center gap-2 text-xs font-mono text-[#94a1b5]">
+                            <Eye className="w-4 h-4 text-blue-400" />
+                            <span>Live Blog Preview — /guides/{selectedGuide.slug}</span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setGuideFullPreviewOpen(false)}
+                            className="p-1.5 rounded-lg text-[#94a1b5] hover:text-white hover:bg-[#1a1f2a] cursor-pointer"
+                            aria-label="Close preview"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+                        <div className="max-w-4xl mx-auto px-4 sm:px-8 py-8">
+                          <GuideArticleView guide={previewGuide} preview />
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
+                  );
+                })()
               ) : (
                 <div className="flex-1 flex flex-col items-center justify-center text-center p-6 space-y-2 text-[#5e6b82]">
                   <BookOpen className="w-9 h-9 text-[#3d4960]" />
