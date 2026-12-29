@@ -4208,5 +4208,363 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
         ]
       }
     ]
+  },
+  {
+    "slug": "naruto-shadow-rising-release-date-story",
+    "title": "Naruto: Shadow Rising Release Date, Story & Info",
+    "summary": "Masashi Kishimoto returns with Naruto: Shadow Rising in 2027. See the release window, Team 7 road-trip story, run length, and timeline.",
+    "category": "Industry Guide",
+    "author": "Mahir Tariq",
+    "publishedAt": "December 29, 2026",
+    "lastVerified": "December 29, 2026",
+    "readTime": "6 min read",
+    "coverImage": "/images/guides/cover-30011.jpg",
+    "tags": [
+      "Naruto Shadow Rising",
+      "Masashi Kishimoto",
+      "Weekly Shonen Jump",
+      "Project Rasengan",
+      "Boruto Two Blue Vortex",
+      "2027 Manga"
+    ],
+    "relatedSlugs": [
+      "biggest-new-manga-launching-in-2027",
+      "jump-festa-2027-schedule-stream-times",
+      "official-manga-simulpub-guide-2026"
+    ],
+    "sections": [
+      {
+        "heading": "Quick Facts: Naruto: Shadow Rising at a Glance",
+        "body": [
+          "Naruto creator Masashi Kishimoto is drawing Naruto again. Announced under Shueisha's Project Rasengan banner and highlighted at Jump Festa 2027, **Naruto: Shadow Rising** is Kishimoto's first new Naruto manga serialization as both writer and illustrator since the original Weekly Shonen Jump run concluded in November 2014."
+        ],
+        "table": {
+          "headers": [
+            "Detail",
+            "Confirmed Information"
+          ],
+          "rows": [
+            [
+              "Creator",
+              "Masashi Kishimoto (Story & Art)"
+            ],
+            [
+              "Magazine",
+              "Weekly Shonen Jump (Shueisha)"
+            ],
+            [
+              "Release Window",
+              "2027 (Exact debut month & issue TBA)"
+            ],
+            [
+              "Cadence",
+              "Weekly"
+            ],
+            [
+              "Planned Length",
+              "Roughly 6 months (~24 chapters estimated; subject to reception)"
+            ],
+            [
+              "Timeline Setting",
+              "Gap years after the Fourth Great Ninja War, before Naruto becomes Seventh Hokage"
+            ],
+            [
+              "Broader Initiative",
+              "Part of Project Rasengan"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "When Is the Naruto: Shadow Rising Release Date?",
+        "callout": {
+          "title": "Release Date Status (Checked December 29, 2026)",
+          "text": "The only officially confirmed window is 2027. No exact calendar day or Weekly Shonen Jump issue number has been confirmed yet."
+        },
+        "body": [
+          "While some fan discussion and syndicated reports have speculated about a January 2027 debut based on Shueisha's upcoming early-year launch slate, Shueisha has not formally assigned Shadow Rising a specific premiere date yet. Treat January rumors strictly as speculation until Shueisha publishes an official Jump issue schedule."
+        ]
+      },
+      {
+        "heading": "What Is the Story About?",
+        "body": [
+          "Naruto Uzumaki, Sasuke Uchiha, and Sakura Haruno—alongside Kakashi Hatake—reunite on a cross-country road journey that uncovers buried secrets connected to the First Hokage, Hashirama Senju. Official announcement details note that Sakura has recently become a mother during this era, while Sasuke gives Naruto a new nickname along the trip.",
+          "Kishimoto has also framed the arc as a personal comeback story: Naruto hits a formidable obstacle on the road, and the final holdout who still has not acknowledged him finally comes to respect him—though Kishimoto has kept that individual's identity hidden ahead of Chapter 1."
+        ]
+      },
+      {
+        "heading": "Where Does It Fit in the Naruto & Boruto Timeline?",
+        "body": [
+          "**Naruto: Shadow Rising** sits chronologically between the end of the original manga's war climax and Naruto finally assuming office as the Seventh Hokage—bridging the transitional adult-frontier years leading into Boruto.",
+          "- **Original Naruto manga:** Naruto's rise from village outcast to war hero ([read series overview](/manga/naruto-30011)).",
+          "- **Naruto: Shadow Rising (2027):** A pre-Hokage test on the road with Team 7.",
+          "- **Boruto & Two Blue Vortex:** The next-generation era after Naruto takes office as Hokage ([read Two Blue Vortex overview](/manga/boruto-two-blue-vortex-168468))."
+        ]
+      },
+      {
+        "heading": "Why Did Kishimoto Return & How Long Will It Run?",
+        "body": [
+          "In his Jump Festa 2027 message, Kishimoto explained that fifteen straight years of weekly serialization had left him drained from drawing. Working on the Hollywood live-action film adaptation sparked the premise after his former editor urged him to contribute a new serialized story.",
+          "Kishimoto candidly noted that weakened eyesight and lingering finger tendon strain mean the artwork may show rough edges, though he plans to see the series through personally. Current announcements target roughly **six months** of weekly chapters—which typically translates to around two dozen chapters depending on breaks and reader reception—though no exact episode or volume count is locked in."
+        ]
+      },
+      {
+        "heading": "Where Can You Read It in English?",
+        "body": [
+          "An English-specific announcement for *Naruto: Shadow Rising* had not yet been posted at press time. Because Shueisha systematically simulpubs active Weekly Shonen Jump serializations in English alongside Japan, **MANGA Plus by Shueisha** and **VIZ Media's Shonen Jump** vault are the primary official platforms to watch for Chapter 1.",
+          "Announced separately under Project Rasengan (first unveiled at New York Comic Con in October 2026) are a four-episode *Naruto* × *Ninku* anime crossover, a trading card game arriving in June 2027, and the mobile title *Naruto: Ninja Duel*."
+        ]
+      },
+      {
+        "heading": "What to Read Before Shadow Rising Starts",
+        "image": {
+          "src": "/images/guides/cover-30011.jpg",
+          "alt": "Naruto original manga Volume 1 cover",
+          "layout": "cover",
+          "href": "/manga/naruto-30011"
+        },
+        "body": [
+          "**1. Naruto (Original 700-Chapter Manga):** Essential foundation for Team 7's dynamics, Hashirama Senju's legacy, and the world state after the Fourth Great Ninja War.",
+          "**2. Boruto: Two Blue Vortex (Optional Forward Context):** Not required to follow a pre-Hokage story, though reading [Boruto: Two Blue Vortex](/manga/boruto-two-blue-vortex-168468) (currently releasing monthly on V-Jump / MANGA Plus) shows how the ninja world evolved afterward."
+        ]
+      },
+      {
+        "heading": "Companion Reading: Boruto Timeline Context + FAQ",
+        "image": {
+          "src": "/images/guides/cover-168468.png",
+          "alt": "Boruto Two Blue Vortex manga cover",
+          "layout": "cover",
+          "href": "/manga/boruto-two-blue-vortex-168468"
+        },
+        "body": [
+          "**Is Kishimoto drawing Naruto: Shadow Rising himself?** Yes—he is credited for both writing and illustrating this limited series.",
+          "**Is Shadow Rising a sequel to Boruto?** No. It takes place earlier, before Naruto officially becomes the Seventh Hokage.",
+          "**Will there be an anime adaptation of Shadow Rising?** No anime adaptation for Shadow Rising has been announced; Project Rasengan's separate four-episode anime project is a *Naruto* and *Ninku* crossover."
+        ]
+      },
+      {
+        "heading": "Editorial Bio, Verification & Sources",
+        "body": [
+          "Written and verified by **Mahir Tariq**, founder of MangaPulse, on December 29, 2026. We update guide release tables as soon as Shueisha publishes confirmed issue dates and English simulpub links.",
+          "**Sources checked:** [Anime News Network: Kishimoto launches new Naruto manga](https://www.animenewsnetwork.com/news/2026-10-10/masashi-kishimoto-to-launch-new-naruto-manga/.242695), [Oricon: Jump Festa announcement](https://us.oricon-group.com/news/9659/), [ComicBook.com: Story & trailer details](https://comicbook.com/anime/news/naruto-officially-returning-in-2027-with-new-manga-from-original-creator-watch-trailer/), [SavePoint Magazine](https://savepointmag.com/2026/12/19/naruto-shadow-rising-new-manga-kishimoto-weekly-shonen-jump-2027/)."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "biggest-new-manga-launching-in-2027",
+    "title": "Biggest New Manga Launching in 2027 (Full List)",
+    "summary": "Track the 10 biggest new manga launching in 2027, including Naruto: Shadow Rising, Don't Bleach My Fist, Aranagi-sama, and Inio Asano.",
+    "category": "Industry Guide",
+    "author": "Mahir Tariq",
+    "publishedAt": "December 29, 2026",
+    "lastVerified": "December 29, 2026",
+    "readTime": "10 min read",
+    "coverImage": "/images/guides/jump-festa-2027-hero.png",
+    "tags": [
+      "2027 Manga",
+      "Naruto Shadow Rising",
+      "Don't Bleach My Fist",
+      "Aranagi-sama",
+      "Shonen Jump",
+      "Inio Asano"
+    ],
+    "relatedSlugs": [
+      "naruto-shadow-rising-release-date-story",
+      "jump-festa-2027-schedule-stream-times",
+      "winter-2027-anime-release-dates-read-manga"
+    ],
+    "sections": [
+      {
+        "heading": "2027 New Manga Release Tracker (All 10 Major Launches)",
+        "body": [
+          "Early 2027 is shaping up to be one of the richest serialization windows in years—spanning Masashi Kishimoto's surprise weekly *Naruto* return, an alternate-universe *Bleach* school spinoff, Kei Toume's long-awaited *Grand Jump* horror serialization, and Kodansha × PARCO's boutique print collaboration launching new works from Inio Asano and Yoshikazu Yasuhiko.",
+          "Every launch below has been verified against late-December 2026 publisher announcements across Shueisha, Kodansha, Square Enix, and Shogakukan."
+        ],
+        "table": {
+          "headers": [
+            "#",
+            "Title",
+            "Creators",
+            "Magazine / Platform",
+            "Release Date",
+            "Format / Notes"
+          ],
+          "rows": [
+            [
+              "1",
+              "[Naruto: Shadow Rising](/guides/naruto-shadow-rising-release-date-story)",
+              "Masashi Kishimoto",
+              "Weekly Shonen Jump",
+              "2027 (Date TBA)",
+              "Pre-Hokage Team 7 limited run (~6 months)"
+            ],
+            [
+              "2",
+              "Don't Bleach My Fist",
+              "Ryohgo Narita, Kento Matsuura (sup. Tite Kubo)",
+              "Shonen Jump+",
+              "Spring 2027",
+              "Alternate-universe high-school spinoff"
+            ],
+            [
+              "3",
+              "Aranagi-sama",
+              "Kei Toume",
+              "Grand Jump",
+              "March 3, 2027",
+              "Issue #7; expands 2016 one-shot"
+            ],
+            [
+              "4",
+              "Cells at Work! Oriental",
+              "Akane Shimizu, Eri Yazaki",
+              "Comic Days (Kodansha)",
+              "February 17, 2027",
+              "Chinese/kampo medicine Edo spinoff"
+            ],
+            [
+              "5",
+              "KORORE",
+              "Natsume Ono",
+              "Monthly Big Gangan",
+              "February 25, 2027",
+              "Issue #3; ACCA-13 & BADON universe"
+            ],
+            [
+              "6",
+              "The Man-Eating Witches and The Seed of Salvation",
+              "Bana Yoshida",
+              "Monthly Big Gangan",
+              "February 25, 2027",
+              "Issue #3; multi-heroine love fantasy"
+            ],
+            [
+              "7",
+              "Inio Asano's New Manga (TBA)",
+              "Inio Asano",
+              "On the Corner (Kodansha × PARCO)",
+              "March 23, 2027",
+              "Vol. 02 quarterly print magazine"
+            ],
+            [
+              "8",
+              "Yoshikazu Yasuhiko's New Manga (TBA)",
+              "Yoshikazu Yasuhiko",
+              "On the Corner (Kodansha × PARCO)",
+              "March 23, 2027",
+              "Vol. 02 quarterly print magazine"
+            ],
+            [
+              "9",
+              "Ryo!",
+              "Ryoichi Ikegami",
+              "Big Comic Superior",
+              "Summer 2027",
+              "40th-anniversary autobiographical series"
+            ],
+            [
+              "10",
+              "Bukuu no Ken",
+              "Motoka Murakami, Ichiro Kawano",
+              "Grand Jump",
+              "April 21, 2027",
+              "Issue #10; post-WWII Okinawa karate"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "1. Naruto: Shadow Rising",
+        "image": {
+          "src": "/images/guides/cover-30011.jpg",
+          "alt": "Naruto original series cover while awaiting Shadow Rising key art",
+          "layout": "cover",
+          "href": "/manga/naruto-30011"
+        },
+        "body": [
+          "**Genre:** Action, Adventure, Ninja Fantasy, Road Story · **Magazine:** Weekly Shonen Jump · **Window:** 2027",
+          "Set in the unmapped years after the Fourth Great Ninja War and before Naruto puts on the Seventh Hokage cloak, *Naruto: Shadow Rising* reunites Naruto, Sasuke, Sakura (now a new mother), and Kakashi for a cross-country journey uncovering secrets tied to First Hokage Hashirama Senju. Kishimoto returns as both writer and artist for the first time since 2014 in a planned ~6-month weekly run.",
+          "**Read first:** [Naruto](/manga/naruto-30011) · **Optional context:** [Boruto: Two Blue Vortex](/manga/boruto-two-blue-vortex-168468) · **Full breakdown:** [Naruto: Shadow Rising Guide](/guides/naruto-shadow-rising-release-date-story)."
+        ]
+      },
+      {
+        "heading": "2. Don't Bleach My Fist",
+        "image": {
+          "src": "/images/guides/cover-30012.png",
+          "alt": "Bleach original series cover alongside Don't Bleach My Fist announcement",
+          "layout": "cover",
+          "href": "/manga/bleach-30012"
+        },
+        "body": [
+          "**Genre:** School Action, Supernatural Comedy, Alternate-Universe Spinoff · **Platform:** Shonen Jump+ · **Window:** Spring 2027",
+          "Adapting Ryohgo Narita's official *Bleach* light novel—originally born from an April Fools' gag before growing under Tite Kubo's supervision—*Don't Bleach My Fist* reimagines Soul Society's Gotei 13 as rival factions inside a chaotic modern high school. Transfer student Ichigo Kurosaki crashes straight into turf wars and over-the-top fistfights written by *Durarara!!* author Narita and drawn by Kento Matsuura.",
+          "**Read first:** [Bleach](/manga/bleach-30012) to catch every character callback, plus [Burn the Witch](/manga/burn-the-witch-116827) as optional Kubo universe reading."
+        ]
+      },
+      {
+        "heading": "3. Aranagi-sama",
+        "body": [
+          "**Genre:** Supernatural, Folk Horror, Seinen Slice-of-Life Drama · **Magazine:** Grand Jump · **Launch:** March 3, 2027",
+          "Creator Kei Toume (*Sing \"Yesterday\" for Me*, *Lament of the Lamb*) turns her 2016 *Evening* one-shot (later revisited as *Ichimon* in July 2026) into a full *Grand Jump* serialization in Issue #7. Following aspiring novelist Kentaro Sennoki in an old Tokyo home after he angers a local Shinto deity by skipping an ancestral village festival, it leans on quiet psychological unease and folkloric atmosphere rather than shonen exorcism."
+        ]
+      },
+      {
+        "heading": "4. Cells at Work! Oriental",
+        "image": {
+          "src": "/images/guides/cover-86778.jpg",
+          "alt": "Cells at Work! franchise cover",
+          "layout": "cover"
+        },
+        "body": [
+          "**Genre:** Educational Comedy, Historical Medical Fantasy, Spinoff · **Platform:** Comic Days (Kodansha) · **Launch:** February 17, 2027",
+          "Expanding Akane Shimizu's hit *Cells at Work!* franchise beyond Western hospital biology, writer-artist Eri Yazaki shifts to an Edo-inspired setting driven by traditional Chinese medicine, kampo remedies, qi flow, and acupuncture—bringing the same vivid character comedy to Eastern medical concepts."
+        ]
+      },
+      {
+        "heading": "5. KORORE & 6. The Man-Eating Witches and The Seed of Salvation",
+        "body": [
+          "**Monthly Big Gangan Issue #3 Double Premiere — February 25, 2027 (Square Enix):**",
+          "**5. KORORE (Natsume Ono):** **Genre:** *Seinen Drama, Political Mystery, Slice-of-Life Spinoff*. Natsume Ono returns to the Dowa Kingdom of *ACCA: 13-Territory Inspection Department* and *BADON*, spotlighting the autonomous Korore territory with dry dialogue, urban style, and quiet political intrigue.",
+          "**6. The Man-Eating Witches and The Seed of Salvation (Bana Yoshida):** **Genre:** *Multi-Heroine Romance, Dark Fantasy, Mystery*. Square Enix's pre-launch pitch frames Bana Yoshida's (*Nanami Minami Wants to Shine*) new serial as a lush multi-heroine love fantasy wrapped around a darker witch premise."
+        ]
+      },
+      {
+        "heading": "7. Inio Asano & 8. Yoshikazu Yasuhiko (On the Corner Vol. 02)",
+        "image": {
+          "src": "/images/guides/cover-34632.png",
+          "alt": "Goodnight Punpun by Inio Asano cover",
+          "layout": "cover",
+          "href": "/manga/goodnight-punpun-34632"
+        },
+        "body": [
+          "**Genre (Both):** Literary Seinen / Historical or Speculative Drama (Exact premises TBA) · **Magazine:** *On the Corner* (Kodansha × PARCO) · **Launch:** March 23, 2027",
+          "Launched jointly by Kodansha and PARCO via their Shibuya Spainzaka Editorial Office in December 2026 to celebrate tactile print comics, *On the Corner* Vol. 02 debuts brand-new works by both [Goodnight Punpun](/manga/goodnight-punpun-34632) creator **Inio Asano** and *Mobile Suit Gundam: The Origin* legend **Yoshikazu Yasuhiko**."
+        ]
+      },
+      {
+        "heading": "9. Ryo! & 10. Bukuu no Ken",
+        "body": [
+          "**9. Ryo! (Ryoichi Ikegami):** **Genre:** *Autobiographical Seinen, Creator Memoir, Drama* · *Big Comic Superior* · **Summer 2027**. Celebrating the magazine's 40th anniversary, *Crying Freeman* and *Trillion Game* ink veteran Ikegami turns his signature hyper-detailed art inward on his own life and sixty-year manga career.",
+          "**10. Bukuu no Ken (Motoka Murakami & Ichiro Kawano):** **Genre:** *Historical Martial Arts, Post-War Drama, Seinen Action* · *Grand Jump* Issue #10 · **April 21, 2027**. Paired with *JIN* and *Musashi no Ken* creator Motoka Murakami, this post-World War II Okinawa drama follows a boy who lost everything in the war as he rebuilds through traditional karate."
+        ]
+      },
+      {
+        "heading": "Where to Read Legally + FAQ",
+        "body": [
+          "- **Shonen Jump & Jump+ launches (*Naruto: Shadow Rising*, *Don't Bleach My Fist*):** Monitor **MANGA Plus by Shueisha** and **VIZ Media (Shonen Jump)**, which handle simultaneous global English releases for new Shueisha flagship serials.",
+          "- **Non-Jump seinen titles (*Aranagi-sama*, *KORORE*, *On the Corner*, *Ryo!*):** No official English simulpub announcements had been posted as of late December 2026.",
+          "**What is the biggest new manga of 2027?** *Naruto: Shadow Rising* leads by sheer global reach and Masashi Kishimoto's return as writer-illustrator.",
+          "**Is Don't Bleach My Fist canon to Bleach?** No—it is an alternate-universe high-school comedy spinoff supervised by Tite Kubo."
+        ]
+      },
+      {
+        "heading": "Sources & Verification",
+        "body": [
+          "Researched and verified by **Mahir Tariq** on December 29, 2026 against publisher announcements.",
+          "**Sources:** [ANN: Naruto: Shadow Rising](https://www.animenewsnetwork.com/news/2026-12-19/masashi-kishimoto-naruto-shadow-rising-manga-debuts-in-2027-in-weekly-shonen-jump/.245003), [Crunchyroll: Don't Bleach My Fist](https://www.crunchyroll.com/news/latest/2026/12/20/bleach-spin-off-dont-bleach-my-fist-manga-adaptation-spring-2027), [ANN: Aranagi-sama](https://www.animenewsnetwork.com/news/2026-12-16/sing-yesterday-for-me-kei-toume-launches-new-aranagi-sama-manga/.244910), [ANN: Cells at Work! Oriental](https://www.animenewsnetwork.com/news/2026-12-23/cells-at-work-gets-spinoff-about-traditional-chinese-medicine/.245159), [ANN: Asano & Yasuhiko](https://www.animenewsnetwork.com/news/2026-12-22/inio-asano-yoshikazu-yasuhiko-launch-new-manga-on-march-23/.245109), [ANN: Ryo!](https://www.animenewsnetwork.com/news/2026-12-21/ryoichi-ikegami-launches-new-manga/.244873)."
+        ]
+      }
+    ]
   }
 ];
