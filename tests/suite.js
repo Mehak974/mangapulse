@@ -212,7 +212,17 @@ assert.ok(
   "Homepage meta description must stay within 80-158 chars"
 );
 const guideViewSrc = fs.readFileSync("src/components/GuideArticleView.tsx", "utf8");
-assert.ok(guideViewSrc.includes("<mark") && guideViewSrc.includes("=="), "GuideArticleView must support ==highlighted== key facts");
+assert.ok(guideViewSrc.includes("<mark") && guideViewSrc.includes("==") && guideViewSrc.includes("guide-fact-mark"), "GuideArticleView must support ==highlighted== and themed key facts");
+const autoFactMatch = guideViewSrc.match(/const AUTO_FACT_REGEX =\s*\n\s*(\/[^;]+\/[gimsuy]*);/);
+assert.ok(autoFactMatch, "GuideArticleView must export AUTO_FACT_REGEX for plain-text fact fallback");
+const autoFactRe = eval(autoFactMatch[1]);
+assert.deepEqual(
+  "Season 3 adapts Volume 15 on December 27, 2026 via Netflix.".match(autoFactRe),
+  ["Season 3", "Volume 15", "December 27, 2026", "Netflix"],
+  "Auto fact highlighter must match seasons, volumes, dates, and official platforms"
+);
+const globalsCssSrc = fs.readFileSync("src/app/globals.css", "utf8");
+assert.ok(globalsCssSrc.includes("html.light .guide-fact-mark"), "globals.css must define high-contrast light mode styling for .guide-fact-mark");
 const guideSlugSrc = fs.readFileSync("src/app/guides/[slug]/page.tsx", "utf8");
 assert.ok(guideSlugSrc.includes(".replace(/==([^=\\n]+?)==/g"), "extractFaqs must strip ==highlight== syntax from FAQ schema");
 console.log("✔ SEO/AEO/GEO structural invariants passed.");

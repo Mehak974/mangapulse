@@ -3,19 +3,61 @@ import Link from "next/link";
 import { Clock, Calendar, Tag, ExternalLink, ShieldCheck } from "lucide-react";
 import type { GuideArticle } from "@/data/guidesData";
 
+const MARK_CLASS =
+  "guide-fact-mark px-1.5 py-0.5 rounded border font-semibold";
+
+const AUTO_FACT_REGEX =
+  /\b(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}(?:,\s*\d{4})?|\d+\s+episodes?|[Cc]hapters?\s+\d+(?:\s*(?:[-–—]|to)\s*\d+)?|[Vv]olumes?\s+\d+(?:\s*(?:[-–—]|to)\s*\d+)?|[Ss]eason\s+\d+|MANGA Plus|Viz Media|K Manga|Kodansha|Yen Press|Seven Seas|WEBTOON|Tappytoon|Crunchyroll|Netflix|Tapas)\b/g;
+
+function highlightPlainFacts(chunk: string, keyPrefix: number | string, limit = 4): (string | React.ReactNode)[] {
+  const out: (string | React.ReactNode)[] = [];
+  AUTO_FACT_REGEX.lastIndex = 0;
+  let last = 0;
+  let count = 0;
+  let m: RegExpExecArray | null;
+  while (count < limit && (m = AUTO_FACT_REGEX.exec(chunk)) !== null) {
+    if (m.index > last) out.push(chunk.slice(last, m.index));
+    out.push(
+      <mark key={`fact-${keyPrefix}-${m.index}`} className={MARK_CLASS}>
+        {m[0]}
+      </mark>
+    );
+    last = AUTO_FACT_REGEX.lastIndex;
+    count++;
+  }
+  if (last < chunk.length) out.push(chunk.slice(last));
+  return out.length > 0 ? out : [chunk];
+}
+
 /**
  * Safely renders inline Markdown links [text](url), **bold**, and ==highlighted== spans inside guide copy.
+ * When prose has no explicit ==highlights==, high-signal facts (dates, chapters, volumes, platforms) are auto-highlighted.
  */
-export function renderFormattedGuideText(text: string) {
+export function renderFormattedGuideText(text: string, autoHighlightFacts = true) {
   if (!text) return "";
   const parts: (string | React.ReactNode)[] = [];
   const regex = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|==([^\s=][^=\n]*?[^\s=]|[^\s=])==/g;
+  const hasExplicitMarks = /==([^\s=][^=\n]*?[^\s=]|[^\s=])==/.test(text);
+  const shouldAutoHighlight = autoHighlightFacts && !hasExplicitMarks;
+  let remainingAutoBudget = 4;
   let lastIndex = 0;
   let match;
 
+  const pushPlain = (chunk: string, keyPrefix: number | string) => {
+    if (!chunk) return;
+    if (!shouldAutoHighlight || remainingAutoBudget <= 0) {
+      parts.push(chunk);
+      return;
+    }
+    const nodes = highlightPlainFacts(chunk, keyPrefix, remainingAutoBudget);
+    const addedMarks = nodes.filter((n) => typeof n !== "string").length;
+    remainingAutoBudget -= addedMarks;
+    parts.push(...nodes);
+  };
+
   while ((match = regex.exec(text)) !== null) {
     if (match.index > lastIndex) {
-      parts.push(text.substring(lastIndex, match.index));
+      pushPlain(text.substring(lastIndex, match.index), lastIndex);
     }
     if (match[1] && match[2]) {
       const label = match[1];
@@ -42,10 +84,7 @@ export function renderFormattedGuideText(text: string) {
       );
     } else if (match[4]) {
       parts.push(
-        <mark
-          key={match.index}
-          className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-200 border border-amber-500/30 font-semibold"
-        >
+        <mark key={match.index} className={MARK_CLASS}>
           {match[4]}
         </mark>
       );
@@ -53,7 +92,7 @@ export function renderFormattedGuideText(text: string) {
     lastIndex = regex.lastIndex;
   }
   if (lastIndex < text.length) {
-    parts.push(text.substring(lastIndex));
+    pushPlain(text.substring(lastIndex), `tail-${lastIndex}`);
   }
   return parts.length > 0 ? parts : text;
 }
@@ -255,9 +294,9 @@ export default function GuideArticleView({ guide, preview = false }: GuideArticl
                         {row.map((cell, cIdx) => (
                           <td key={cIdx} className="p-3 text-[#94a1b5] align-top leading-relaxed">
                             {cIdx === 0 ? (
-                              <strong className="text-white block">{renderFormattedGuideText(cell)}</strong>
+                              <strong className="text-white block">{renderFormattedGuideText(cell, false)}</strong>
                             ) : (
-                              renderFormattedGuideText(cell)
+                              renderFormattedGuideText(cell, false)
                             )}
                           </td>
                         ))}
