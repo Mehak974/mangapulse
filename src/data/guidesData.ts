@@ -3718,7 +3718,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "publishedAt": "December 29, 2026",
     "lastVerified": "December 29, 2026",
     "readTime": "9 min read",
-    "coverImage": "/images/guides/105398-4UrEhdqZukrg.jpg",
+    "coverImage": "/images/guides/best-manhwa-solo-leveling-hero.png",
     "tags": [
       "Solo Leveling",
       "Manhwa Recommendations",
@@ -3969,7 +3969,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "publishedAt": "December 29, 2026",
     "lastVerified": "December 29, 2026",
     "readTime": "9 min read",
-    "coverImage": "/images/guides/105778-ppHaMwown6c9.jpg",
+    "coverImage": "/images/guides/best-dark-action-manga-hero.png",
     "tags": [
       "Jujutsu Kaisen",
       "Chainsaw Man",
@@ -4218,7 +4218,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "publishedAt": "December 29, 2026",
     "lastVerified": "December 29, 2026",
     "readTime": "6 min read",
-    "coverImage": "/images/guides/cover-30011.jpg",
+    "coverImage": "/images/guides/naruto-shadow-rising-hero.png",
     "tags": [
       "Naruto Shadow Rising",
       "Masashi Kishimoto",
@@ -4360,7 +4360,7 @@ export const EDITORIAL_GUIDES: GuideArticle[] = [
     "publishedAt": "December 29, 2026",
     "lastVerified": "December 29, 2026",
     "readTime": "10 min read",
-    "coverImage": "/images/guides/jump-festa-2027-hero.png",
+    "coverImage": "/images/guides/biggest-new-manga-2027-hero.png",
     "tags": [
       "2027 Manga",
       "Naruto Shadow Rising",
