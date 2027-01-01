@@ -125,8 +125,10 @@ interface CacheEntry<T> {
   expiresAt: number;
 }
 const anilistCache = new Map<string, CacheEntry<any>>();
+const kitsuCache = new Map<string, CacheEntry<MangaItem[]>>();
 const CACHE_MAX_SIZE = 2500;
 const DEFAULT_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours in-memory cache to protect AniList 90 req/min limit
+let anilistBlockedUntil = 0;
 
 export async function fetchAnilistGraphQL<T>(
   query: string,
@@ -144,6 +146,11 @@ export async function fetchAnilistGraphQL<T>(
     return cached.data as T;
   }
 
+  // Short-circuit briefly when AniList WAF/rate-limit (403/429) blocks this server IP
+  if (now < anilistBlockedUntil) {
+    return cached?.data ? (cached.data as T) : null;
+  }
+
   // 2. Coalesce in-flight duplicate requests
   const existing = inFlightRequests.get(cacheKey);
   if (existing) return existing;
@@ -156,9 +163,11 @@ export async function fetchAnilistGraphQL<T>(
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json",
+            "User-Agent": "MangaPulse/1.0 (+https://www.mangapulse.co)",
           },
           body: JSON.stringify({ query, variables }),
           next: { revalidate },
+          signal: AbortSignal.timeout(4500),
         });
 
       let res = await requestOnce();
@@ -171,7 +180,10 @@ export async function fetchAnilistGraphQL<T>(
 
       if (!res.ok) {
         console.warn(`AniList API returned ${res.status}`);
-        // If 429 or transient error and we have stale cached data, serve stale!
+        if (res.status === 403 || res.status === 429) {
+          anilistBlockedUntil = Date.now() + 30_000;
+        }
+        // If 429/403 or transient error and we have stale cached data, serve stale!
         if (cached?.data) {
           console.warn(`Serving stale cached data for ${cacheKey.slice(0, 45)} due to HTTP ${res.status}`);
           return cached.data as T;
@@ -514,11 +526,11 @@ function synthesizeMangaFromCurated(
     status === "FINISHED" || status === "HIATUS"
       ? null
       : calculateMangaReleaseSchedule({
-          id: finalId,
-          title: { english: curated.displayTitle, romaji: curated.displayTitle },
-          status,
-          chapters: verified.latestChapter || null,
-        });
+        id: finalId,
+        title: { english: curated.displayTitle, romaji: curated.displayTitle },
+        status,
+        chapters: verified.latestChapter || null,
+      });
 
   const item: MangaItem = {
     id: finalId,
@@ -671,6 +683,26 @@ export async function fetchMangaDetails(slugOrId: string | number): Promise<{
           recommendations: recs,
         };
       }
+
+      // 4. Fallback to Kitsu public catalog when AniList blocks/rate-limits the server IP
+      const slugTitle =
+        typeof slugOrId === "string"
+          ? slugOrId.replace(/-\d+$/, "").replace(/-/g, " ").trim()
+          : "";
+      if (slugTitle) {
+        const kitsuMatch = await fetchKitsuMatchForSlug(slugTitle, id, typeof slugOrId === "string" ? slugOrId : null);
+        if (kitsuMatch) {
+          const recs = await getSmartRecommendations(kitsuMatch);
+          return { manga: kitsuMatch, recommendations: recs };
+        }
+      }
+
+      // 5. Last-resort safe fallback for valid existing AniList-ID URLs (stays noindex in page metadata)
+      if (typeof slugOrId === "string" && id && id >= 1000 && /^([a-z0-9-]+)-(\d{3,8})$/i.test(slugOrId)) {
+        const synthesized = synthesizeMangaFromSlugId(slugOrId, id);
+        const recs = getFallbackMangaList().slice(0, 8);
+        return { manga: synthesized, recommendations: recs };
+      }
     }
 
     return { manga: null, recommendations: [] };
@@ -750,9 +782,173 @@ export async function searchManga(query: string, perPage = 6): Promise<MangaItem
   const formatted: MangaItem[] = list.map(formatMangaItem);
   const localIds = new Set(localMatches.map((m) => m.id));
   const uniqueFormatted = formatted.filter((m: MangaItem) => !localIds.has(m.id));
-  const combined = [...localMatches, ...uniqueFormatted];
+  let combined = [...localMatches, ...uniqueFormatted];
+
+  if (combined.length === 0) {
+    const kitsuResults = await searchKitsuManga(clean, perPage);
+    if (kitsuResults.length > 0) {
+      combined = kitsuResults;
+    }
+  }
 
   return rankMangaSearchResults(combined, clean).slice(0, perPage);
+}
+
+function titleCaseFromSlug(slugWithoutId: string): string {
+  return slugWithoutId
+    .split(/[-_\s]+/)
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+function synthesizeMangaFromSlugId(rawSlug: string, id: number): MangaItem {
+  const cleanBase = rawSlug.replace(/-\d+$/, "");
+  const displayTitle = titleCaseFromSlug(cleanBase) || `Series #${id}`;
+  const verified = getVerifiedSchedule(id, displayTitle, "RELEASING", null, rawSlug);
+  const item: MangaItem = {
+    id,
+    slug: rawSlug.toLowerCase(),
+    title: { english: displayTitle, romaji: displayTitle },
+    displayTitle,
+    coverImage: {
+      extraLarge: "/placeholder-cover.png",
+      large: "/placeholder-cover.png",
+      medium: "/placeholder-cover.png",
+    },
+    bannerImage: null,
+    description: `${displayTitle} publication directory and official publisher links on MangaPulse.`,
+    genres: ["Manga"],
+    status: verified.isVerifiedInDb && verified.isFinished ? "FINISHED" : "RELEASING",
+    averageScore: null,
+    popularity: 1000,
+    chapters: verified.isVerifiedInDb ? verified.latestChapter : null,
+    volumes: null,
+    countryOfOrigin: "JP",
+    nextAiringChapter: null,
+    synonyms: [],
+  };
+  item.officialLinks = getOfficialLinksForManga(item);
+  return item;
+}
+
+export async function searchKitsuManga(queryText: string, perPage = 6): Promise<MangaItem[]> {
+  const clean = (queryText || "").trim();
+  if (!clean) return [];
+  const cacheKey = `${clean.toLowerCase()}:${perPage}`;
+  const now = Date.now();
+  const cached = kitsuCache.get(cacheKey);
+  if (cached && cached.expiresAt > now) {
+    return cached.data;
+  }
+
+  try {
+    const url = `https://kitsu.io/api/edge/manga?filter[text]=${encodeURIComponent(clean)}&page[limit]=${Math.min(10, Math.max(1, perPage))}&include=categories`;
+    const res = await fetch(url, {
+      headers: {
+        Accept: "application/vnd.api+json",
+        "User-Agent": "MangaPulse/1.0 (+https://www.mangapulse.co)",
+      },
+      signal: AbortSignal.timeout(4500),
+    });
+    if (!res.ok) return [];
+    const json = await res.json();
+    const rows = Array.isArray(json?.data) ? json.data : [];
+    const includedCats = new Map<string, string>();
+    for (const inc of Array.isArray(json?.included) ? json.included : []) {
+      if (inc?.type === "categories" && inc?.id && inc?.attributes?.title) {
+        includedCats.set(String(inc.id), String(inc.attributes.title));
+      }
+    }
+
+    const mapped: MangaItem[] = rows.map((row: any) => {
+      const attrs = row?.attributes || {};
+      const enTitle = attrs.titles?.en || attrs.titles?.en_us || attrs.canonicalTitle || "Untitled";
+      const romajiTitle = attrs.titles?.en_jp || attrs.canonicalTitle || enTitle;
+      const numId = parseInt(String(row?.id || "0"), 10) || 100000;
+      const rawSubtype = String(attrs.subtype || "manga").toLowerCase();
+      const countryOfOrigin = rawSubtype === "manhwa" ? "KR" : rawSubtype === "manhua" ? "CN" : "JP";
+      const rawStatus = String(attrs.status || "current").toLowerCase();
+      const status: MangaItem["status"] =
+        rawStatus === "finished"
+          ? "FINISHED"
+          : rawStatus === "tba" || rawStatus === "unreleased"
+            ? "NOT_YET_RELEASED"
+            : "RELEASING";
+      const relCatIds: string[] = (row?.relationships?.categories?.data || []).map((c: any) => String(c.id));
+      const genres = relCatIds.map((cid) => includedCats.get(cid)).filter((g): g is string => Boolean(g)).slice(0, 6);
+      const avgRating = attrs.averageRating ? Math.round(parseFloat(attrs.averageRating)) : null;
+      const cover = attrs.posterImage?.large || attrs.posterImage?.medium || attrs.posterImage?.original || "/placeholder-cover.png";
+
+      const item: MangaItem = {
+        id: numId,
+        slug: `${slugify(enTitle)}-${numId}`,
+        title: { english: enTitle, romaji: romajiTitle, native: attrs.titles?.ja_jp || undefined },
+        displayTitle: enTitle,
+        coverImage: { extraLarge: cover, large: cover, medium: cover },
+        bannerImage: attrs.coverImage?.large || null,
+        description: typeof attrs.synopsis === "string" ? attrs.synopsis.replace(/\s*\(Source:[^)]+\)\s*$/i, "").trim() : null,
+        genres: genres.length > 0 ? genres : ["Manga"],
+        status,
+        averageScore: avgRating && !Number.isNaN(avgRating) ? avgRating : null,
+        popularity: attrs.userCount || 5000,
+        chapters: typeof attrs.chapterCount === "number" ? attrs.chapterCount : null,
+        volumes: typeof attrs.volumeCount === "number" ? attrs.volumeCount : null,
+        countryOfOrigin,
+        nextAiringChapter: null,
+        synonyms: Array.isArray(attrs.abbreviatedTitles) ? attrs.abbreviatedTitles : [],
+      };
+      item.officialLinks = getOfficialLinksForManga(item);
+      return item;
+    });
+
+    while (kitsuCache.size >= 500) {
+      const oldest = kitsuCache.keys().next().value;
+      if (oldest) kitsuCache.delete(oldest);
+      else break;
+    }
+    kitsuCache.set(cacheKey, { data: mapped, expiresAt: now + DEFAULT_TTL_MS });
+    return mapped;
+  } catch {
+    return [];
+  }
+}
+
+async function fetchKitsuMatchForSlug(
+  slugTitle: string,
+  requestedId: number | null,
+  rawSlug: string | null
+): Promise<MangaItem | null> {
+  const candidates = await searchKitsuManga(slugTitle, 5);
+  if (candidates.length === 0) return null;
+
+  const queryTokens = slugTitle.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 2);
+  let best: MangaItem | null = null;
+  for (const c of candidates) {
+    const titleBag = [c.displayTitle, c.title.english, c.title.romaji, ...(c.synonyms || [])]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+    const matched = queryTokens.filter((t) => titleBag.includes(t)).length;
+    if (queryTokens.length === 0 || matched >= Math.max(1, Math.ceil(queryTokens.length * 0.5))) {
+      best = c;
+      break;
+    }
+  }
+  if (!best) return null;
+
+  const canonicalId = requestedId || best.id;
+  const canonicalSlug = rawSlug ? rawSlug.toLowerCase() : `${slugify(best.displayTitle)}-${canonicalId}`;
+  const verified = getVerifiedSchedule(canonicalId, best.displayTitle, best.status, best.chapters, canonicalSlug);
+  const patched: MangaItem = {
+    ...best,
+    id: canonicalId,
+    slug: canonicalSlug,
+    chapters: verified.isVerifiedInDb ? verified.latestChapter : best.chapters,
+    nextAiringChapter: verified.isVerifiedInDb ? calculateMangaReleaseSchedule({ ...best, id: canonicalId }) : null,
+  };
+  patched.officialLinks = getOfficialLinksForManga(patched);
+  return patched;
 }
 
 // Curated fallback series so development and cold-starts are instantaneous

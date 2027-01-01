@@ -204,6 +204,11 @@ assert.ok(
     fs.readFileSync("src/app/api/auth/delete-account/route.ts", "utf8").includes("ensureTelemetryTable()"),
   "All callers of user_security_telemetry must call ensureTelemetryTable()"
 );
+const anilistSrc = fs.readFileSync("src/lib/anilist.ts", "utf8");
+assert.ok(
+  anilistSrc.includes("searchKitsuManga") && anilistSrc.includes("synthesizeMangaFromSlugId"),
+  "anilist.ts must include Kitsu fallback and AniList-ID resilience so VPS 403/429 does not emit 404s"
+);
 assert.ok(!schedSrc.includes('"Official Publisher"'), "Fallback must not emit placeholder 'Official Publisher'");
 assert.ok(!schedSrc.includes("(id || 0) % 7"), "Uncatalogued fallback must not fabricate id % 7 countdowns");
 const officialLinksSrc = fs.readFileSync("src/lib/officialLinks.ts", "utf8");
