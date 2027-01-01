@@ -43,6 +43,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
+        <meta name="yandex-verification" content="4dae9a32f56192d9" />
         {/* Instant theme execution to prevent dark/light flash and sync state */}
         <script
           dangerouslySetInnerHTML={{
