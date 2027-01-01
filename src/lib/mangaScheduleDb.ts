@@ -242,12 +242,13 @@ export const VERIFIED_SCHEDULES: VerifiedSchedule[] = [
   {
     id: 106130,
     titleMatch: ["blue lock"],
-    latestChapter: 371,
-    nextChapter: 372,
+    latestChapter: 372,
+    nextChapter: 373,
     cadence: "weekly",
     magazine: "Weekly Shonen Magazine",
     dropDayOfWeek: 3, // Wednesday
     dropHourUTC: 15,
+    nextReleaseDate: "2027-01-06T15:00:00Z", // After year-end holiday break
     publisher: "Kodansha USA / K Manga",
   },
   {
@@ -389,12 +390,13 @@ export const VERIFIED_SCHEDULES: VerifiedSchedule[] = [
   {
     id: 86848,
     titleMatch: ["lookism", "oemojisangjuui", "oemo jisangjuui"],
-    latestChapter: 636,
-    nextChapter: 637,
+    latestChapter: 640,
+    nextChapter: 641,
     cadence: "weekly",
     magazine: "Naver Webtoon",
     dropDayOfWeek: 4, // Thursday
     dropHourUTC: 15,
+    nextReleaseDate: "2027-01-07T15:00:00Z",
     publisher: "WEBTOON Official",
   },
   {
@@ -1283,11 +1285,12 @@ export function getVerifiedScheduleItem(
 }
 
 /**
- * Centralized progression calculator: advances chapter counts based on elapsed publication cycles.
+ * Centralized progression calculator: advances chapter counts based on elapsed publication cycles
+ * once a verified nextReleaseDate anchor has passed.
  */
 export function calculateProgressedChapters(
   found: VerifiedSchedule,
-  _atDate: Date = new Date()
+  atDate: Date = new Date()
 ): { latestChapter: number; nextChapter: number } {
   const latestChapter = found.latestChapter;
   const nextChapter = found.nextChapter;
@@ -1299,6 +1302,31 @@ export function calculateProgressedChapters(
 
   if (found.isHiatus || found.cadence === "hiatus" || found.cadence === "irregular") {
     return { latestChapter: found.latestChapter, nextChapter: found.latestChapter };
+  }
+
+  const anchorMs = found.nextReleaseDate ? Date.parse(found.nextReleaseDate) : NaN;
+  if (!Number.isNaN(anchorMs) && atDate.getTime() >= anchorMs) {
+    let elapsedCycles = 0;
+    if (found.cadence === "weekly" || found.cadence === "biweekly") {
+      const cycleMs = (found.cadence === "biweekly" ? 14 : 7) * 24 * 60 * 60 * 1000;
+      elapsedCycles = Math.floor((atDate.getTime() - anchorMs) / cycleMs) + 1;
+    } else if (found.cadence === "monthly") {
+      const anchor = new Date(anchorMs);
+      let months =
+        (atDate.getUTCFullYear() - anchor.getUTCFullYear()) * 12 +
+        (atDate.getUTCMonth() - anchor.getUTCMonth());
+      const passedDayBoundary =
+        atDate.getUTCDate() > anchor.getUTCDate() ||
+        (atDate.getUTCDate() === anchor.getUTCDate() && atDate.getUTCHours() >= found.dropHourUTC);
+      if (passedDayBoundary) months += 1;
+      elapsedCycles = Math.max(0, months);
+    }
+    if (elapsedCycles > 0) {
+      return {
+        latestChapter: latestChapter + elapsedCycles,
+        nextChapter: nextChapter + elapsedCycles,
+      };
+    }
   }
 
   return { latestChapter, nextChapter };

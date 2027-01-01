@@ -275,6 +275,27 @@ export default async function ReleaseDateCountdownPage({ params }: PageProps) {
             </>
           )}
         </p>
+
+        {/* Direct next-step links above the fold to encourage second-page navigation */}
+        <div className="flex flex-wrap items-center gap-2 pt-1.5 border-t border-[#1e2430]">
+          <Link
+            href={`/manga/${manga.slug}`}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/25 text-xs font-semibold transition-colors"
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>{manga.displayTitle} Chapter Guide &amp; Reading Links</span>
+            <ChevronRight className="w-3 h-3" />
+          </Link>
+          {matchingGuide && (
+            <Link
+              href={`/guides/${matchingGuide.slug}`}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#13171f] hover:bg-[#1a1f2a] text-[#cbd5e1] border border-[#2a3344] text-xs font-semibold transition-colors"
+            >
+              <span>{matchingGuide.title}</span>
+              <ChevronRight className="w-3 h-3 text-blue-400" />
+            </Link>
+          )}
+        </div>
       </div>
 
       {/* Prominent High-Visibility Countdown Timer or Status Box */}

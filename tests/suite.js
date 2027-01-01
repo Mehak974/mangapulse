@@ -187,6 +187,9 @@ for (const reqId of ["86123", "107098", "117460", "97553"]) {
   assert.ok(schedSrc.includes(`id: ${reqId}`), `Verified schedule DB must contain AniList ID ${reqId}`);
 }
 assert.ok(schedSrc.includes("nextChapter: 1203"), "One Piece schedule must point to Ch. 1203");
+assert.ok(schedSrc.includes("nextChapter: 373") && schedSrc.includes("nextChapter: 641"), "Blue Lock & Lookism must advance to upcoming Jan 2027 chapters (373 / 641)");
+assert.ok(schedSrc.includes("elapsedCycles") && !schedSrc.includes("_atDate: Date"), "calculateProgressedChapters must advance chapters when anchor dates pass");
+assert.ok(fs.existsSync("src/app/auth/callback/page.tsx") && !fs.existsSync("src/app/auth/callback/route.ts"), "OAuth callback must be a client page so browser localStorage/PKCE sessions complete");
 assert.ok(!schedSrc.includes('"Official Publisher"'), "Fallback must not emit placeholder 'Official Publisher'");
 assert.ok(!schedSrc.includes("(id || 0) % 7"), "Uncatalogued fallback must not fabricate id % 7 countdowns");
 const officialLinksSrc = fs.readFileSync("src/lib/officialLinks.ts", "utf8");
