@@ -209,6 +209,15 @@ assert.ok(
   anilistSrc.includes("searchKitsuManga") && anilistSrc.includes("synthesizeMangaFromSlugId"),
   "anilist.ts must include Kitsu fallback and AniList-ID resilience so VPS 403/429 does not emit 404s"
 );
+const indexNowSrc = fs.readFileSync("src/lib/indexnow.ts", "utf8");
+assert.ok(
+  indexNowSrc.includes("api.indexnow.org/indexnow") && indexNowSrc.includes("yandex.com/indexnow"),
+  "indexnow.ts must submit to both Bing (api.indexnow.org) and Yandex (yandex.com/indexnow)"
+);
+assert.ok(
+  !fs.readFileSync("src/app/api/indexnow/route.ts", "utf8").includes("/browse"),
+  "POST /api/indexnow must not submit noindexed /browse"
+);
 assert.ok(!schedSrc.includes('"Official Publisher"'), "Fallback must not emit placeholder 'Official Publisher'");
 assert.ok(!schedSrc.includes("(id || 0) % 7"), "Uncatalogued fallback must not fabricate id % 7 countdowns");
 const officialLinksSrc = fs.readFileSync("src/lib/officialLinks.ts", "utf8");

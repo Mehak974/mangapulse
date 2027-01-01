@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { submitToIndexNow, INDEXNOW_KEY, INDEXNOW_HOST } from "@/lib/indexnow";
-import { fetchPopular, getFallbackMangaList, slugify } from "@/lib/anilist";
-import { EDITORIAL_GUIDES } from "@/data/guidesData";
+import sitemap from "@/app/sitemap";
 
 export async function GET() {
   const baseUrl = `https://${INDEXNOW_HOST}`;
@@ -36,31 +35,10 @@ export async function POST(req: NextRequest) {
 
     const baseUrl = `https://${INDEXNOW_HOST}`;
 
-    // If no custom URLs were supplied, automatically submit the site core and trending manga
+    // If no custom URLs were supplied, reuse sitemap() as single source of truth for all indexable URLs
     if (urlsToSubmit.length === 0) {
-      const coreUrls = [
-        baseUrl,
-        `${baseUrl}/trending`,
-        `${baseUrl}/browse`,
-        `${baseUrl}/donate`,
-        `${baseUrl}/forum`,
-        `${baseUrl}/guides`,
-        ...EDITORIAL_GUIDES.map((g) => `${baseUrl}/guides/${g.slug}`),
-      ];
-
-      let mangaList = [];
-      try {
-        mangaList = await fetchPopular(1, 30);
-      } catch {
-        mangaList = getFallbackMangaList();
-      }
-
-      const mangaUrls = (mangaList || []).flatMap((m) => [
-        `${baseUrl}/manga/${m.slug}`,
-        `${baseUrl}/release-date/${m.slug}`,
-      ]);
-
-      urlsToSubmit = [...coreUrls, ...mangaUrls];
+      const entries = await sitemap();
+      urlsToSubmit = entries.map((e) => e.url);
     }
 
     const result = await submitToIndexNow(urlsToSubmit);
@@ -69,6 +47,7 @@ export async function POST(req: NextRequest) {
       success: result.success,
       status: result.status,
       message: result.message,
+      endpoints: result.endpoints,
       submittedCount: result.submittedCount,
       host: INDEXNOW_HOST,
       sampleUrls: urlsToSubmit.slice(0, 5),

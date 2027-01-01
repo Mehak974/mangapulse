@@ -6,15 +6,21 @@
 export const INDEXNOW_KEY = process.env.INDEXNOW_KEY || "40069cbafd524aad8b8122fa03974357";
 export const INDEXNOW_HOST = process.env.INDEXNOW_HOST || "www.mangapulse.co";
 
+export const INDEXNOW_ENDPOINTS = [
+  "https://api.indexnow.org/indexnow", // Bing & IndexNow shared hub
+  "https://yandex.com/indexnow", // Yandex direct IndexNow endpoint
+] as const;
+
 export interface IndexNowResult {
   success: boolean;
   status: number;
   message: string;
   submittedCount: number;
+  endpoints?: { endpoint: string; status: number; ok: boolean }[];
 }
 
 /**
- * Submits a list of URLs to the IndexNow API for instant indexing.
+ * Submits a list of URLs to IndexNow endpoints (Bing + Yandex) for instant indexing.
  * @param urls Array of absolute URLs (up to 10,000 per request)
  */
 export async function submitToIndexNow(urls: string[]): Promise<IndexNowResult> {
@@ -40,23 +46,37 @@ export async function submitToIndexNow(urls: string[]): Promise<IndexNowResult> 
   };
 
   try {
-    const res = await fetch("https://api.indexnow.org/indexnow", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json; charset=utf-8",
-        "User-Agent": "MangaPulse-IndexNow/1.0",
-      },
-      body: JSON.stringify(payload),
-    });
+    const body = JSON.stringify(payload);
+    const settled = await Promise.allSettled(
+      INDEXNOW_ENDPOINTS.map(async (endpoint) => {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            "User-Agent": "MangaPulse-IndexNow/1.0",
+          },
+          body,
+          signal: AbortSignal.timeout(8000),
+        });
+        const ok = res.ok || res.status === 200 || res.status === 202;
+        return { endpoint, status: res.status, ok };
+      })
+    );
 
-    // IndexNow returns 200 (OK) or 202 (Accepted)
-    const isOk = res.ok || res.status === 200 || res.status === 202;
+    const endpoints = settled.map((s, idx) =>
+      s.status === "fulfilled"
+        ? s.value
+        : { endpoint: INDEXNOW_ENDPOINTS[idx], status: 500, ok: false }
+    );
+    const anyOk = endpoints.some((e) => e.ok);
+    const primaryStatus = endpoints.find((e) => e.ok)?.status || endpoints[0]?.status || 500;
 
     return {
-      success: isOk,
-      status: res.status,
-      message: res.statusText || (isOk ? "URLs submitted successfully to IndexNow" : "IndexNow error"),
+      success: anyOk,
+      status: primaryStatus,
+      message: anyOk ? "URLs submitted to Bing & Yandex IndexNow" : "IndexNow submission failed",
       submittedCount: cleanUrls.length,
+      endpoints,
     };
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
