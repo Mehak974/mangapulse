@@ -12,11 +12,12 @@ import MangaReviews from "@/components/MangaReviews";
 import MangaCard from "@/components/MangaCard";
 import { MangaItem } from "@/types/manga";
 import type { SeriesFaqItem } from "@/lib/seo";
-import { generateEditorialSeriesDescription } from "@/lib/seriesDescriptionGenerator";
+import type { GeneratedSeriesEditorial } from "@/lib/seriesDescriptionGenerator";
 import { getGuideForManga } from "@/lib/guideMapping";
 
 interface MangaDetailTabsProps {
   manga: MangaItem;
+  editorial: GeneratedSeriesEditorial;
   coverUrl: string;
   recommendations: MangaItem[];
   hasCommunityDescription?: boolean;
@@ -25,15 +26,13 @@ interface MangaDetailTabsProps {
 
 export default function MangaDetailTabs({
   manga,
+  editorial,
   coverUrl,
   recommendations,
   hasCommunityDescription = false,
   seriesFaqs = [],
 }: MangaDetailTabsProps) {
   const [activeTab, setActiveTab] = useState<"overview" | "stats" | "reviews">("overview");
-  const editorial = generateEditorialSeriesDescription(manga, {
-    communityDescription: hasCommunityDescription ? manga.description : null,
-  });
   const matchedGuide = getGuideForManga(manga.slug, manga.id);
 
   // Community description suggestion state

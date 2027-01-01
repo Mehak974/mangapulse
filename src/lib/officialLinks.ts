@@ -1,13 +1,12 @@
 import { MangaItem, OfficialLink } from "@/types/manga";
 import { getSeriesAffiliateOverride } from "@/data/affiliateOverrides";
 import { getVerifiedSchedule } from "@/lib/mangaScheduleDb";
-import { findCuratedSeries } from "@/data/curatedSeriesEditorial";
 
 /**
  * Generates verified 100% legal official action links for any manga, manhwa, or manhua series.
  * Zero piracy links — strictly official publishers, simulpub services, and licensed stores.
  */
-export function getOfficialLinksForManga(manga: Partial<MangaItem>): OfficialLink[] {
+export function getOfficialLinksForManga(manga: Partial<MangaItem>, extraHint = ""): OfficialLink[] {
   const links: OfficialLink[] = [];
   const title = manga.title?.english || manga.title?.romaji || manga.displayTitle || "";
   const encodedTitle = encodeURIComponent(title);
@@ -17,8 +16,7 @@ export function getOfficialLinksForManga(manga: Partial<MangaItem>): OfficialLin
   const customAffiliate = getSeriesAffiliateOverride(manga.slug, manga.id, title);
 
   const verified = getVerifiedSchedule(manga.id, title, manga.status, manga.chapters, manga.slug);
-  const curated = findCuratedSeries(manga.slug, manga.id);
-  const hint = `${verified.publisher || ""} ${verified.magazine || ""} ${curated?.publication || ""} ${curated?.simulpubGuide || ""}`.toLowerCase();
+  const hint = `${verified.publisher || ""} ${verified.magazine || ""} ${extraHint}`.toLowerCase();
 
   if (isChinese) {
     // ── CHINESE MANHUA / DIGITAL COMICS ──

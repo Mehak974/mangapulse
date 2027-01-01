@@ -26,7 +26,6 @@ import {
   Shield,
   Loader2,
 } from "lucide-react";
-import { searchManga } from "@/lib/anilist";
 import { MangaItem } from "@/types/manga";
 import { useAuth } from "@/context/AuthContext";
 import NotificationDropdown from "@/components/NotificationDropdown";
@@ -101,8 +100,7 @@ export default function Navbar() {
           const json = await res.json();
           setResults(json.results || []);
         } else {
-          const fallback = await searchManga(query, 8);
-          setResults(fallback);
+          setResults([]);
         }
       } catch (err) {
         console.error("Search failed:", err);

@@ -31,8 +31,7 @@ import {
   getRandomCoverPreset,
 } from "@/lib/userStore";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
-import { slugify } from "@/lib/anilist";
-import { getVerifiedSchedule } from "@/lib/mangaScheduleDb";
+import { getVerifiedSchedule, slugify } from "@/lib/mangaScheduleDb";
 
 interface AuthContextType {
   user: UserProfile | null;

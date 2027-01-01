@@ -4,6 +4,18 @@
  * Eliminates fake / dummy countdowns by reflecting actual publication schedules.
  */
 
+/**
+ * Shared URL slug normalizer (kept here so client auth/tracker components avoid pulling heavy data modules).
+ */
+export function slugify(str: string): string {
+  return (str || "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^\w\s-]/g, "")
+    .replace(/[\s_-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 export interface VerifiedSchedule {
   id?: number;
   slugMatch?: string[];

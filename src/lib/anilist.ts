@@ -1,21 +1,15 @@
 import { MangaItem, MangaTitle, ReleaseSchedule } from "@/types/manga";
 import { getOfficialLinksForManga } from "./officialLinks";
 import { getExpandedSearchTerms, rankMangaSearchResults } from "./searchResolver";
-import { CuratedSeriesEntry, findCuratedSeries } from "@/data/curatedSeriesEditorial";
+import type { CuratedSeriesEntry } from "@/data/curatedSeriesEditorial";
+import { slugify as _slugify, getVerifiedSchedule, getVerifiedScheduleItem, VerifiedSchedule } from "./mangaScheduleDb";
 
 const ANILIST_ENDPOINT = "https://graphql.anilist.co";
 
 // In-flight coalescing to avoid duplicate requests
 const inFlightRequests = new Map<string, Promise<any>>();
 
-export function slugify(str: string): string {
-  return (str || "")
-    .toLowerCase()
-    .trim()
-    .replace(/[^\w\s-]/g, "")
-    .replace(/[\s_-]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
+export const slugify = _slugify;
 
 export function getDisplayTitle(title?: MangaTitle | null): string {
   if (!title) return "Unknown Title";
@@ -28,8 +22,7 @@ export function getDisplayTitle(title?: MangaTitle | null): string {
   );
 }
 
-// Format AniList media item into our clean MangaItem schema
-import { getVerifiedSchedule, getVerifiedScheduleItem, VerifiedSchedule } from "./mangaScheduleDb";
+// Verified schedule helpers already imported at top
 
 /**
  * Calculates accurate, distinct chapter release schedules based on verified publication data.
@@ -550,7 +543,7 @@ function synthesizeMangaFromCurated(
     synonyms: [],
   };
 
-  item.officialLinks = getOfficialLinksForManga(item);
+  item.officialLinks = getOfficialLinksForManga(item, `${curated.publication} ${curated.simulpubGuide}`);
   return item;
 }
 
@@ -663,18 +656,21 @@ export async function fetchMangaDetails(slugOrId: string | number): Promise<{
       };
     }
 
-    // 3. Check curated editorial catalog so reviewed series never 404 under AniList 429s
-    const curatedItem = findCuratedSeries(
-      typeof slugOrId === "string" ? slugOrId : undefined,
-      id
-    );
-    if (curatedItem) {
-      const synthesized = synthesizeMangaFromCurated(curatedItem, id);
-      const recs = await getSmartRecommendations(synthesized);
-      return {
-        manga: synthesized,
-        recommendations: recs,
-      };
+    // 3. Check curated editorial catalog on the server so reviewed series never 404 under AniList 429s
+    if (typeof window === "undefined") {
+      const { findCuratedSeries } = await import("@/data/curatedSeriesEditorial");
+      const curatedItem = findCuratedSeries(
+        typeof slugOrId === "string" ? slugOrId : undefined,
+        id
+      );
+      if (curatedItem) {
+        const synthesized = synthesizeMangaFromCurated(curatedItem, id);
+        const recs = await getSmartRecommendations(synthesized);
+        return {
+          manga: synthesized,
+          recommendations: recs,
+        };
+      }
     }
 
     return { manga: null, recommendations: [] };

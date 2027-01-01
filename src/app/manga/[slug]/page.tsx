@@ -13,6 +13,7 @@ import { indexDiscoveredPages } from "@/lib/indexnow";
 import { recordVisitedPage } from "@/lib/visitedPages";
 import MangaDetailActions from "@/components/MangaDetailActions";
 import MangaDetailTabs from "@/components/MangaDetailTabs";
+import { generateEditorialSeriesDescription } from "@/lib/seriesDescriptionGenerator";
 import { getOfficialLinksForManga } from "@/lib/officialLinks";
 import { getVerifiedSchedule, getFlagshipStaticParams } from "@/lib/mangaScheduleDb";
 import { Star, ShieldCheck } from "lucide-react";
@@ -185,7 +186,17 @@ export default async function MangaDetailPage({ params }: PageProps) {
       })
     : [];
   const faqSchema = generateSeriesFaqJsonLd(seriesFaqs);
-  const officialLinks = getOfficialLinksForManga(manga);
+  const officialLinks = getOfficialLinksForManga(
+    manga,
+    curated ? `${curated.publication} ${curated.simulpubGuide}` : ""
+  );
+  const effectiveMangaWithLinks = {
+    ...effectiveManga,
+    officialLinks: officialLinks.length > 0 ? officialLinks : effectiveManga.officialLinks,
+  };
+  const editorial = generateEditorialSeriesDescription(effectiveMangaWithLinks, {
+    communityDescription: approvedDescription,
+  });
 
   return (
     <div className="pb-20 space-y-12">
@@ -396,7 +407,8 @@ export default async function MangaDetailPage({ params }: PageProps) {
 
             {/* Interactive Section Tabs: Overview | Stats | Reviews */}
             <MangaDetailTabs
-              manga={effectiveManga}
+              manga={effectiveMangaWithLinks}
+              editorial={editorial}
               coverUrl={coverUrl}
               recommendations={recommendations}
               hasCommunityDescription={Boolean(approvedDescription)}

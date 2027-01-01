@@ -20,7 +20,6 @@ import {
 import MangaCard from "@/components/MangaCard";
 import { MangaItem } from "@/types/manga";
 import { fetchBrowseManga, BrowseFilters, getFallbackMangaList } from "@/lib/anilist";
-import { findCuratedSeries } from "@/data/curatedSeriesEditorial";
 
 const GENRES = [
   "All",
@@ -547,10 +546,7 @@ function TrendingContent() {
 }
 
 export default function TrendingPage() {
-  const ssrHighlights = getFallbackMangaList()
-    .map((m) => ({ m, curated: findCuratedSeries(m.slug, m.id) }))
-    .filter((entry) => Boolean(entry.curated))
-    .slice(0, 12);
+  const ssrHighlights = getFallbackMangaList().slice(0, 12);
   return (
     <Suspense
       fallback={
@@ -567,7 +563,7 @@ export default function TrendingPage() {
           </section>
           <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {ssrHighlights.map(({ m, curated }) => (
+              {ssrHighlights.map((m) => (
                 <Link
                   key={m.id}
                   href={`/manga/${m.slug}`}
@@ -575,7 +571,7 @@ export default function TrendingPage() {
                 >
                   <div className="text-sm font-bold text-white">{m.displayTitle}</div>
                   <p className="text-xs text-[#94a1b5] line-clamp-2">
-                    {curated?.premise || m.description}
+                    {m.description}
                   </p>
                   <div className="text-[11px] font-mono text-blue-400 pt-1">
                     {m.genres.slice(0, 3).join(" • ")}

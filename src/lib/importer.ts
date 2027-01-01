@@ -1,5 +1,5 @@
 import { UserLibraryEntry, LibraryStatus } from "@/types/manga";
-import { slugify } from "./anilist";
+import { slugify } from "./mangaScheduleDb";
 
 const ANILIST_ENDPOINT = "https://graphql.anilist.co";
 

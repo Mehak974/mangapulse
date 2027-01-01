@@ -11,9 +11,8 @@ import {
   markAllChaptersRead,
   clearAllChaptersRead,
 } from "@/lib/chapterStore";
-import { getVerifiedSchedule } from "@/lib/mangaScheduleDb";
+import { getVerifiedSchedule, slugify } from "@/lib/mangaScheduleDb";
 import { logActivity } from "@/lib/userStore";
-import { slugify } from "@/lib/anilist";
 import { useAuth } from "@/context/AuthContext";
 import {
   Check,

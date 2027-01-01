@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { fetchPopular, fetchTrending, getFallbackMangaList } from "@/lib/anilist";
+import { getVerifiedSchedule } from "@/lib/mangaScheduleDb";
 import { findCuratedSeries } from "@/data/curatedSeriesEditorial";
 import { EDITORIAL_GUIDES, GuideArticle } from "@/data/guidesData";
 import MangaCard from "@/components/MangaCard";
@@ -27,65 +28,72 @@ import {
 
 export const revalidate = 3600; // 1 hour cache
 
-const WEEKLY_SCHEDULE = [
-  {
-    day: "Sunday",
-    utcTime: "15:00 UTC / 00:00 JST",
-    magazine: "Weekly Shonen Jump (Shueisha)",
-    platform: "MANGA Plus / Viz Media",
-    titles: [
-      { name: "One Piece", ch: "1202", slug: "one-piece-30013" },
-      { name: "Kagurabachi", ch: "143", slug: "kagurabachi-169355" },
-      { name: "Akane-banashi", ch: "235", slug: "akane-banashi-144866" },
-      { name: "Spy x Family", ch: "144", slug: "spy-x-family-108556" },
-    ],
-  },
-  {
-    day: "Monday & Tuesday",
-    utcTime: "15:00 UTC / 00:00 JST",
-    magazine: "Shonen Jump+ & Naver Webtoon",
-    platform: "MANGA Plus / WEBTOON",
-    titles: [
-      { name: "Dandadan", ch: "254", slug: "dandadan-132029" },
-      { name: "Omniscient Reader", ch: "315", slug: "omniscient-reader-119257" },
-      { name: "Eleceed", ch: "429", slug: "eleceed-106929" },
-      { name: "Infinite Mage", ch: "196", slug: "infinite-mage-159930" },
-    ],
-  },
-  {
-    day: "Wednesday",
-    utcTime: "15:00 UTC / 00:00 JST",
-    magazine: "Weekly Shonen Magazine (Kodansha)",
-    platform: "K Manga",
-    titles: [
-      { name: "Blue Lock", ch: "371", slug: "blue-lock-106130" },
-      { name: "Shangri-La Frontier", ch: "289", slug: "shangri-la-frontier-122063" },
-      { name: "Four Knights of the Apocalypse", ch: "263", slug: "four-knights-of-the-apocalypse-129117" },
-    ],
-  },
-  {
-    day: "Thursday",
-    utcTime: "15:00 UTC / 00:00 JST",
-    magazine: "Weekly Young Jump / Naver Webtoon",
-    platform: "MANGA Plus / WEBTOON",
-    titles: [
-      { name: "Kingdom", ch: "895", slug: "kingdom-46765" },
-      { name: "Choujin X", ch: "79", slug: "choujin-x-126693" },
-      { name: "Lookism", ch: "636", slug: "lookism-86848" },
-    ],
-  },
-  {
-    day: "Friday & Monthly",
-    utcTime: "15:00 UTC",
-    magazine: "Naver Webtoon / V-Jump Monthly",
-    platform: "WEBTOON / MANGA Plus",
-    titles: [
-      { name: "I'm the Max-Level Newbie", ch: "264", slug: "im-the-max-level-newbie-137280" },
-      { name: "Boruto: Two Blue Vortex", ch: "39", slug: "boruto-two-blue-vortex-166442" },
-      { name: "The Apothecary Diaries", ch: "90", slug: "the-apothecary-diaries-98529" },
-    ],
-  },
-];
+function liveCh(id: number, name: string, fallbackCh: string, slug: string): string {
+  const s = getVerifiedSchedule(id, name, "RELEASING", null, slug);
+  return String(s.latestChapter || fallbackCh);
+}
+
+function buildWeeklySchedule() {
+  return [
+    {
+      day: "Sunday",
+      utcTime: "15:00 UTC / 00:00 JST",
+      magazine: "Weekly Shonen Jump (Shueisha)",
+      platform: "MANGA Plus / Viz Media",
+      titles: [
+        { name: "One Piece", ch: liveCh(30013, "One Piece", "1202", "one-piece-30013"), slug: "one-piece-30013" },
+        { name: "Kagurabachi", ch: liveCh(169355, "Kagurabachi", "143", "kagurabachi-169355"), slug: "kagurabachi-169355" },
+        { name: "Akane-banashi", ch: liveCh(144866, "Akane-banashi", "235", "akane-banashi-144866"), slug: "akane-banashi-144866" },
+        { name: "Spy x Family", ch: liveCh(108556, "Spy x Family", "144", "spy-x-family-108556"), slug: "spy-x-family-108556" },
+      ],
+    },
+    {
+      day: "Monday & Tuesday",
+      utcTime: "15:00 UTC / 00:00 JST",
+      magazine: "Shonen Jump+ & Naver Webtoon",
+      platform: "MANGA Plus / WEBTOON",
+      titles: [
+        { name: "Dandadan", ch: liveCh(132029, "Dandadan", "254", "dandadan-132029"), slug: "dandadan-132029" },
+        { name: "Omniscient Reader", ch: liveCh(119257, "Omniscient Reader", "315", "omniscient-reader-119257"), slug: "omniscient-reader-119257" },
+        { name: "Eleceed", ch: liveCh(106929, "Eleceed", "429", "eleceed-106929"), slug: "eleceed-106929" },
+        { name: "Infinite Mage", ch: liveCh(159930, "Infinite Mage", "196", "infinite-mage-159930"), slug: "infinite-mage-159930" },
+      ],
+    },
+    {
+      day: "Wednesday",
+      utcTime: "15:00 UTC / 00:00 JST",
+      magazine: "Weekly Shonen Magazine (Kodansha)",
+      platform: "K Manga",
+      titles: [
+        { name: "Blue Lock", ch: liveCh(106130, "Blue Lock", "372", "blue-lock-106130"), slug: "blue-lock-106130" },
+        { name: "Shangri-La Frontier", ch: liveCh(122063, "Shangri-La Frontier", "289", "shangri-la-frontier-122063"), slug: "shangri-la-frontier-122063" },
+        { name: "Four Knights of the Apocalypse", ch: liveCh(129117, "Four Knights of the Apocalypse", "263", "four-knights-of-the-apocalypse-129117"), slug: "four-knights-of-the-apocalypse-129117" },
+      ],
+    },
+    {
+      day: "Thursday",
+      utcTime: "15:00 UTC / 00:00 JST",
+      magazine: "Weekly Young Jump / Naver Webtoon",
+      platform: "MANGA Plus / WEBTOON",
+      titles: [
+        { name: "Kingdom", ch: liveCh(46765, "Kingdom", "895", "kingdom-46765"), slug: "kingdom-46765" },
+        { name: "Choujin X", ch: liveCh(126693, "Choujin X", "79", "choujin-x-126693"), slug: "choujin-x-126693" },
+        { name: "Lookism", ch: liveCh(86848, "Lookism", "640", "lookism-86848"), slug: "lookism-86848" },
+      ],
+    },
+    {
+      day: "Friday & Monthly",
+      utcTime: "15:00 UTC",
+      magazine: "Naver Webtoon / V-Jump Monthly",
+      platform: "WEBTOON / MANGA Plus",
+      titles: [
+        { name: "I'm the Max-Level Newbie", ch: liveCh(137280, "I'm the Max-Level Newbie", "264", "im-the-max-level-newbie-137280"), slug: "im-the-max-level-newbie-137280" },
+        { name: "Boruto: Two Blue Vortex", ch: liveCh(166442, "Boruto: Two Blue Vortex", "39", "boruto-two-blue-vortex-166442"), slug: "boruto-two-blue-vortex-166442" },
+        { name: "The Apothecary Diaries", ch: liveCh(98529, "The Apothecary Diaries", "90", "the-apothecary-diaries-98529"), slug: "the-apothecary-diaries-98529" },
+      ],
+    },
+  ];
+}
 
 const ALL_TIME_TOP = [
   { rank: 1, title: "Berserk", score: 9.4, author: "Kentarou Miura", year: 1989, ch: 376, slug: "berserk-30002" },
@@ -450,7 +458,7 @@ export default async function HomePage() {
       </section>
 
       {/* Section 3: Complete Weekly Release Schedule Calendar */}
-      <WeeklyScheduleSection schedule={WEEKLY_SCHEDULE} />
+      <WeeklyScheduleSection schedule={buildWeeklySchedule()} />
 
       {/* Section 4: All-Time Top 10 Ranked Table */}
       <section id="top-rated" className="max-w-7xl mx-auto px-4 lg:px-8 space-y-4">
