@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdminRequest, recordAuditLog } from "@/lib/adminAuth";
-import { pool, query, queryOne } from "@/lib/serverDb";
+import { ensureTelemetryTable, pool, query, queryOne } from "@/lib/serverDb";
 import { createClient } from "@supabase/supabase-js";
 
 export const dynamic = "force-dynamic";
@@ -64,6 +64,7 @@ export async function GET(req: NextRequest) {
     const whereClause = whereConditions.join(" AND ");
 
     try {
+      await ensureTelemetryTable();
       const users = await query(
         `SELECT 
           p.id,

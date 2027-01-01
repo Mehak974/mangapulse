@@ -196,6 +196,14 @@ assert.ok(!fs.readFileSync("src/lib/anilist.ts", "utf8").includes('import { Cura
 assert.ok(fs.readFileSync("src/app/page.tsx", "utf8").includes("buildWeeklySchedule"), "Homepage weekly schedule must derive live chapters from mangaScheduleDb");
 assert.ok(!fs.readFileSync("src/components/MangaDetailTabs.tsx", "utf8").includes("generateEditorialSeriesDescription("), "MangaDetailTabs must receive precomputed editorial prop from server");
 assert.ok(!fs.readFileSync("src/lib/officialLinks.ts", "utf8").includes("curatedSeriesEditorial"), "officialLinks must not pull curatedSeriesEditorial into client bundles");
+const serverDbSrc = fs.readFileSync("src/lib/serverDb.ts", "utf8");
+assert.ok(serverDbSrc.includes("export async function ensureTelemetryTable"), "serverDb must expose ensureTelemetryTable");
+assert.ok(
+  fs.readFileSync("src/app/api/auth/telemetry/route.ts", "utf8").includes("ensureTelemetryTable()") &&
+    fs.readFileSync("src/app/api/admin/users/route.ts", "utf8").includes("ensureTelemetryTable()") &&
+    fs.readFileSync("src/app/api/auth/delete-account/route.ts", "utf8").includes("ensureTelemetryTable()"),
+  "All callers of user_security_telemetry must call ensureTelemetryTable()"
+);
 assert.ok(!schedSrc.includes('"Official Publisher"'), "Fallback must not emit placeholder 'Official Publisher'");
 assert.ok(!schedSrc.includes("(id || 0) % 7"), "Uncatalogued fallback must not fabricate id % 7 countdowns");
 const officialLinksSrc = fs.readFileSync("src/lib/officialLinks.ts", "utf8");

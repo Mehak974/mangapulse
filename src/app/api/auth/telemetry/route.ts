@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { getClientIp } from "@/lib/adminAuth";
-import { query } from "@/lib/serverDb";
+import { ensureTelemetryTable, pool, query } from "@/lib/serverDb";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
 const supabaseAnonKey =
@@ -30,6 +30,12 @@ export async function POST(req: NextRequest) {
     const ip = getClientIp(req);
     const userAgent = req.headers.get("user-agent") || null;
     const provider = user.app_metadata?.provider || "email";
+
+    if (!pool) {
+      return NextResponse.json({ success: true, skipped: true });
+    }
+
+    await ensureTelemetryTable();
 
     // Store security telemetry in private administrative table (never leaked via public profiles)
     await query(

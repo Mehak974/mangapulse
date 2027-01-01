@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-import { query } from "@/lib/serverDb";
+import { ensureTelemetryTable, query } from "@/lib/serverDb";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
 const supabaseAnonKey =
@@ -39,6 +39,7 @@ export async function POST(req: NextRequest) {
 
     // Atomically delete user records across all application and auth tables
     try {
+      await ensureTelemetryTable();
       await query("DELETE FROM public.user_manga_library WHERE user_id = $1", [userId]);
       await query(
         "DELETE FROM public.collection_manga WHERE collection_id IN (SELECT id FROM public.user_collections WHERE user_id = $1)",
