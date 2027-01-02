@@ -57,14 +57,17 @@ jobs:
 
       - name: Render 1080x1920 H.264/AAC MP4
         run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           if [ -s voice.mp3 ]; then
             DUR=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 voice.mp3 | awk '{d=$1+1.2; if (d<10) d=10; if (d>28) d=28; printf "%.2f", d}')
-            ffmpeg -y -loop 1 -i reel_bg.png -i voice.mp3 \
-              -vf "scale=1200:2134,zoompan=z='min(zoom+0.0008,1.08)':d=30*${DUR}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,fade=t=in:st=0:d=0.4" \
+            [ -n "$DUR" ] || DUR="14.00"
+            FRAMES=$(awk -v d="$DUR" 'BEGIN{printf "%d", int(d*30 + 0.5)}')
+            ffmpeg -y -i reel_bg.png -i voice.mp3 \
+              -vf "scale=1200:2134,format=rgb24,zoompan=z='min(zoom+0.0005,1.08)':d=${FRAMES}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,fade=t=in:st=0:d=0.4,format=yuv420p" \
               -t "$DUR" -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart reel.mp4
           else
-            ffmpeg -y -loop 1 -i reel_bg.png -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 \
-              -vf "scale=1200:2134,zoompan=z='min(zoom+0.0008,1.08)':d=360:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,fade=t=in:st=0:d=0.4" \
+            ffmpeg -y -i reel_bg.png -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 \
+              -vf "scale=1200:2134,format=rgb24,zoompan=z='min(zoom+0.0005,1.08)':d=360:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,fade=t=in:st=0:d=0.4,format=yuv420p" \
               -t 12 -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart reel.mp4
           fi
 
