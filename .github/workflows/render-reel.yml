@@ -79,8 +79,8 @@ jobs:
         run: |
           SAFE_TAG="reel-${SLUG//[^a-zA-Z0-9-]/}"
           SAFE_TAG="${SAFE_TAG:0:60}"
-          gh release delete "$SAFE_TAG" -y >/dev/null 2>&1 || true
-          gh release create "$SAFE_TAG" reel.mp4 --title "Reel Asset: $SLUG" --notes "Auto-generated 9:16 MP4 for $SLUG"
+          gh release delete "$SAFE_TAG" --repo "${{ github.repository }}" --cleanup-tag -y >/dev/null 2>&1 || true
+          gh release create "$SAFE_TAG" reel.mp4 --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "Reel Asset: $SLUG" --notes "Auto-generated 9:16 MP4 for $SLUG"
           MP4_URL="https://github.com/${{ github.repository }}/releases/download/${SAFE_TAG}/reel.mp4"
           echo "mp4_url=$MP4_URL" >> "$GITHUB_OUTPUT"
 
