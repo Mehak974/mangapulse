@@ -25,7 +25,7 @@ on:
         type: string
         default: ""
       voice_script:
-        description: "12-18s spoken script for Edge TTS narration"
+        description: "Spoken script for Edge TTS narration"
         required: false
         type: string
         default: ""
@@ -42,8 +42,11 @@ jobs:
   render-reel:
     runs-on: ubuntu-latest
     steps:
-      - name: Install edge-tts
-        run: python3 -m pip install --quiet edge-tts
+      - name: Install Python deps & fonts
+        run: |
+          python3 -m pip install --quiet edge-tts pillow
+          command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          [ -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ] || (sudo apt-get update && sudo apt-get install -y fonts-dejavu-core)
 
       - name: Download 9:16 Cover & Synthesize Voiceover
         env:
@@ -55,20 +58,232 @@ jobs:
             edge-tts --voice "en-US-AndrewNeural" --text "$SCRIPT" --write-media voice.mp3 || true
           fi
 
-      - name: Render 1080x1920 H.264/AAC MP4
+      - name: Build Full-Screen Entry Slides (2s each)
+        env:
+          BLOG_URL: ${{ inputs.blog_url }}
+          TITLE: ${{ inputs.title }}
         run: |
-          command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          mkdir -p slides
+          python3 - << 'PY'
+          import html, io, os, re, textwrap, urllib.parse, urllib.request
+          from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+
+          W, H = 1080, 1920
+          BLOG_URL = os.environ["BLOG_URL"].strip()
+          TITLE = os.environ.get("TITLE", "").strip()
+          UA = {"User-Agent": "MangaPulse-ReelBot/1.0"}
+
+          def fetch_bytes(url, timeout=15):
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+              return r.read()
+
+          def load_font(size, bold=True):
+            path = (
+              "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+              if bold
+              else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+            )
+            try:
+              return ImageFont.truetype(path, size)
+            except Exception:
+              return ImageFont.load_default()
+
+          def clean_txt(s):
+            s = re.sub(r"<[^>]+>", " ", s or "")
+            s = html.unescape(s)
+            s = re.sub(r"\*\*([^*]+)\*\*", r"\1", s)
+            s = re.sub(r"==([^=]+)==", r"\1", s)
+            return re.sub(r"\s+", " ", s).strip()
+
+          def resolve_url(src):
+            if not src:
+              return ""
+            return urllib.parse.urljoin("https://www.mangapulse.co", html.unescape(src.strip()))
+
+          entries = []
+          hero_img_url = ""
+          try:
+            page_html = fetch_bytes(BLOG_URL, 20).decode("utf-8", errors="ignore")
+            m_hero = re.search(r'<img[^>]+src="([^"]+)"[^>]*>', page_html, re.I)
+            if m_hero:
+              hero_img_url = resolve_url(m_hero.group(1))
+            sections = re.findall(r'<section class="space-y-4">(.*?)</section>', page_html, re.S | re.I)
+            skip_re = re.compile(r'^(sources|where to read|how we chose|faq|frequently asked|related|release tracker)', re.I)
+            for sec in sections:
+              m_h2 = re.search(r'<h2[^>]*>(.*?)</h2>', sec, re.S | re.I)
+              heading = clean_txt(m_h2.group(1)) if m_h2 else ""
+              if not heading or skip_re.search(heading):
+                continue
+              m_img = re.search(r'<img[^>]+src="([^"]+)"', sec, re.I)
+              img_url = resolve_url(m_img.group(1)) if m_img else ""
+              m_p = re.search(r'<p[^>]*>(.*?)</p>', sec, re.S | re.I)
+              blurb = clean_txt(m_p.group(1)) if m_p else ""
+              if len(blurb) > 125:
+                blurb = blurb[:122].rsplit(" ", 1)[0] + "..."
+              entries.append({"heading": heading, "img": img_url, "blurb": blurb})
+          except Exception as e:
+            print("Failed to parse blog HTML:", e)
+
+          # Cap to max 10 entries so Reel stays punchy (~22-24s total)
+          entries = entries[:10]
+
+          def cover_fit(im, tw, th):
+            iw, ih = im.size
+            scale = max(tw / iw, th / ih)
+            nw, nh = int(iw * scale + 0.5), int(ih * scale + 0.5)
+            resized = im.resize((nw, nh), Image.Resampling.LANCZOS)
+            left = max(0, (nw - tw) // 2)
+            top = max(0, (nh - th) // 2)
+            return resized.crop((left, top, left + tw, top + th))
+
+          def add_gradient(base):
+            grad = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            gd = ImageDraw.Draw(grad)
+            for y in range(H):
+              if y < 320:
+                a = int(170 * (1 - y / 320))
+              elif y > 1180:
+                a = int(225 * min(1.0, (y - 1180) / 560))
+              else:
+                a = 35
+              gd.line([(0, y), (W, y)], fill=(8, 12, 22, a))
+            return Image.alpha_composite(base.convert("RGBA"), grad).convert("RGB")
+
+          def make_entry_slide(idx, total, entry, out_path):
+            art = None
+            for candidate in [entry["img"], hero_img_url]:
+              if not candidate:
+                continue
+              try:
+                raw = fetch_bytes(candidate, 12)
+                art = Image.open(io.BytesIO(raw)).convert("RGB")
+                break
+              except Exception:
+                continue
+
+            if art is not None:
+              bg = cover_fit(art, W, H).filter(ImageFilter.GaussianBlur(28))
+              bg = ImageEnhance.Brightness(bg).enhance(0.45)
+              canvas = add_gradient(bg)
+              # Full-screen vertical spotlight keeping artwork crisp and un-stretched
+              aw, ah = art.size
+              max_w, max_h = 980, 1260
+              s = min(max_w / aw, max_h / ah)
+              nw, nh = int(aw * s), int(ah * s)
+              fg = art.resize((nw, nh), Image.Resampling.LANCZOS)
+              mask = Image.new("L", (nw, nh), 0)
+              ImageDraw.Draw(mask).rounded_rectangle([(0, 0), (nw, nh)], radius=28, fill=255)
+              fx = (W - nw) // 2
+              fy = max(210, (1320 - nh) // 2 + 120)
+              canvas.paste(fg, (fx, fy), mask)
+            else:
+              bg = Image.open("reel_bg.png").convert("RGB").filter(ImageFilter.GaussianBlur(22))
+              bg = ImageEnhance.Brightness(bg).enhance(0.42)
+              canvas = add_gradient(bg)
+
+            draw = ImageDraw.Draw(canvas, "RGBA")
+            f_pill = load_font(30, True)
+            f_title = load_font(56, True)
+            f_blurb = load_font(34, False)
+
+            pill_text = f"MANGAPULSE.CO  ·  {idx}/{total}"
+            pw = draw.textlength(pill_text, font=f_pill) + 56
+            px = (W - pw) / 2
+            draw.rounded_rectangle([(px, 95), (px + pw, 158)], radius=32, fill=(15, 23, 42, 220), outline=(56, 189, 248), width=3)
+            draw.text((px + 28, 108), pill_text, font=f_pill, fill=(248, 250, 252))
+
+            # Bottom safe-zone title & takeaway (stays well above Reels UI bar)
+            y_cursor = 1410
+            for line in textwrap.wrap(entry["heading"], width=26)[:3]:
+              draw.text((68, y_cursor), line, font=f_title, fill=(255, 255, 255))
+              y_cursor += 68
+
+            if entry["blurb"]:
+              y_cursor += 14
+              for line in textwrap.wrap(entry["blurb"], width=44)[:2]:
+                draw.text((68, y_cursor), line, font=f_blurb, fill=(203, 213, 225))
+                y_cursor += 44
+
+            canvas.save(out_path, "PNG")
+
+          def make_outro_slide(out_path):
+            bg = Image.open("reel_bg.png").convert("RGB").filter(ImageFilter.GaussianBlur(20))
+            bg = ImageEnhance.Brightness(bg).enhance(0.38)
+            canvas = add_gradient(bg)
+            draw = ImageDraw.Draw(canvas)
+            f_big = load_font(64, True)
+            f_sub = load_font(38, True)
+            y = 740
+            for line in textwrap.wrap(TITLE or "Read the Full Guide", width=22)[:3]:
+              lw = draw.textlength(line, font=f_big)
+              draw.text(((W - lw) / 2, y), line, font=f_big, fill=(255, 255, 255))
+              y += 78
+            cta = "FULL GUIDE AT MANGAPULSE.CO"
+            cw = draw.textlength(cta, font=f_sub) + 72
+            cx = (W - cw) / 2
+            draw.rounded_rectangle([(cx, y + 48), (cx + cw, y + 132)], radius=24, fill=(56, 189, 248))
+            draw.text((cx + 36, y + 68), cta, font=f_sub, fill=(9, 16, 34))
+            canvas.save(out_path, "PNG")
+
+          # Slide 00: Intro cover (2s)
+          Image.open("reel_bg.png").convert("RGB").resize((W, H), Image.Resampling.LANCZOS).save("slides/00_intro.png", "PNG")
+          total = len(entries)
+          for i, entry in enumerate(entries, start=1):
+            make_entry_slide(i, total, entry, f"slides/{i:02d}_entry.png")
+          make_outro_slide("slides/99_outro.png")
+          print(f"Built intro + {total} entry slides + outro")
+          PY
+
+      - name: Render 1080x1920 H.264/AAC MP4 (2s per entry + voiceover)
+        run: |
+          mkdir -p clips
+          ENTRY_FILES=($(ls slides/*_entry.png 2>/dev/null || true))
+          CLIP_LIST="clips/concat.txt"
+          : > "$CLIP_LIST"
+
+          render_clip() {
+            local img="$1"
+            local out="$2"
+            local secs="$3"
+            local frames
+            frames=$(awk -v d="$secs" 'BEGIN{printf "%d", int(d*30 + 0.5)}')
+            ffmpeg -y -i "$img" \
+              -vf "scale=1160:2062,format=rgb24,zoompan=z='min(zoom+0.0007,1.05)':d=${frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,format=yuv420p" \
+              -c:v libx264 -pix_fmt yuv420p -r 30 "$out"
+            echo "file '$PWD/$out'" >> "$CLIP_LIST"
+          }
+
+          # Determine voiceover duration so every 2s entry finishes AND voice never cuts off
+          VOICE_DUR=0
           if [ -s voice.mp3 ]; then
-            DUR=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 voice.mp3 | awk '{d=$1+1.2; if (d<10) d=10; if (d>28) d=28; printf "%.2f", d}')
-            [ -n "$DUR" ] || DUR="14.00"
-            FRAMES=$(awk -v d="$DUR" 'BEGIN{printf "%d", int(d*30 + 0.5)}')
-            ffmpeg -y -i reel_bg.png -i voice.mp3 \
-              -vf "scale=1200:2134,format=rgb24,zoompan=z='min(zoom+0.0005,1.08)':d=${FRAMES}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,fade=t=in:st=0:d=0.4,format=yuv420p" \
-              -t "$DUR" -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart reel.mp4
+            VOICE_DUR=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 voice.mp3 | awk '{printf "%.2f", $1+0.5}')
+          fi
+
+          # Intro 2.0s + each entry 2.0s
+          render_clip "slides/00_intro.png" "clips/00_intro.mp4" "2.00"
+          IDX=1
+          for f in "${ENTRY_FILES[@]}"; do
+            render_clip "$f" "$(printf 'clips/%02d_entry.mp4' $IDX)" "2.00"
+            IDX=$((IDX + 1))
+          done
+
+          BASE_DUR=$(awk -v n="${#ENTRY_FILES[@]}" 'BEGIN{printf "%.2f", 2.0 + n*2.0}')
+          OUTRO_DUR=$(awk -v v="$VOICE_DUR" -v b="$BASE_DUR" 'BEGIN{d=v-b; if (d<2.0) d=2.0; if (d>12.0) d=12.0; printf "%.2f", d}')
+          render_clip "slides/99_outro.png" "clips/99_outro.mp4" "$OUTRO_DUR"
+
+          TOTAL_DUR=$(awk -v b="$BASE_DUR" -v o="$OUTRO_DUR" 'BEGIN{printf "%.2f", b+o}')
+          ffmpeg -y -f concat -safe 0 -i "$CLIP_LIST" -c copy video_only.mp4
+
+          if [ -s voice.mp3 ]; then
+            ffmpeg -y -i video_only.mp4 -i voice.mp3 \
+              -filter_complex "[1:a]apad[aout]" \
+              -map 0:v -map "[aout]" -t "$TOTAL_DUR" \
+              -c:v copy -c:a aac -b:a 128k -movflags +faststart reel.mp4
           else
-            ffmpeg -y -i reel_bg.png -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 \
-              -vf "scale=1200:2134,format=rgb24,zoompan=z='min(zoom+0.0005,1.08)':d=360:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,fade=t=in:st=0:d=0.4,format=yuv420p" \
-              -t 12 -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart reel.mp4
+            ffmpeg -y -i video_only.mp4 -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 \
+              -map 0:v -map 1:a -t "$TOTAL_DUR" \
+              -c:v copy -c:a aac -b:a 128k -movflags +faststart reel.mp4
           fi
 
       - name: Upload MP4 to GitHub Release Asset
