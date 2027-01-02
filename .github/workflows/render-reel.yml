@@ -44,7 +44,7 @@ jobs:
     steps:
       - name: Install Python deps & fonts
         run: |
-          python3 -m pip install --quiet edge-tts pillow
+          python3 -m pip install --quiet edge-tts gTTS pillow
           command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           [ -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ] || (sudo apt-get update && sudo apt-get install -y fonts-dejavu-core)
 
@@ -55,7 +55,23 @@ jobs:
         run: |
           curl -fsSL "$REEL_IMG" -o reel_bg.png
           if [ -n "$SCRIPT" ]; then
-            edge-tts --voice "en-US-AndrewNeural" --text "$SCRIPT" --write-media voice.mp3 || true
+            echo "Voice script length: ${#SCRIPT} chars"
+            edge-tts --voice "en-US-AndrewNeural" --text "$SCRIPT" --write-media voice_raw.mp3 || rm -f voice_raw.mp3
+            if [ ! -s voice_raw.mp3 ]; then
+              echo "edge-tts failed; falling back to gTTS..."
+              python3 - << 'PY'
+          import os
+          from gtts import gTTS
+          gTTS(text=os.environ["SCRIPT"], lang="en", slow=False).save("voice_gtts.mp3")
+          PY
+              ffmpeg -y -i voice_gtts.mp3 -af "atempo=1.12,volume=1.35" -c:a libmp3lame -q:a 2 voice_raw.mp3
+            fi
+            [ -s voice_raw.mp3 ] || { echo "ERROR: Failed to synthesize voiceover"; exit 1; }
+            mv voice_raw.mp3 voice.mp3
+            ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 voice.mp3
+            ffmpeg -i voice.mp3 -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume" || true
+          else
+            echo "WARNING: Empty voice_script input"
           fi
 
       - name: Build Full-Screen Entry Slides (2s each)
@@ -277,7 +293,7 @@ jobs:
 
           if [ -s voice.mp3 ]; then
             ffmpeg -y -i video_only.mp4 -i voice.mp3 \
-              -filter_complex "[1:a]apad[aout]" \
+              -filter_complex "[1:a]aformat=sample_rates=44100:channel_layouts=stereo,apad[aout]" \
               -map 0:v -map "[aout]" -t "$TOTAL_DUR" \
               -c:v copy -c:a aac -b:a 128k -movflags +faststart reel.mp4
           else
@@ -285,6 +301,7 @@ jobs:
               -map 0:v -map 1:a -t "$TOTAL_DUR" \
               -c:v copy -c:a aac -b:a 128k -movflags +faststart reel.mp4
           fi
+          ffmpeg -i reel.mp4 -af volumedetect -f null - 2>&1 | grep -E "Stream #|mean_volume|max_volume" || true
 
       - name: Upload MP4 to GitHub Release Asset
         id: upload
